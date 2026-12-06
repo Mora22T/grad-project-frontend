@@ -88,9 +88,7 @@ function CourseDetail({ course, onEdit, onAddRequisite, onOpenCourse }) {
             {t(`common:status.${course.status}`)}
           </Badge>
         </div>
-        <h3 className="font-serif text-headline-md font-semibold text-on-surface">
-          {course.title}
-        </h3>
+        <h3 className="font-serif text-headline-md font-medium text-on-surface">{course.title}</h3>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-lg bg-surface-container-low p-4 text-body-sm">
           <Fact label={t("columns.credits")} value={formatNumber(course.credits)} />
           <Fact
@@ -147,7 +145,7 @@ function CourseDetail({ course, onEdit, onAddRequisite, onOpenCourse }) {
                   <Icon name={COMPONENT_ICON[row.component_type] ?? "schedule"} size={18} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-on-surface">
+                  <p className="font-medium text-on-surface">
                     {t(`components.type.${row.component_type}`)}
                   </p>
                   {row.component_type === "lab" && (
@@ -156,7 +154,7 @@ function CourseDetail({ course, onEdit, onAddRequisite, onOpenCourse }) {
                     </p>
                   )}
                 </div>
-                <span className="text-body-md font-semibold text-on-surface">
+                <span className="text-body-md font-medium text-on-surface">
                   {t("detail.hoursPerWeek", {
                     count: row.weekly_contact_hours,
                     value: formatNumber(row.weekly_contact_hours),
@@ -185,7 +183,7 @@ function CourseDetail({ course, onEdit, onAddRequisite, onOpenCourse }) {
                 <Fragment key={group.group_number}>
                   {groupIndex > 0 && <Connector label={t("detail.or")} strong />}
                   <li className="rounded-lg border border-outline-variant/70 bg-surface-container-lowest">
-                    <p className="border-b border-outline-variant/60 px-4 py-2 text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+                    <p className="border-b border-outline-variant/60 px-4 py-2 text-label-sm font-medium text-on-surface-variant">
                       {t("detail.group", { number: formatNumber(group.group_number) })}
                     </p>
                     <ul className="flex flex-col px-4 py-2">
@@ -196,7 +194,7 @@ function CourseDetail({ course, onEdit, onAddRequisite, onOpenCourse }) {
                             {i > 0 && <Connector label={t("detail.and")} />}
                             <li className="flex items-center gap-3 py-1.5">
                               <div className="min-w-0 flex-1">
-                                <p className="flex flex-wrap items-center gap-2 font-semibold text-on-surface">
+                                <p className="flex flex-wrap items-center gap-2 font-medium text-on-surface">
                                   <span dir={rule.requisite_type === "course" ? "ltr" : undefined}>
                                     {label.primary}
                                   </span>
@@ -245,7 +243,7 @@ function CourseDetail({ course, onEdit, onAddRequisite, onOpenCourse }) {
                   type="button"
                   onClick={() => onOpenCourse(item.course.id)}
                   title={item.course.title}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-outline-variant px-2.5 py-1 text-label-md font-semibold text-primary transition-colors hover:bg-surface-container-low"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-outline-variant px-2.5 py-1 text-label-md font-medium text-primary transition-colors hover:bg-surface-container-low"
                 >
                   <span dir="ltr">{item.course.code}</span>
                   <span className="font-normal text-on-surface-variant">
@@ -275,9 +273,7 @@ function CourseDetail({ course, onEdit, onAddRequisite, onOpenCourse }) {
 function Fact({ label, value, className }) {
   return (
     <div className={className}>
-      <dt className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
-        {label}
-      </dt>
+      <dt className="text-label-sm font-medium text-on-surface-variant">{label}</dt>
       <dd className="mt-0.5 text-body-md text-on-surface">{value}</dd>
     </div>
   );
@@ -286,7 +282,7 @@ function Fact({ label, value, className }) {
 function SectionTitle({ id, title, aside }) {
   return (
     <div className="flex items-baseline justify-between gap-3 border-b border-outline-variant/70 pb-2">
-      <h3 id={id} className="font-serif text-headline-sm font-semibold text-on-surface">
+      <h3 id={id} className="font-serif text-headline-sm font-medium text-on-surface">
         {title}
       </h3>
       {aside && <span className="text-body-sm text-on-surface-variant">{aside}</span>}
@@ -301,8 +297,8 @@ function Connector({ label, strong }) {
       <span
         className={
           strong
-            ? "rounded-sm bg-primary-fixed px-2 py-0.5 text-label-sm font-semibold text-on-primary-fixed"
-            : "text-label-sm font-semibold text-on-surface-variant"
+            ? "rounded-sm bg-primary-fixed px-2 py-0.5 text-label-sm font-medium text-on-primary-fixed"
+            : "text-label-sm font-medium text-on-surface-variant"
         }
       >
         {label}

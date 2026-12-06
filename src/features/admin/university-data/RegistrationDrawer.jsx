@@ -38,7 +38,7 @@ export function RegistrationDrawer({ registrationId, onClose }) {
             </p>
             <h3
               dir="ltr"
-              className="font-serif text-headline-md font-semibold text-on-surface rtl:text-end"
+              className="font-serif text-headline-md font-medium text-on-surface rtl:text-end"
             >
               {row.course_code}
             </h3>
@@ -81,7 +81,7 @@ export function RegistrationDrawer({ registrationId, onClose }) {
           </div>
 
           <section className="flex flex-col gap-2">
-            <h4 className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+            <h4 className="text-label-sm font-medium text-on-surface-variant">
               {t("registrationDetail.attempts", {
                 count: row.attempts.length,
                 value: formatNumber(row.attempts.length),
@@ -94,7 +94,7 @@ export function RegistrationDrawer({ registrationId, onClose }) {
                   aria-current={attempt.id === row.id ? "true" : undefined}
                   className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-body-sm aria-[current=true]:bg-surface-container-low"
                 >
-                  <span className="font-semibold text-on-surface">
+                  <span className="font-medium text-on-surface">
                     {term(attempt.academic_term_id)}
                   </span>
                   <span className="flex items-center gap-2 text-on-surface-variant">
@@ -141,10 +141,8 @@ function Compare({ label, value, sub, mismatch }) {
           : "rounded-lg border border-outline-variant/70 p-3"
       }
     >
-      <p className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
-        {label}
-      </p>
-      <p className="mt-1 font-semibold text-on-surface">{value}</p>
+      <p className="text-label-sm font-medium text-on-surface-variant">{label}</p>
+      <p className="mt-1 font-medium text-on-surface">{value}</p>
       {sub && <p className="text-body-sm text-on-surface-variant">{sub}</p>}
     </div>
   );
@@ -153,9 +151,7 @@ function Compare({ label, value, sub, mismatch }) {
 function Fact({ label, value }) {
   return (
     <div>
-      <dt className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
-        {label}
-      </dt>
+      <dt className="text-label-sm font-medium text-on-surface-variant">{label}</dt>
       <dd className="mt-0.5 text-body-md text-on-surface">{value}</dd>
     </div>
   );

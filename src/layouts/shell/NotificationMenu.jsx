@@ -20,19 +20,19 @@ function getNotificationIcon(item) {
   if (item.severity === "action_required") {
     return {
       icon: "warning_amber",
-      bgClass: "bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400",
+      bgClass: "bg-warning-container text-on-warning-container",
     };
   }
   if (item.severity === "warning") {
     return {
       icon: "warning",
-      bgClass: "bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400",
+      bgClass: "bg-warning-container text-on-warning-container",
     };
   }
   if (item.severity === "success") {
     return {
       icon: "check_circle",
-      bgClass: "bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400",
+      bgClass: "bg-success-container text-on-success-container",
     };
   }
   if (item.type === "account") {
@@ -139,7 +139,7 @@ export function NotificationMenu({ unreadCount: passedUnreadCount }) {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring", duration: 0.35, bounce: 0.3 }}
             className={cn(
-              "absolute -top-0.5 -end-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-error px-1 text-[11px] font-bold leading-none text-white shadow-sm ring-2 ring-surface-container-lowest",
+              "absolute -top-0.5 -end-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-error px-1 text-[11px] font-medium leading-none text-on-error",
               unreadCount > 9 && "px-1.5",
             )}
           >
@@ -161,11 +161,11 @@ export function NotificationMenu({ unreadCount: passedUnreadCount }) {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-outline-variant/60 bg-surface-container/60 px-4 py-2.5">
               <div className="flex items-center gap-2">
-                <span className="font-serif text-title-md font-semibold text-on-surface">
+                <span className="font-serif text-title-md font-medium text-on-surface">
                   {t("notifications:title")}
                 </span>
                 {unreadCount > 0 && (
-                  <span className="rounded-full bg-primary-container px-2 py-0.5 text-label-xs font-semibold text-on-primary">
+                  <span className="rounded-full bg-primary-container px-2 py-0.5 text-label-xs font-medium text-on-primary">
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 )}
@@ -175,7 +175,7 @@ export function NotificationMenu({ unreadCount: passedUnreadCount }) {
                   type="button"
                   onClick={handleMarkAllRead}
                   disabled={markAllReadMutation.isPending}
-                  className="text-label-sm font-semibold text-primary transition-colors hover:text-primary/80 focus:outline-none"
+                  className="text-label-sm font-medium text-primary transition-colors hover:text-primary/80 focus:outline-none"
                 >
                   {t("notifications:markAllAsRead")}
                 </button>
@@ -205,7 +205,7 @@ export function NotificationMenu({ unreadCount: passedUnreadCount }) {
                   <div className="grid size-10 place-items-center rounded-full bg-surface-container text-on-surface-variant">
                     <Icon name="notifications_off" size={20} />
                   </div>
-                  <p className="mt-2 text-label-md font-semibold text-on-surface">
+                  <p className="mt-2 text-label-md font-medium text-on-surface">
                     {t("notifications:caughtUp")}
                   </p>
                   <p className="mt-0.5 text-body-xs text-on-surface-variant">
@@ -239,14 +239,14 @@ export function NotificationMenu({ unreadCount: passedUnreadCount }) {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-1.5">
                           <div className="flex min-w-0 items-center gap-1.5">
-                            <span className="truncate text-label-md font-semibold text-on-surface transition-colors group-hover:text-primary">
+                            <span className="truncate text-label-md font-medium text-on-surface transition-colors group-hover:text-primary">
                               {locTitle}
                             </span>
                             {!item.is_read && (
                               <span className="size-1.5 shrink-0 rounded-full bg-primary-container" />
                             )}
                           </div>
-                          <span className="shrink-0 text-[11px] text-on-surface-variant">
+                          <span className="shrink-0 text-label-sm text-on-surface-variant">
                             {formatRelativeTime(item.created_at)}
                           </span>
                         </div>
@@ -268,7 +268,7 @@ export function NotificationMenu({ unreadCount: passedUnreadCount }) {
                   setOpen(false);
                   navigate(PATHS.notifications);
                 }}
-                className="inline-flex items-center justify-center gap-1 text-label-sm font-semibold text-primary transition-colors hover:text-primary/80 focus:outline-none"
+                className="inline-flex items-center justify-center gap-1 text-label-sm font-medium text-primary transition-colors hover:text-primary/80 focus:outline-none"
               >
                 <span>{t("notifications:viewAll")}</span>
                 <Icon name="arrow_forward" size={14} flipRtl />

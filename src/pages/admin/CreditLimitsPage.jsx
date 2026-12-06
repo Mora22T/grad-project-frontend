@@ -130,7 +130,7 @@ export default function CreditLimitsPage() {
         const index = rules.indexOf(rule);
         return (
           <div className="flex items-center gap-1">
-            <span className="w-7 font-serif text-headline-sm font-semibold text-on-surface tabular-nums">
+            <span className="w-7 text-headline-sm font-medium text-on-surface tabular-nums">
               {formatNumber(rule.priority)}
             </span>
             <div className="flex flex-col">
@@ -162,7 +162,7 @@ export default function CreditLimitsPage() {
         <div className="flex flex-col gap-1" data-unstated={rule.is_unstated || undefined}>
           <span
             className={cn(
-              "font-semibold",
+              "font-medium",
               rule.category === "remedial"
                 ? "text-error"
                 : rule.category === "honor"
@@ -190,7 +190,7 @@ export default function CreditLimitsPage() {
         rule.max_credits !== null ? (
           <span
             className={cn(
-              "inline-flex rounded-md border px-2.5 py-1 font-semibold tabular-nums",
+              "inline-flex rounded-md border px-2.5 py-1 font-medium tabular-nums",
               rule.category === "remedial"
                 ? "border-error/30 bg-error-container text-on-error-container"
                 : rule.category === "honor" || rule.category === "population"
@@ -211,7 +211,7 @@ export default function CreditLimitsPage() {
       header: t("columns.minCredits"),
       render: (rule) =>
         rule.min_credits !== null ? (
-          <span className="font-semibold tabular-nums">{credits(rule.min_credits)}</span>
+          <span className="font-medium tabular-nums">{credits(rule.min_credits)}</span>
         ) : rule.rule_kind === "floor_waived" ? (
           <Badge tone="neutral" icon="block">
             {t("floorWaived")}
@@ -227,7 +227,7 @@ export default function CreditLimitsPage() {
         const style = CATEGORY_STYLE[rule.category] ?? CATEGORY_STYLE.standard;
         return (
           <div className="flex flex-col items-start gap-1">
-            <Badge tone={style.tone} icon={style.icon} className="uppercase">
+            <Badge tone={style.tone} icon={style.icon} className="">
               {t(`categories.${rule.category}`)}
             </Badge>
             <span className="text-body-sm text-on-surface-variant">{rule.source_reference}</span>
@@ -291,10 +291,8 @@ export default function CreditLimitsPage() {
         </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-label-lg font-semibold tracking-wider text-on-surface uppercase">
-              {t("protocol.title")}
-            </h2>
-            <Badge tone="outline" className="uppercase">
+            <h2 className="text-label-lg font-medium text-on-surface">{t("protocol.title")}</h2>
+            <Badge tone="outline" className="">
               {t("protocol.badge")}
             </Badge>
           </div>
@@ -364,7 +362,7 @@ export default function CreditLimitsPage() {
             }
             hint={
               s && (
-                <span className={s.unstated_count ? "font-semibold text-error" : undefined}>
+                <span className={s.unstated_count ? "font-medium text-error" : undefined}>
                   {s.unstated_count ? t("stats.actionRequired") : t("stats.noGaps")}
                 </span>
               )
@@ -396,7 +394,7 @@ export default function CreditLimitsPage() {
           <ul className="flex flex-col gap-1">
             {s.open_gaps.map((gap) => (
               <li key={gap.id}>
-                <span className="font-semibold">{t("gap.link", { id: formatNumber(gap.id) })}</span>{" "}
+                <span className="font-medium">{t("gap.link", { id: formatNumber(gap.id) })}</span>{" "}
                 {gap.description} {gap.notes}
               </li>
             ))}
@@ -407,7 +405,7 @@ export default function CreditLimitsPage() {
       <Card>
         <div className="flex flex-col gap-3 border-b border-outline-variant/70 p-4 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex min-w-0 flex-wrap items-center gap-3">
-            <span className="text-label-lg font-semibold text-on-surface">{t("scopeLabel")}</span>
+            <span className="text-label-lg font-medium text-on-surface">{t("scopeLabel")}</span>
             {summary.isPending ? (
               <Skeleton className="h-9 w-56" />
             ) : (
@@ -494,10 +492,10 @@ export default function CreditLimitsPage() {
         <Card className="flex flex-col p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+              <p className="text-label-sm font-medium text-on-surface-variant">
                 {t("authority.eyebrow")}
               </p>
-              <h2 className="mt-1 font-serif text-headline-md font-semibold text-on-surface">
+              <h2 className="mt-1 font-serif text-headline-md font-medium text-on-surface">
                 {t("authority.title")}
               </h2>
             </div>
@@ -514,7 +512,7 @@ export default function CreditLimitsPage() {
               >
                 <Icon name={icon} size={20} className={cn("mt-0.5", color)} />
                 <div>
-                  <p className="font-semibold text-on-surface">{t(`authority.${key}Title`)}</p>
+                  <p className="font-medium text-on-surface">{t(`authority.${key}Title`)}</p>
                   <p className="mt-0.5 text-body-sm text-on-surface-variant">
                     {t(`authority.${key}Body`)}
                   </p>
@@ -523,12 +521,12 @@ export default function CreditLimitsPage() {
             ))}
           </ul>
           <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/70 pt-3 text-body-sm">
-            <span className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+            <span className="text-label-sm font-medium text-on-surface-variant">
               {t("authority.footer")}
             </span>
             <Link
               to={PATHS.admin.bylaws}
-              className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
             >
               {t("authority.link")}
               <Icon name="arrow_forward" size={16} flipRtl />

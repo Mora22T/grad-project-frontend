@@ -2486,7 +2486,7 @@
   "auth": {
     "signInTitle": "تسجيل الدخول",
     "signInSubtitle": "نظام تخطيط طرح المواد الدراسية",
-    "welcomeSubtitle": "أهلًا بعودتك! سجّل الدخول للمتابعة.",
+    "welcomeSubtitle": "سجّل الدخول للمتابعة",
     "username": "اسم المستخدم",
     "institutionalEmail": "البريد الجامعي",
     "usernameOrEmail": "اسم المستخدم أو البريد",
@@ -3904,7 +3904,7 @@
     "viewDetails": "عرض التفاصيل",
     "viewAll": "عرض كل الإشعارات",
     "unread": "غير مقروء",
-    "caughtUp": "لا جديد عندك!",
+    "caughtUp": "لا جديد عندك",
     "noRecent": "لا توجد إشعارات جديدة الآن",
     "preferencesDesc": "اختر طريقة وصول الإشعارات إليك، {{username}} ({{role}}).",
     "preferencesOptions": {
@@ -3984,7 +3984,7 @@
       "resolved": "تم"
     },
     "empty": {
-      "title": "لا جديد عندك!",
+      "title": "لا جديد عندك",
       "body": "ليس لديك إشعارات الآن.",
       "filteredTitle": "لا توجد نتائج",
       "filteredBody": "لا توجد إشعارات تطابق التصفية أو البحث.",

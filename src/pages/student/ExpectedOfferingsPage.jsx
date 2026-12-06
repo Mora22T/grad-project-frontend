@@ -119,7 +119,7 @@ export default function ExpectedOfferingsPage() {
       render: (row) => (
         <div className="min-w-0">
           <Link
-            className="font-semibold text-primary hover:underline"
+            className="font-medium text-primary hover:underline"
             to={detailsUrl(row.course_id)}
           >
             <bdi>{row.code}</bdi>
@@ -174,7 +174,7 @@ export default function ExpectedOfferingsPage() {
       align: "end",
       render: (row) => (
         <Link
-          className="inline-flex items-center gap-1 text-label-md font-semibold whitespace-nowrap text-primary hover:underline"
+          className="inline-flex items-center gap-1 text-label-md font-medium whitespace-nowrap text-primary hover:underline"
           to={detailsUrl(row.course_id)}
         >
           {t("table.offeringDetails")}

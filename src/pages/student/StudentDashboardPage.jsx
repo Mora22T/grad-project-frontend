@@ -45,10 +45,8 @@ function EnumBadge({ t, group, value, tones }) {
 function Token({ label, children }) {
   return (
     <div className="min-w-0">
-      <dt className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
-        {label}
-      </dt>
-      <dd className="mt-1 font-semibold text-on-surface">{children}</dd>
+      <dt className="text-label-sm font-medium text-on-surface-variant">{label}</dt>
+      <dd className="mt-1 font-medium text-on-surface">{children}</dd>
     </div>
   );
 }
@@ -140,7 +138,7 @@ export default function StudentDashboardPage() {
         title={t("header.title")}
         description={
           <>
-            {t("header.signedInAs")} <bdi className="font-mono font-semibold">{studentLabel}</bdi>
+            {t("header.signedInAs")} <bdi className="font-mono font-medium">{studentLabel}</bdi>
           </>
         }
         meta={
@@ -179,7 +177,7 @@ export default function StudentDashboardPage() {
               <Icon name="monitoring" size={20} />
             </span>
             <div>
-              <p className="text-label-md font-semibold text-on-surface">
+              <p className="text-label-md font-medium text-on-surface">
                 {t("forecast.title", { term: planningTerm })}
               </p>
               <p className="mt-0.5 text-body-sm text-on-surface-variant">
@@ -289,7 +287,7 @@ export default function StudentDashboardPage() {
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <bdi className="font-mono text-headline-sm font-semibold text-on-surface">
+                <bdi className="font-mono text-headline-sm font-medium text-on-surface">
                   {studentLabel}
                 </bdi>
                 {summary.standing && <Badge tone="info">{standingLabel}</Badge>}
@@ -312,7 +310,7 @@ export default function StudentDashboardPage() {
           <div className="mx-5 mb-5 flex items-center gap-2 rounded-lg bg-surface-container-low p-3 text-body-sm">
             <Icon name="support_agent" size={18} className="text-primary" />
             <span className="text-on-surface-variant">{t("profile.advisor")}</span>
-            <span className="font-semibold text-on-surface">
+            <span className="font-medium text-on-surface">
               {advisorName ?? t("profile.noAdvisor")}
             </span>
           </div>
@@ -323,7 +321,7 @@ export default function StudentDashboardPage() {
             </span>
             <Link
               to={PATHS.student.academicData}
-              className="inline-flex items-center gap-0.5 font-semibold text-primary hover:underline"
+              className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline"
             >
               {t("links.academicData")}
               <Icon name="arrow_forward" size={14} className="rtl:-scale-x-100" />
@@ -349,7 +347,7 @@ export default function StudentDashboardPage() {
               ].map(([key, value]) => (
                 <div key={key} className="rounded-lg bg-surface-container-low p-3">
                   <dt className="text-body-sm text-on-surface-variant">{t(`plan.${key}`)}</dt>
-                  <dd className="font-serif text-headline-sm font-semibold text-on-surface">
+                  <dd className="font-serif text-headline-sm font-medium text-on-surface">
                     {planCount(value)}
                   </dd>
                 </div>
@@ -367,7 +365,7 @@ export default function StudentDashboardPage() {
             <span>{t("plan.footer")}</span>
             <Link
               to={PATHS.student.myCourses}
-              className="inline-flex items-center gap-0.5 font-semibold text-primary hover:underline"
+              className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline"
             >
               {t("links.myCourses")}
               <Icon name="arrow_forward" size={14} className="rtl:-scale-x-100" />
@@ -409,7 +407,7 @@ export default function StudentDashboardPage() {
           <div className="overflow-x-auto px-5 pb-5">
             <table className="w-full border-collapse text-start text-body-sm">
               <thead>
-                <tr className="border-b border-outline-variant bg-surface-container text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+                <tr className="border-b border-outline-variant bg-surface-container text-label-sm font-medium text-on-surface-variant">
                   <th className="px-3 py-2.5 text-start">{t("expected.code")}</th>
                   <th className="px-3 py-2.5 text-start">{t("expected.courseTitle")}</th>
                   <th className="px-3 py-2.5 text-start">{t("expected.credits")}</th>
@@ -424,7 +422,7 @@ export default function StudentDashboardPage() {
                     key={item.course_id}
                     className="transition-colors hover:bg-surface-container-low"
                   >
-                    <td className="px-3 py-3 font-mono font-semibold whitespace-nowrap">
+                    <td className="px-3 py-3 font-mono font-medium whitespace-nowrap">
                       <Link
                         to={offeringPath(item.course_id)}
                         className="text-primary hover:underline"
@@ -432,7 +430,7 @@ export default function StudentDashboardPage() {
                         {item.code}
                       </Link>
                     </td>
-                    <td className="px-3 py-3 font-semibold text-on-surface">{item.title}</td>
+                    <td className="px-3 py-3 font-medium text-on-surface">{item.title}</td>
                     <td className="px-3 py-3 font-mono">{formatNumber(item.credits)}</td>
                     <td className="px-3 py-3">
                       <div className="flex flex-col items-start gap-1">
@@ -493,7 +491,7 @@ export default function StudentDashboardPage() {
           <div className="overflow-x-auto px-5 pb-5">
             <table className="w-full border-collapse text-start text-body-sm">
               <thead>
-                <tr className="border-b border-outline-variant bg-surface-container text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+                <tr className="border-b border-outline-variant bg-surface-container text-label-sm font-medium text-on-surface-variant">
                   <th className="px-3 py-2.5 text-start">{t("expected.code")}</th>
                   <th className="px-3 py-2.5 text-start">{t("expected.courseTitle")}</th>
                   <th className="px-3 py-2.5 text-start">{t("expected.credits")}</th>
@@ -507,10 +505,10 @@ export default function StudentDashboardPage() {
                     key={`${item.course_id}-${i}`}
                     className="transition-colors hover:bg-surface-container-low"
                   >
-                    <td className="px-3 py-3 font-mono font-semibold text-primary whitespace-nowrap">
+                    <td className="px-3 py-3 font-mono font-medium text-primary whitespace-nowrap">
                       {item.code}
                     </td>
-                    <td className="px-3 py-3 font-semibold text-on-surface">{item.title}</td>
+                    <td className="px-3 py-3 font-medium text-on-surface">{item.title}</td>
                     <td className="px-3 py-3 font-mono">{formatNumber(item.credits)}</td>
                     <td className="px-3 py-3 text-on-surface-variant">{termLabel(item.term)}</td>
                     <td className="px-3 py-3">
@@ -549,7 +547,7 @@ export default function StudentDashboardPage() {
               />
             </div>
             <div>
-              <p className="text-label-md font-semibold text-on-surface group-hover:text-primary">
+              <p className="text-label-md font-medium text-on-surface group-hover:text-primary">
                 {t(`links.${key}`)}
               </p>
               <p className="mt-1 text-body-sm text-on-surface-variant">{t(`links.${key}Desc`)}</p>

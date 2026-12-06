@@ -27,7 +27,7 @@ export function Dialog({ open, onClose, title, description, footer, size = "md",
       data-closing={closing || undefined}
       className={cn(
         "ui-modal m-auto w-[calc(100%-2rem)] rounded-xl border border-outline-variant bg-surface-container-lowest p-0 text-on-surface shadow-overlay",
-        "backdrop:bg-inverse-surface/40 backdrop:backdrop-blur-[2px]",
+        "backdrop:bg-inverse-surface/40",
         SIZES[size],
       )}
     >
@@ -36,7 +36,7 @@ export function Dialog({ open, onClose, title, description, footer, size = "md",
           <div className="flex max-h-[85dvh] flex-col">
             <header className="flex items-start justify-between gap-4 border-b border-outline-variant/70 px-6 py-4">
               <div>
-                <h2 id={titleId} className="font-serif text-headline-md font-semibold">
+                <h2 id={titleId} className="font-serif text-headline-md font-medium">
                   {title}
                 </h2>
                 {description && (

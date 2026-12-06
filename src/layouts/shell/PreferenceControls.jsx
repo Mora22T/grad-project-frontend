@@ -37,7 +37,7 @@ export function PreferenceControls({ className, saveToAccount = false }) {
         aria-label={t("preferences.toggleLanguage")}
         title={t("preferences.toggleLanguage")}
         lang={language === "ar" ? "en" : "ar"}
-        className="pressable grid h-10 min-w-10 place-items-center rounded-md px-2 text-label-lg font-semibold text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+        className="pressable grid h-10 min-w-10 place-items-center rounded-md px-2 text-label-lg font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
       >
         {language === "ar" ? "EN" : "ع"}
       </button>

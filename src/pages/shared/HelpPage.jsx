@@ -68,7 +68,7 @@ export default function HelpPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 pb-12 sm:space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/40 pb-4">
-        <div className="flex items-center gap-2 text-label-sm font-semibold text-on-surface-variant">
+        <div className="flex items-center gap-2 text-label-sm font-medium text-on-surface-variant">
           <Icon name="help" size={18} className="text-primary" />
           <span>{localized.roleContent.governance}</span>
         </div>
@@ -76,7 +76,7 @@ export default function HelpPage() {
       </div>
 
       <header>
-        <h1 className="font-serif text-headline-lg font-semibold tracking-tight text-on-surface sm:text-headline-xl">
+        <h1 className="font-serif text-headline-lg font-medium tracking-tight text-on-surface sm:text-headline-xl">
           {t("title")}
         </h1>
         <p className="mt-2 text-body-md text-on-surface-variant sm:text-body-lg">
@@ -115,9 +115,7 @@ export default function HelpPage() {
           <div className="flex items-start gap-3">
             <Icon name="verified_user" size={21} className="mt-0.5 shrink-0 text-primary" />
             <div>
-              <h2 className="text-label-sm font-bold uppercase tracking-wider text-primary">
-                {t("guidingPrinciple")}
-              </h2>
+              <h2 className="text-label-sm font-medium text-primary">{t("guidingPrinciple")}</h2>
               <p className="mt-2 font-serif text-headline-sm leading-snug text-on-surface">
                 {t(`principles.${role}`)}
               </p>
@@ -127,7 +125,7 @@ export default function HelpPage() {
 
         {localized.pillars.length > 0 && (
           <div className="space-y-4">
-            <h2 className="font-serif text-headline-sm font-semibold text-on-surface sm:text-headline-md">
+            <h2 className="font-serif text-headline-sm font-medium text-on-surface sm:text-headline-md">
               {t("mechanismsTitle")}
             </h2>
             <div className="grid gap-3 md:grid-cols-3">
@@ -138,11 +136,11 @@ export default function HelpPage() {
                 >
                   <div className="flex items-center gap-2 text-primary">
                     <Icon name={PILLAR_ICONS[index % PILLAR_ICONS.length]} size={20} />
-                    <span className="text-label-sm font-semibold text-on-surface-variant">
+                    <span className="text-label-sm font-medium text-on-surface-variant">
                       {pillar.num}
                     </span>
                   </div>
-                  <h3 className="mt-3 font-semibold text-on-surface">{pillar.title}</h3>
+                  <h3 className="mt-3 font-medium text-on-surface">{pillar.title}</h3>
                   <p className="mt-2 text-body-sm leading-relaxed text-on-surface-variant">
                     {pillar.description}
                   </p>
@@ -158,9 +156,7 @@ export default function HelpPage() {
         {localized.workflow.length > 0 && (
           <section className="space-y-4 rounded-lg border border-outline-variant/40 bg-surface-container-low/60 p-4 sm:p-5">
             <div className="border-b border-outline-variant/40 pb-3">
-              <h2 className="font-semibold text-on-surface">
-                {localized.roleContent.workflowTitle}
-              </h2>
+              <h2 className="font-medium text-on-surface">{localized.roleContent.workflowTitle}</h2>
               <p className="mt-1 text-body-xs text-on-surface-variant">
                 {localized.roleContent.workflowBadge}
               </p>
@@ -171,10 +167,10 @@ export default function HelpPage() {
                   key={step}
                   className="rounded-md border border-outline-variant/40 bg-surface-container-lowest p-3"
                 >
-                  <span className="text-label-sm font-bold text-primary">
+                  <span className="text-label-sm font-medium text-primary">
                     {String(step).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-2 text-label-md font-semibold text-on-surface">
+                  <h3 className="mt-2 text-label-md font-medium text-on-surface">
                     {content.title}
                   </h3>
                   <p className="mt-1 text-body-xs text-on-surface-variant">{content.subtitle}</p>
@@ -191,7 +187,7 @@ export default function HelpPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2
               id="help-faqs-title"
-              className="font-serif text-headline-sm font-semibold text-on-surface sm:text-headline-md"
+              className="font-serif text-headline-sm font-medium text-on-surface sm:text-headline-md"
             >
               {t("operationalFaqs")}
               {searchQuery && (
@@ -236,7 +232,7 @@ export default function HelpPage() {
                       aria-expanded={isExpanded}
                       aria-controls={answerId}
                       onClick={() => toggleFaq(id)}
-                      className="flex w-full items-center justify-between gap-4 p-4 text-start font-semibold text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="flex w-full items-center justify-between gap-4 p-4 text-start font-medium text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       <span>{question}</span>
                       <Icon
@@ -272,7 +268,7 @@ export default function HelpPage() {
         </section>
 
         <footer className="border-t border-outline-variant/40 pt-4 text-body-sm text-on-surface-variant">
-          <span className="font-semibold text-on-surface">{t("footnote.contacts")} </span>
+          <span className="font-medium text-on-surface">{t("footnote.contacts")} </span>
           <span>{t("footnote.committee")} · </span>
           <a
             href="mailto:registrar@nu.edu.eg"

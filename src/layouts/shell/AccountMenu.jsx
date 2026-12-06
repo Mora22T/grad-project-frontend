@@ -44,7 +44,7 @@ export function AccountMenu({ user, role, onSignOut }) {
           />
           {user && (
             <span className="hidden text-start leading-tight xl:block">
-              <span className="block text-label-md font-semibold text-on-surface">
+              <span className="block text-label-md font-medium text-on-surface">
                 {user.displayName}
               </span>
               <span className="block text-label-sm text-primary">{t(`common:roles.${role}`)}</span>

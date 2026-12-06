@@ -104,7 +104,7 @@ export function BylawComparison({ bylaws, loading, crossMergeAllowed }) {
     {
       key: "dimension",
       header: t("compare.dimension"),
-      className: "font-semibold",
+      className: "font-medium",
       render: (row) => t(`compare.rows.${row.id}`),
     },
     ...bylaws.map((bylaw) => ({
@@ -115,7 +115,7 @@ export function BylawComparison({ bylaws, loading, crossMergeAllowed }) {
           <span className="font-normal tracking-normal normal-case">{cohortLabel(bylaw)}</span>
         </span>
       ),
-      className: bylaw.id === latestId ? "font-semibold text-primary" : undefined,
+      className: bylaw.id === latestId ? "font-medium text-primary" : undefined,
       render: (row) => row.value(bylaw),
     })),
     {
@@ -135,7 +135,7 @@ export function BylawComparison({ bylaws, loading, crossMergeAllowed }) {
         title={t("compare.title")}
         subtitle={t("compare.subtitle")}
         actions={
-          <span className="rounded-md bg-primary-fixed px-3 py-1.5 text-label-sm font-semibold tracking-wider text-on-primary-fixed uppercase">
+          <span className="rounded-md bg-primary-fixed px-3 py-1.5 text-label-sm font-medium text-on-primary-fixed">
             {t("compare.matrix")}
           </span>
         }
@@ -151,11 +151,11 @@ export function BylawComparison({ bylaws, loading, crossMergeAllowed }) {
             minWidth={240 + bylaws.length * 200 + 200}
           />
           <div className="flex flex-col gap-2 border-t border-outline-variant/70 bg-primary-fixed/40 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <span className="font-semibold text-on-surface">{t("compare.crossMerge")}</span>
+            <span className="font-medium text-on-surface">{t("compare.crossMerge")}</span>
             {crossMergeAllowed ? (
               <span className="text-body-md text-on-surface">{t("compare.mergeAllowed")}</span>
             ) : (
-              <span className="flex items-center gap-2 font-semibold text-error">
+              <span className="flex items-center gap-2 font-medium text-error">
                 <Icon name="cancel" size={18} />
                 {t("compare.mergeProhibited")}
               </span>

@@ -67,7 +67,7 @@ export function IssuesPanel({ batch, severity, onSeverityChange }) {
       key: "row_number",
       header: t("issues.columns.row"),
       render: (issue) => (
-        <span dir="ltr" className="font-mono font-semibold whitespace-nowrap text-primary">
+        <span dir="ltr" className="font-mono font-medium whitespace-nowrap text-primary">
           ROW-{issue.row_number}
         </span>
       ),
@@ -95,7 +95,7 @@ export function IssuesPanel({ batch, severity, onSeverityChange }) {
       key: "outcome",
       header: t("issues.columns.status"),
       render: (issue) => (
-        <Badge tone={OUTCOME_TONE[issue.outcome]} dot className="uppercase">
+        <Badge tone={OUTCOME_TONE[issue.outcome]} dot className="">
           {t(`outcomes.${issue.outcome}`)}
         </Badge>
       ),
@@ -110,10 +110,10 @@ export function IssuesPanel({ batch, severity, onSeverityChange }) {
             dir="ltr"
             className={
               issue.severity === "error"
-                ? "font-mono text-label-md font-semibold text-error rtl:text-end"
+                ? "font-mono text-label-md font-medium text-error rtl:text-end"
                 : issue.severity === "warning"
-                  ? "font-mono text-label-md font-semibold text-warning rtl:text-end"
-                  : "font-mono text-label-md font-semibold text-on-surface-variant rtl:text-end"
+                  ? "font-mono text-label-md font-medium text-warning rtl:text-end"
+                  : "font-mono text-label-md font-medium text-on-surface-variant rtl:text-end"
             }
           >
             {issue.code}
@@ -132,7 +132,7 @@ export function IssuesPanel({ batch, severity, onSeverityChange }) {
             {issue.data_gap_id && (
               <Link
                 to={`${PATHS.admin.dataGaps}?gap=${issue.data_gap_id}`}
-                className="font-semibold text-primary hover:underline"
+                className="font-medium text-primary hover:underline"
               >
                 {t("issues.gapLink", { code: `GAP-${String(issue.data_gap_id).padStart(3, "0")}` })}
               </Link>
@@ -186,7 +186,7 @@ export function IssuesPanel({ batch, severity, onSeverityChange }) {
       <div className="flex flex-col gap-3 border-b border-outline-variant/70 p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="font-serif text-headline-sm font-semibold text-on-surface">
+            <h2 className="font-serif text-headline-sm font-medium text-on-surface">
               {t("issues.title")}
             </h2>
             <p className="text-body-sm text-on-surface-variant">

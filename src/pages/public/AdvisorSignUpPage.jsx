@@ -12,15 +12,12 @@ const USERNAME = /^[a-z0-9._-]{3,64}$/;
 function AuthField({ id, label, icon, error, hint, ...input }) {
   return (
     <div className="flex flex-col gap-1">
-      <label
-        htmlFor={id}
-        className="text-[11px] sm:text-xs font-semibold text-[#123B70] dark:text-blue-200"
-      >
+      <label htmlFor={id} className="text-body-sm font-medium text-on-surface">
         {label}
       </label>
       <div className="relative">
         <span
-          className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+          className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
           aria-hidden="true"
         >
           <Icon name={icon} size={17} />
@@ -29,10 +26,10 @@ function AuthField({ id, label, icon, error, hint, ...input }) {
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? `${id}-note` : undefined}
-          className={`h-9.5 sm:h-10 w-full rounded-lg border bg-white dark:bg-slate-800/80 ps-9.5 pe-4 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors focus:border-[#123B70] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#123B70]/15 dark:focus:ring-blue-400/20 focus:outline-none ${
+          className={`h-10 w-full rounded-lg border bg-surface-container-lowest ps-10 pe-4 text-body-md text-on-surface placeholder:text-outline transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none ${
             error
-              ? "border-red-500 focus:border-red-500"
-              : "border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600"
+              ? "border-error focus:border-error focus:ring-error/20"
+              : "border-outline-variant hover:border-outline"
           }`}
           {...input}
         />
@@ -40,7 +37,7 @@ function AuthField({ id, label, icon, error, hint, ...input }) {
       {(error || hint) && (
         <p
           id={`${id}-note`}
-          className={`flex items-center gap-1 text-[11px] ${error ? "text-red-600 dark:text-red-400" : "text-slate-500 dark:text-slate-400"}`}
+          className={`flex items-center gap-1 text-body-sm ${error ? "text-error" : "text-on-surface-variant"}`}
         >
           {error && <Icon name="error" size={13} />}
           <span>{error || hint}</span>
@@ -99,9 +96,9 @@ export default function AdvisorSignUpPage() {
 
   return (
     <AuthShell title={t("advisorSignUp.title")} subtitle={t("advisorSignUp.subtitle")}>
-      <form noValidate onSubmit={submit} className="flex flex-col gap-2.5 sm:gap-3">
+      <form noValidate onSubmit={submit} className="flex flex-col gap-4">
         {formError && (
-          <Alert tone="danger" className="text-xs sm:text-sm py-1.5 sm:py-2">
+          <Alert tone="danger" className="text-body-md py-2">
             {formError}
           </Alert>
         )}
@@ -147,16 +144,16 @@ export default function AdvisorSignUpPage() {
           onChange={set("confirm")}
           error={errors.confirm}
         />
-        <p className="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-2 text-[11px] text-slate-600 dark:text-slate-300">
+        <p className="rounded-lg bg-surface-container-low p-2 text-body-sm text-on-surface-variant">
           {t("advisorSignUp.assignmentNote")}
         </p>
         <button
           type="submit"
           disabled={submitting}
-          className="pressable mt-1 flex h-9.5 sm:h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#123B70] dark:bg-blue-600 hover:bg-[#0c2a52] dark:hover:bg-blue-500 px-4 text-xs sm:text-sm font-semibold text-white shadow-sm disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
+          className="pressable mt-1 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 px-4 text-body-md font-medium disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
         >
           {submitting ? (
-            <span className="size-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+            <span className="size-3.5 animate-spin rounded-full border-2 border-on-primary/30 border-t-on-primary" />
           ) : (
             <>
               <span>{t("advisorSignUp.submit")}</span>
@@ -164,12 +161,9 @@ export default function AdvisorSignUpPage() {
             </>
           )}
         </button>
-        <p className="text-center text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-center text-body-sm text-on-surface-variant">
           {t("advisorSignUp.haveAccount")}{" "}
-          <Link
-            to={PATHS.login}
-            className="font-semibold text-[#123B70] dark:text-blue-400 hover:underline"
-          >
+          <Link to={PATHS.login} className="font-medium text-on-surface hover:underline">
             {t("signInTitle")}
           </Link>
         </p>

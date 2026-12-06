@@ -79,7 +79,9 @@ describe("student sign-in", () => {
     fireEvent.change(screen.getByLabelText("University ID"), { target: { value: "000" } });
     fireEvent.click(screen.getByRole("button", { name: /Sign in/ }));
     await waitFor(() =>
-      expect(screen.getByText("We don't know this university ID. Check it and try again.")).toBeTruthy(),
+      expect(
+        screen.getByText("We don't know this university ID. Check it and try again."),
+      ).toBeTruthy(),
     );
   });
 

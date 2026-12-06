@@ -68,7 +68,7 @@ export function RequisitesCard({ bylawId, onAppend, onOpenCourse }) {
           type="button"
           dir="ltr"
           onClick={() => onOpenCourse(rule.course_id)}
-          className="font-semibold text-primary hover:underline"
+          className="font-medium text-primary hover:underline"
         >
           {rule.course_code}
         </button>
@@ -88,7 +88,7 @@ export function RequisitesCard({ bylawId, onAppend, onOpenCourse }) {
           <div className="flex flex-wrap items-center gap-2">
             <span
               dir={rule.requisite_type === "course" ? "ltr" : undefined}
-              className="font-semibold text-on-surface"
+              className="font-medium text-on-surface"
             >
               {label.primary}
             </span>

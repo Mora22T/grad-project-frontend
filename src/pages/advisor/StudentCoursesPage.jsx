@@ -81,7 +81,7 @@ export default function StudentCoursesPage() {
       key: "course",
       header: t("course"),
       render: (row) => (
-        <Link className="font-semibold text-primary hover:underline" to={offering(row.course_id)}>
+        <Link className="font-medium text-primary hover:underline" to={offering(row.course_id)}>
           <bdi>{row.code}</bdi>
           <span className="block font-normal">{row.title}</span>
           <small className="block font-normal text-on-surface-variant">
@@ -180,7 +180,7 @@ export default function StudentCoursesPage() {
             <StatCard label={t("remainingCourses")} value={formatNumber(data.counts.remaining)} />
             <StatCard label={t("eligibleCourses")} value={formatNumber(data.counts.eligible)} />
             <Card className="space-y-2 p-4">
-              <h2 className="font-semibold">{t("degreeProgress")}</h2>
+              <h2 className="font-medium">{t("degreeProgress")}</h2>
               <DegreeProgress row={data.summary} />
             </Card>
           </div>
@@ -282,7 +282,7 @@ export default function StudentCoursesPage() {
                   key={group.group_number}
                   className="space-y-2 rounded-lg bg-surface-container-low p-3"
                 >
-                  <h3 className="font-semibold">
+                  <h3 className="font-medium">
                     {t("group", { number: formatNumber(group.group_number) })}
                   </h3>
                   <ul className="space-y-2">

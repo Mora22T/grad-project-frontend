@@ -112,10 +112,10 @@ export default function GradeScalesPage() {
           <Icon name="gavel" size={22} />
         </span>
         <div className="min-w-0 flex-1">
-          <Badge tone="primary" className="uppercase">
+          <Badge tone="primary" className="">
             {t("alert.badge")}
           </Badge>
-          <p className="mt-2 font-serif text-headline-md font-semibold text-on-surface">
+          <p className="mt-2 font-serif text-headline-md font-medium text-on-surface">
             {t("alert.quote")}
           </p>
           <p className="mt-1 max-w-3xl text-body-md text-on-surface-variant">{t("alert.body")}</p>

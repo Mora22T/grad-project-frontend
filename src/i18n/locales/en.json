@@ -2146,14 +2146,14 @@
     }
   },
   "advisor": {
-    "dashboard": "Advisor Dashboard",
+    "dashboard": "Advisor dashboard",
     "dashboardIntro": "See your students' degree progress, who needs your help, and which courses are coming up.",
-    "students": "Your Students",
+    "students": "Your students",
     "studentsIntro": "Browse the students assigned to you.",
-    "offerings": "Offering Forecast",
-    "offeringDetail": "Course Offering Details",
+    "offerings": "Offering forecast",
+    "offeringDetail": "Course offering details",
     "offeringDetailNamed": "Course Offering Details: {{code}}",
-    "studentOverview": "Student Overview",
+    "studentOverview": "Student overview",
     "studentOverviewNamed": "Student Overview: {{name}}",
     "studentCoursesNamed": "Courses Linked to Offerings: {{name}}",
     "readOnly": "View only",
@@ -2312,7 +2312,7 @@
     "requisites": "Prerequisites",
     "inspect": "View",
     "unresolvedEligibility": "We couldn't check some requirements with the saved records.",
-    "sequenceAudit": "Course Order and Term Forecast Check",
+    "sequenceAudit": "Course order and term forecast check",
     "standingRequirements": "Year level requirements",
     "nextStanding": "Next year level",
     "requisiteLogic": "A student must meet every requirement in one group. Each group is another way to qualify.",
@@ -2321,7 +2321,7 @@
     "placement": "Placement test",
     "minimumStandingCredits": "Minimum passed credits · {{count}}",
     "offeringsIntro": "See expected demand and opening status for each term.",
-    "offeringMatrix": "Course Offerings by Term",
+    "offeringMatrix": "Course offerings by term",
     "headcount": "Expected students",
     "unresolvedPairs": "Pairs still open",
     "impliedSections": "Sections needed",
@@ -2333,12 +2333,12 @@
     "forecastMethod": "Forecast method",
     "relevance": "Link to your students",
     "adviseeRelevantOnly": "Only my students' courses",
-    "demandDistribution": "Spread of Expected Students",
+    "demandDistribution": "Spread of expected students",
     "bylawTotalsHint": "Each bylaw is counted on its own.",
     "component": "Component",
     "weeklyHours": "Hours per week",
     "classSize": "Maximum class size",
-    "capacity": "Sections and Seats",
+    "capacity": "Sections and seats",
     "capacityHint": "We work out sections from the expected demand and the class size limit.",
     "noComponents": "No seat details for this course.",
     "offeringDecision": "Offering decision",
@@ -2346,13 +2346,13 @@
     "decisionDate": "Decision date",
     "decisionNotes": "Notes",
     "noDecision": "No opening decision yet.",
-    "ruleEvidence": "Forecast Evidence by Rule",
+    "ruleEvidence": "Forecast evidence by rule",
     "rule": "Rule",
     "evidenceLines": "Evidence lines",
     "trimmed": "Cut by credit limit",
     "reason": "Reason",
     "noEvidence": "No rule evidence yet.",
-    "unresolvedReasons": "Why Some Pairs Are Still Open",
+    "unresolvedReasons": "Why some pairs are still open",
     "noReasons": "No reasons recorded.",
     "forecastAvailable": "Forecast available",
     "viewOnly": "View only. The coordinator decides which courses open.",
@@ -2368,7 +2368,7 @@
     "noCurrentTerm": "No courses are registered this term.",
     "creditHours": "Credit hours: {{count}}",
     "unresolvedMeaning": "Still open means we haven't checked this rule yet.",
-    "courseDemand": "Expected Students by Course",
+    "courseDemand": "Expected students by course",
     "courseDemandHint": "Courses on this page that have demand. Navy bars are 2025 bylaw courses. Grey bars are old CS bylaw courses.",
     "instructionalFormat": "Class format",
     "labSession": "Lab session",
@@ -2378,7 +2378,7 @@
     "weeklyHoursValue": "{{component}} ({{count}} hrs/wk)"
   },
   "advisorAssignments": {
-    "title": "Advisor Assignments",
+    "title": "Advisor assignments",
     "intro": "Give students to advisors, move them to another advisor, or remove them. Each student has one advisor.",
     "advisors": "Advisors",
     "advisorsHint": "Pick an advisor to see their students",
@@ -2416,7 +2416,7 @@
   "auth": {
     "signInTitle": "Sign in",
     "signInSubtitle": "Academic Course Offering Planning System",
-    "welcomeSubtitle": "Welcome back! Sign in to continue.",
+    "welcomeSubtitle": "Sign in to continue",
     "username": "Username",
     "institutionalEmail": "University email",
     "usernameOrEmail": "Username or email",
@@ -2702,7 +2702,7 @@
     }
   },
   "coordinatorDashboard": {
-    "title": "Coordinator Dashboard",
+    "title": "Coordinator dashboard",
     "description": "The latest forecast run for a term, and the courses that still need an opening decision.",
     "noRun": "No forecast run for this term yet",
     "noRunBody": "Start a run to see headcounts and implied sections for each course.",
@@ -2803,7 +2803,7 @@
     }
   },
   "coordinatorForecastRuns": {
-    "title": "Forecast Runs",
+    "title": "Forecast runs",
     "description": "See the forecast runs for a term. Start a new run and open its results.",
     "engine": "PHASE1-BASELINE v1",
     "newRun": "New run",
@@ -2907,9 +2907,9 @@
     "provisioning": "Components to open",
     "decisionPolicy": "Choose whether to open each component. You can't change the implied section counts.",
     "noComponentRecord": "No components are listed for this course. You can still choose whether to open courses that have no components.",
-    "decisionTitle": "Offering Decision",
+    "decisionTitle": "Offering decision",
     "decisionIntro": "Check the forecast demand and record which lectures, tutorials and labs to open for a term.",
-    "historyTitle": "Offering Decision History",
+    "historyTitle": "Offering decision history",
     "historyIntro": "See who approved each decision, when, and why.",
     "auditTrail": "Decision log",
     "courseFilter": "Filtered by course ID {{id}}",
@@ -2924,7 +2924,7 @@
     "noHistory": "No decisions match these filters.",
     "eventDetails": "Decision event for {{code}}",
     "decisionId": "Decision ID",
-    "rulesTitle": "Bylaw and Rule Reference",
+    "rulesTitle": "Bylaw and rule reference",
     "rulesIntro": "Compare the saved eligibility rules, credit limits, standing levels and grade scales.",
     "readOnly": "Read only",
     "comparison": "Bylaw comparison",
@@ -2982,7 +2982,7 @@
       "max_credits_summer": "Summer maximum credits",
       "senior_standing_min_credits": "Minimum credits for senior standing"
     },
-    "plansTitle": "Study Plan Baseline",
+    "plansTitle": "Study plan baseline",
     "plansIntro": "See the official plan sheets, how many students they cover, and the course slots for each semester.",
     "templates": "Templates",
     "newBylawWithoutSheet": "2025 students with no sheet",
@@ -3005,12 +3005,12 @@
     "noSlots": "No slots are saved for this template.",
     "studySemester": "Year {{year}} · {{term}}",
     "unavailableSlot": "Slot details aren't available",
-    "gapsTitle": "Cases Still Open",
+    "gapsTitle": "Cases still open",
     "gapsIntro": "See the missing or unclear data that affects forecasts.",
     "recordedCases": "Recorded cases",
     "openCases": "Open cases",
     "resolvedCases": "Resolved cases",
-    "registry": "Data Gaps & Unclear Data",
+    "registry": "Data gaps & unclear data",
     "case": "Case",
     "caseDetails": "Case {{id}}",
     "affected": "Affected item",
@@ -3052,7 +3052,7 @@
       "bylaw": "Bylaw",
       "plan_slot": "Study plan slot"
     },
-    "explainTitle": "Logs & Forecast Explanations",
+    "explainTitle": "Logs & forecast explanations",
     "explainIntro": "See saved forecasts and opening decisions next to their explanations.",
     "explainRecord": "Explain this record",
     "explanationRecords": "Selected records",
@@ -3063,7 +3063,7 @@
     "chooseCourses": "Courses to choose: {{count}}"
   },
   "coordinatorRuleReference": {
-    "rulesTitle": "Bylaw and Rule Reference",
+    "rulesTitle": "Bylaw and rule reference",
     "rulesIntro": "Compare the saved eligibility rules, credit limits, standing levels and grade scales.",
     "readOnly": "Read only",
     "comparison": "Bylaw comparison",
@@ -3127,7 +3127,7 @@
     "loadError": "We couldn't load the bylaw reference. Please try again."
   },
   "coordinatorStudyPlanBaseline": {
-    "plansTitle": "Study Plan Baseline",
+    "plansTitle": "Study plan baseline",
     "plansIntro": "See the official plan sheets, how many students they cover, and the course slots for each semester.",
     "readOnly": "Read only",
     "templates": "Templates",
@@ -3235,7 +3235,7 @@
       "summer": "Summer"
     },
     "synthetic": "Sample forecast data for planning review.",
-    "dashboard": "Coordinator Dashboard",
+    "dashboard": "Coordinator dashboard",
     "statuses": {
       "completed": "Completed",
       "running": "Running",
@@ -3268,7 +3268,7 @@
     "search": "Search by course code or title",
     "noMatching": "No courses match these filters.",
     "courseNotFound": "This course isn't in this run",
-    "courseForecasts": "Course Forecasts",
+    "courseForecasts": "Course forecasts",
     "courseForecastsIntro": "See the expected demand for each course in a forecast run, and the rules we used.",
     "method": "Method",
     "methods": {
@@ -3277,7 +3277,7 @@
     },
     "rules": "Rules used",
     "courseDetails": "Course Forecast Details: {{code}}",
-    "forecastMatrix": "Demand by Course",
+    "forecastMatrix": "Demand by course",
     "gaps": {
       "null_cap_student_count": "Credit limit missing",
       "first_year_undefined_student_count": "First-year status not set",
@@ -3322,7 +3322,7 @@
     "forecastCitation": "Saved forecast"
   },
   "help": {
-    "title": "Help Center",
+    "title": "Help center",
     "defaultSubtitle": "Guidelines, limits of the forecast, and who decides what.",
     "searchPlaceholder": "Search topics or questions…",
     "clearSearch": "Clear search",
@@ -3340,7 +3340,7 @@
       "sections": "Sections and sizes",
       "decisions": "Decisions and who makes them",
       "student_data": "Student records",
-      "advising": "Academic Advising",
+      "advising": "Academic advising",
       "explanations": "Explain assistant",
       "governance": "Admin and control",
       "account": "Account and settings"
@@ -3818,7 +3818,7 @@
     "offeringInformation": "Offering information",
     "notifications": "Notifications",
     "help": "Help",
-    "aiChat": "AI Chat",
+    "aiChat": "AI chat",
     "profile": "Profile",
     "advisorAssignments": "Advisor assignments"
   },
@@ -3834,7 +3834,7 @@
     "viewDetails": "View details",
     "viewAll": "View all notifications",
     "unread": "Unread",
-    "caughtUp": "You're all caught up!",
+    "caughtUp": "You're all caught up",
     "noRecent": "No new notifications right now",
     "preferencesDesc": "Choose how you get notifications, {{username}} ({{role}}).",
     "preferencesOptions": {
@@ -3870,15 +3870,15 @@
         "stream": "Log stream • Computer Science",
         "engine": "Bylaw Engine v4.2",
         "subtitle": "System activity, check results and admin updates.",
-        "card1": "Unread Alerts",
-        "card2": "Action Required",
+        "card1": "Unread alerts",
+        "card2": "Action required",
         "card3": "Checks passed"
       },
       "coordinator": {
         "stream": "Academic coordination • Course offerings",
         "engine": "Fall 2026 Planning",
         "subtitle": "Planning updates, scheduling alerts and things waiting for you.",
-        "card1": "Unread Alerts",
+        "card1": "Unread alerts",
         "card2": "Waiting for approval",
         "card3": "Scheduling conflicts"
       },
@@ -3886,7 +3886,7 @@
         "stream": "Advising • Student support",
         "engine": "Faculty of CS",
         "subtitle": "Updates about your students, planning alerts and open requests.",
-        "card1": "Unread Alerts",
+        "card1": "Unread alerts",
         "card2": "Open advising requests",
         "card3": "Students to follow up"
       },
@@ -3894,7 +3894,7 @@
         "stream": "Student portal • Academic record",
         "engine": "Degree progress",
         "subtitle": "Academic updates, course news and reminders.",
-        "card1": "Unread Notifications",
+        "card1": "Unread notifications",
         "card2": "Deadlines coming up",
         "card3": "Course updates"
       }
@@ -3914,7 +3914,7 @@
       "resolved": "Done"
     },
     "empty": {
-      "title": "You're all caught up!",
+      "title": "You're all caught up",
       "body": "You have no notifications right now.",
       "filteredTitle": "Nothing matches",
       "filteredBody": "No notifications match your filter or search.",
@@ -4057,7 +4057,7 @@
     }
   },
   "offeringDecisions": {
-    "title": "Offering Decisions",
+    "title": "Offering decisions",
     "intro": "Record which course components to open in each term.",
     "term": "Academic term",
     "termId": "Academic term ID",
@@ -4146,48 +4146,48 @@
       "profile": "Profile"
     },
     "admin": {
-      "dashboard": "Admin Dashboard",
-      "users": "User Management",
-      "universityData": "University Data Management",
-      "courses": "Course Management",
-      "programs": "Programs and Tracks",
-      "studyPlans": "Study Plan Management",
-      "bylaws": "Bylaw Management",
-      "creditLimits": "Credit Limit Management",
-      "gradeScales": "Grade Scale Management",
-      "terms": "Academic Term Management",
-      "imports": "Data Imports and Checks",
-      "dataGaps": "Data Gaps",
+      "dashboard": "Admin dashboard",
+      "users": "User management",
+      "universityData": "University data management",
+      "courses": "Course management",
+      "programs": "Programs and tracks",
+      "studyPlans": "Study plan management",
+      "bylaws": "Bylaw management",
+      "creditLimits": "Credit limit management",
+      "gradeScales": "Grade scale management",
+      "terms": "Academic term management",
+      "imports": "Data imports and checks",
+      "dataGaps": "Data gaps",
       "audit": "Logs"
     },
     "coordinator": {
-      "dashboard": "Coordinator Dashboard",
-      "forecastRuns": "Forecast Runs",
-      "forecastRunDetails": "Forecast Run Details",
-      "courseForecasts": "Course Forecasts",
-      "courseForecastDetails": "Course Forecast Details",
-      "sections": "Section Calculation",
-      "decisions": "Offering Decision",
-      "decisionHistory": "Offering Decision History",
-      "rules": "Bylaws and Rules",
-      "studyPlans": "Study Plan Baseline",
-      "dataGaps": "Open Cases",
-      "explain": "AI Explanation"
+      "dashboard": "Coordinator dashboard",
+      "forecastRuns": "Forecast runs",
+      "forecastRunDetails": "Forecast run details",
+      "courseForecasts": "Course forecasts",
+      "courseForecastDetails": "Course forecast details",
+      "sections": "Section calculation",
+      "decisions": "Offering decision",
+      "decisionHistory": "Offering decision history",
+      "rules": "Bylaws and rules",
+      "studyPlans": "Study plan baseline",
+      "dataGaps": "Open cases",
+      "explain": "AI explanation"
     },
     "student": {
-      "dashboard": "Student Dashboard",
-      "academicData": "My Academic Data",
-      "expectedOfferings": "Expected Course Offerings",
-      "offeringDetails": "Course Offering Details",
-      "myCourses": "My Courses"
+      "dashboard": "Student dashboard",
+      "academicData": "My academic data",
+      "expectedOfferings": "Expected course offerings",
+      "offeringDetails": "Course offering details",
+      "myCourses": "My courses"
     },
     "advisor": {
-      "dashboard": "Advisor Dashboard",
+      "dashboard": "Advisor dashboard",
       "students": "Students",
-      "studentOverview": "Student Academic Overview",
-      "studentCourses": "Student's Courses",
-      "offerings": "Course Offerings",
-      "offeringForecast": "Offering Forecast Details"
+      "studentOverview": "Student academic overview",
+      "studentCourses": "Student's courses",
+      "offerings": "Course offerings",
+      "offeringForecast": "Offering forecast details"
     }
   },
   "profile": {
@@ -4330,7 +4330,7 @@
     "search": "Search by course code or title",
     "noMatching": "No courses match these filters.",
     "courseNotFound": "This course isn't in this run",
-    "sections": "Section Calculation",
+    "sections": "Section calculation",
     "sectionsIntro": "See the lecture, tutorial and lab calculations for each course.",
     "component": "Component",
     "capacity": "Class size limit",
@@ -4357,16 +4357,16 @@
   },
   "studentAcademicData": {
     "breadcrumb": "Curriculum Record / Undergraduate Cohort",
-    "title": "My Academic Data",
+    "title": "My academic data",
     "academicYear": "Academic Year {{year}}",
     "terms": {
       "fall": "Fall",
       "spring": "Spring"
     },
-    "exportAudit": "Export Log",
+    "exportAudit": "Export log",
     "studentInfo": {
       "studentId": "Student ID: {{id}}",
-      "degreeCandidate": "Degree Candidate",
+      "degreeCandidate": "Degree candidate",
       "activeRegular": "Active, regular student",
       "program": "Program",
       "bylaws": {
@@ -4376,13 +4376,13 @@
       "department": "Department",
       "bylaw": "Bylaw",
       "cohort": "Cohort",
-      "majorTrack": "Major Track"
+      "majorTrack": "Major track"
     },
     "standingProgress": {
-      "title": "Standing and Progress",
+      "title": "Standing and progress",
       "statusPending": "Status pending",
-      "goodStanding": "Good Standing",
-      "academicStanding": "Academic Standing",
+      "goodStanding": "Good standing",
+      "academicStanding": "Academic standing",
       "notYetScored": "Not scored yet",
       "levels": {
         "freshman": "Freshman",
@@ -4393,19 +4393,19 @@
       "minimumCredits": "Minimum credits passed: {{min}}",
       "requiresGraded": "Needs at least 12 graded credits",
       "cumulativeGpa": "Cumulative GPA",
-      "degreeCreditCompletion": "Degree Credit Completion",
+      "degreeCreditCompletion": "Degree credit completion",
       "creditsCount": "{{passed}} of {{total}} credits",
       "coreBreakdown": "Core: {{passed}}/{{total}} cr.",
       "electivesBreakdown": "Electives: {{passed}}/{{total}} cr.",
       "completedPercent": "{{percent}}% done"
     },
     "currentCourses": {
-      "title": "Courses Waiting for Grades",
+      "title": "Courses waiting for grades",
       "unresolvedSummary": "{{count}} courses waiting for grades ({{credits}} credits)",
       "pendingGrade": "Grade pending",
       "empty": "No courses are waiting for grades.",
-      "courseCode": "Course Code",
-      "courseTitle": "Course Title",
+      "courseCode": "Course code",
+      "courseTitle": "Course title",
       "credits": "Credits",
       "term": "Term",
       "section": "Section",
@@ -4414,16 +4414,16 @@
       "creditsUnit": "{{credits}} Credits"
     },
     "completedCourses": {
-      "title": "Completed Courses",
+      "title": "Completed courses",
       "passedSummary": "{{count}} courses passed ({{credits}} credits earned)",
       "empty": "No passed courses yet.",
       "grade": "Grade",
       "passed": "Passed"
     },
     "prerequisiteAlert": {
-      "title": "Prerequisite Alert",
+      "title": "Prerequisite alert",
       "unavailableDescription": "There are no prerequisite alerts for your record right now.",
-      "viewDegreeTree": "View Degree Tree"
+      "viewDegreeTree": "View degree tree"
     }
   },
   "studentCourses": {
@@ -4556,8 +4556,8 @@
   },
   "studentDashboard": {
     "header": {
-      "breadcrumb": "Study Plan Workspace",
-      "title": "Student Dashboard",
+      "breadcrumb": "Study plan workspace",
+      "title": "Student dashboard",
       "signedInAs": "Your academic record and plan for the coming term. Student ID:",
       "planningTerm": "Planning term: {{term}}",
       "position": "Your place in the plan: Year {{year}} · {{term}} (term {{ordinal}})"
@@ -4889,12 +4889,12 @@
     "clearFilters": "Clear filters",
     "timestamp": "Date and time",
     "readOnly": "Read only",
-    "gapsTitle": "Cases Still Open",
+    "gapsTitle": "Cases still open",
     "gapsIntro": "See the missing or unclear data that affects forecasts.",
     "recordedCases": "Recorded cases",
     "openCases": "Open cases",
     "resolvedCases": "Resolved cases",
-    "registry": "Data Gaps & Unclear Data",
+    "registry": "Data gaps & unclear data",
     "case": "Case",
     "caseDetails": "Case {{id}}",
     "affected": "Affected item",

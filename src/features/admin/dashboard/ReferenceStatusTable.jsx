@@ -85,7 +85,7 @@ export function ReferenceStatusTable({ query }) {
         <Link
           to={DOMAIN_PATHS[row.domain]}
           onClick={(event) => event.stopPropagation()}
-          className="font-semibold text-on-surface hover:text-primary hover:underline"
+          className="font-medium text-on-surface hover:text-primary hover:underline"
         >
           {t(`domains.${row.domain}`)}
         </Link>
@@ -171,7 +171,7 @@ export function ReferenceStatusTable({ query }) {
           <Link
             to={`${PATHS.admin.imports}?batch=${lastImport.id}`}
             dir="ltr"
-            className="font-mono text-label-md font-semibold tracking-wider text-primary uppercase hover:underline"
+            className="font-mono text-label-md font-medium text-primary hover:underline"
           >
             {lastImport.batch_code}
           </Link>

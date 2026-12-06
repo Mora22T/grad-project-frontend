@@ -10,7 +10,7 @@ export function SnapshotHeader({ icon, title, snapshot, loading }) {
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <Icon name={icon} size={24} className="text-primary" />
-          <h2 className="font-serif text-headline-md font-semibold text-on-surface">{title}</h2>
+          <h2 className="font-serif text-headline-md font-medium text-on-surface">{title}</h2>
           {snapshot && (
             <>
               <Badge tone="primary">
@@ -37,7 +37,7 @@ export function SnapshotHeader({ icon, title, snapshot, loading }) {
             <span aria-hidden="true">•</span>
             <span>
               {t("snapshot.timestamp")}{" "}
-              <span className="font-semibold text-on-surface">
+              <span className="font-medium text-on-surface">
                 {formatDate(snapshot.imported_at, "datetime")}
               </span>
             </span>
@@ -48,14 +48,14 @@ export function SnapshotHeader({ icon, title, snapshot, loading }) {
       </div>
       {snapshot && (
         <p className="flex shrink-0 items-baseline gap-2 self-start rounded-lg border border-outline-variant/70 bg-surface-container-lowest px-4 py-2 text-body-sm text-on-surface-variant">
-          <span className="font-semibold text-on-surface">
+          <span className="font-medium text-on-surface">
             {formatNumber(snapshot.accepted_count)}
           </span>
           {t("snapshot.accepted")}
           <span aria-hidden="true" className="px-1 text-outline">
             /
           </span>
-          <span className="font-semibold text-error">{formatNumber(snapshot.flagged_count)}</span>
+          <span className="font-medium text-error">{formatNumber(snapshot.flagged_count)}</span>
           {t("snapshot.flagged")}
         </p>
       )}

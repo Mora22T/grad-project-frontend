@@ -126,7 +126,7 @@ export default function MyCoursesPage() {
       render: (row) => (
         <Link
           to={offeringPath(row.course_id)}
-          className="font-mono font-semibold whitespace-nowrap text-primary hover:underline"
+          className="font-mono font-medium whitespace-nowrap text-primary hover:underline"
         >
           <bdi>{row.code}</bdi>
         </Link>
@@ -461,7 +461,7 @@ export default function MyCoursesPage() {
                     className="space-y-2 rounded-lg bg-surface-container-low p-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-semibold text-on-surface">
+                      <h3 className="font-medium text-on-surface">
                         {t("requisites.group", { number: formatNumber(group.group_number) })}
                       </h3>
                       <Requirement met={group.satisfied} />

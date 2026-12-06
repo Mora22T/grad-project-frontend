@@ -197,7 +197,7 @@ describe("student academic integration", () => {
   it("renders the dashboard from the real API values with no demo blocks", async () => {
     renderPage(<StudentDashboardPage />);
 
-    await waitFor(() => expect(document.title).toBe("Student Dashboard · CS Planning"));
+    await waitFor(() => expect(document.title).toBe("Student dashboard · CS Planning"));
     expect(await screen.findByText("3.70")).toBeTruthy();
     expect(screen.getAllByText("2025-0001").length).toBeGreaterThan(0);
     expect(screen.getByText("Planning term: Fall 2026")).toBeTruthy();
@@ -232,7 +232,7 @@ describe("student academic integration", () => {
   it("renders transcript and unresolved attempts from the academic-data response", async () => {
     renderPage(<AcademicDataPage />);
 
-    await waitFor(() => expect(document.title).toBe("My Academic Data · CS Planning"));
+    await waitFor(() => expect(document.title).toBe("My academic data · CS Planning"));
     expect(await screen.findByText("CS102")).toBeTruthy();
     expect(screen.getByText("Unresolved Programming")).toBeTruthy();
     expect(screen.getByText("Grade pending")).toBeTruthy();
@@ -241,7 +241,7 @@ describe("student academic integration", () => {
     expect(screen.getByText("Fall 2025")).toBeTruthy();
     expect(screen.getAllByText("Spring 2026").length).toBeGreaterThan(0);
     expect(
-      within(screen.getByRole("heading", { name: "Completed Courses" }).parentElement).queryByText(
+      within(screen.getByRole("heading", { name: "Completed courses" }).parentElement).queryByText(
         "Fall 2025",
       ),
     ).toBeNull();

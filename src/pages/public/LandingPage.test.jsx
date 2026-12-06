@@ -1,10 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n";
 import LandingPage from "./LandingPage";
-
-const originalScrollTo = HTMLElement.prototype.scrollTo;
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ user: null }),
@@ -24,18 +22,6 @@ function renderLandingPage() {
 
 describe("LandingPage", () => {
   beforeEach(() => i18n.changeLanguage("en"));
-  afterEach(() => {
-    if (originalScrollTo) {
-      Object.defineProperty(HTMLElement.prototype, "scrollTo", {
-        configurable: true,
-        value: originalScrollTo,
-      });
-    } else {
-      delete HTMLElement.prototype.scrollTo;
-    }
-    i18n.changeLanguage("en");
-  });
-
   it("shows implemented academic tools without fabricated course-load data", () => {
     renderLandingPage();
 
@@ -45,25 +31,29 @@ describe("LandingPage", () => {
       }),
     ).not.toBeNull();
     expect(screen.getByText("Course catalog")).not.toBeNull();
-    expect(screen.getByText("Academic standing")).not.toBeNull();
-    expect(screen.getByRole("heading", { name: "Academic administration" })).not.toBeNull();
-    expect(
-      screen.getByText(/Coordinators can review the courses for a term/),
-    ).not.toBeNull();
-    expect(screen.queryByText("roles.admin.title")).toBeNull();
     expect(screen.queryByText(/Fall 2026|CS 101|Term Draft v3/)).toBeNull();
   });
 
-  it("keeps section navigation and account routes available", () => {
+  it("fits one screen and swaps the panel with the tabs", async () => {
     renderLandingPage();
 
-    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(screen.getByRole("navigation", { name: "Page sections" })).not.toBeNull();
-    expect(document.querySelector(".overflow-y-auto").classList.contains("scrollbar-none")).toBe(
-      true,
+    const tabs = screen.getByRole("tablist", { name: "Main navigation" });
+    expect(tabs.textContent).toContain("Planning");
+    expect(document.querySelector(".overflow-y-auto")).not.toBeNull();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Progress" }));
+    expect(screen.getByRole("tab", { name: "Progress" }).getAttribute("aria-selected")).toBe(
+      "true",
     );
-    expect(navigation.textContent).toContain("Overview");
-    expect(navigation.textContent).toContain("Planning");
+    expect(await screen.findByText("Cumulative GPA")).not.toBeNull();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Get started" }));
+    expect(await screen.findByText("Academic administration")).not.toBeNull();
+  });
+
+  it("keeps account routes available", () => {
+    renderLandingPage();
+
     expect(
       screen
         .getAllByRole("link", { name: "Sign in" })
@@ -74,25 +64,5 @@ describe("LandingPage", () => {
         .getAllByRole("link", { name: "Student sign in" })
         .some((link) => link.getAttribute("href") === "/login?as=student"),
     ).toBe(true);
-  });
-
-  it("scrolls navigation targets inside the landing frame", () => {
-    const scrollTo = vi.fn();
-    Object.defineProperty(HTMLElement.prototype, "scrollTo", {
-      configurable: true,
-      value(options) {
-        scrollTo({ element: this, options });
-      },
-    });
-
-    renderLandingPage();
-    fireEvent.click(screen.getByRole("link", { name: "Planning", exact: true }));
-
-    const [{ element, options }] = scrollTo.mock.calls[0];
-    expect(element.className).toContain("overflow-y-auto");
-    expect(options.behavior).toBe("smooth");
-    expect(
-      screen.getByRole("link", { name: "Planning", exact: true }).getAttribute("aria-current"),
-    ).toBe("location");
   });
 });

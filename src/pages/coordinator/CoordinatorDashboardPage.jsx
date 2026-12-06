@@ -104,7 +104,7 @@ function Summary({ rows, openGaps, route }) {
               generatePath(paths.courseForecastDetails, { courseId: row.course_id }),
               route,
             )}
-            className="font-semibold text-primary hover:underline"
+            className="font-medium text-primary hover:underline"
           >
             {row.course_code}
           </Link>
@@ -196,7 +196,7 @@ function Summary({ rows, openGaps, route }) {
                 key={row.course_id}
                 className="grid grid-cols-[6rem_1fr_4.5rem] items-center gap-3 text-body-sm"
               >
-                <span className="font-semibold text-on-surface">{row.course_code}</span>
+                <span className="font-medium text-on-surface">{row.course_code}</span>
                 <span
                   className="h-2.5 overflow-hidden rounded-full bg-surface-container-high"
                   aria-hidden="true"

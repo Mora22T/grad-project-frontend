@@ -26,7 +26,7 @@ export function CharterCard({ charter, baseline, trackNames }) {
       <header className="flex flex-wrap items-start justify-between gap-2">
         <h3
           className={cn(
-            "flex items-center gap-2 text-label-lg font-semibold",
+            "flex items-center gap-2 text-label-lg font-medium",
             isNew ? "text-primary" : "text-on-surface",
           )}
         >
@@ -35,7 +35,7 @@ export function CharterCard({ charter, baseline, trackNames }) {
         </h3>
         <span
           className={cn(
-            "rounded-sm px-2 py-0.5 text-label-sm font-semibold uppercase",
+            "rounded-sm px-2 py-0.5 text-label-sm font-medium ",
             isNew ? "bg-primary text-on-primary" : "bg-surface-container-high text-on-surface",
           )}
         >
@@ -69,7 +69,7 @@ export function CharterCard({ charter, baseline, trackNames }) {
                   <dt className="text-body-md text-on-surface-variant">
                     {t(`category.${item.category}`, { defaultValue: item.category })}
                   </dt>
-                  <dd className="text-body-md font-semibold whitespace-nowrap text-on-surface">
+                  <dd className="text-body-md font-medium whitespace-nowrap text-on-surface">
                     {t("charters.credits", { value: formatNumber(item.credits) })}
                     {diff !== 0 && (
                       <span className="ms-1 font-normal text-on-surface-variant">
@@ -102,7 +102,7 @@ export function CharterCard({ charter, baseline, trackNames }) {
               : t("charters.noTracks"),
           })}
         </span>
-        <span className="font-semibold text-on-surface">
+        <span className="font-medium text-on-surface">
           {charter.phase_out_cohort
             ? t("charters.phaseOut", {
                 cohort: formatNumber(charter.phase_out_cohort, { useGrouping: false }),

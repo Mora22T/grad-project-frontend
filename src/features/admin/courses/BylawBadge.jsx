@@ -7,7 +7,7 @@ export function BylawBadge({ code }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-sm px-2 py-0.5 text-label-sm font-semibold whitespace-nowrap",
+        "inline-flex items-center rounded-sm px-2 py-0.5 text-label-sm font-medium whitespace-nowrap",
         code === "bylaw_2025"
           ? "bg-primary text-on-primary"
           : "bg-surface-container-high text-on-surface-variant",

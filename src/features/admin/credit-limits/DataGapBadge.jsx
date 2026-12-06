@@ -19,7 +19,7 @@ export function DataGapBadge({ gapId, label, className }) {
         {gapId && (
           <Link
             to={PATHS.admin.dataGaps}
-            className="text-label-sm font-semibold text-on-warning-container underline decoration-dotted underline-offset-2 hover:decoration-solid dark:text-warning"
+            className="text-label-sm font-medium text-on-warning-container underline decoration-dotted underline-offset-2 hover:decoration-solid dark:text-warning"
           >
             {t("gap.link", { id: formatNumber(gapId) })}
           </Link>

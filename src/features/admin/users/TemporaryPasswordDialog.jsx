@@ -35,7 +35,7 @@ export function TemporaryPasswordDialog({ user, onClose }) {
     >
       <p
         dir="ltr"
-        className="select-all rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 text-center font-mono text-title-md tracking-wider"
+        className="select-all rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 text-center font-mono text-title-md"
       >
         {user?.temporary_password}
       </p>

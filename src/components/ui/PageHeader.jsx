@@ -15,7 +15,7 @@ export function PageHeader({ eyebrow = [], title, description, actions, meta, cl
     >
       <div className="min-w-0">
         {eyebrow.length > 0 && (
-          <p className="mb-1.5 flex flex-wrap items-center gap-x-2 text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+          <p className="mb-1.5 flex flex-wrap items-center gap-x-2 text-label-sm font-medium text-on-surface-variant">
             {eyebrow.map((crumb, i) => (
               <Fragment key={i}>
                 {i > 0 && <span aria-hidden="true">/</span>}
@@ -24,7 +24,7 @@ export function PageHeader({ eyebrow = [], title, description, actions, meta, cl
             ))}
           </p>
         )}
-        <h1 className="font-serif text-headline-lg font-semibold text-on-surface sm:text-display">
+        <h1 className="font-serif text-headline-lg font-medium text-on-surface sm:text-display">
           {title}
         </h1>
         {description && (

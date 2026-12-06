@@ -12,7 +12,7 @@ export function Avatar({ name, size = "md", strong = false, className }) {
     <span
       aria-hidden="true"
       className={cn(
-        "inline-grid shrink-0 place-items-center rounded-full font-semibold",
+        "inline-grid shrink-0 place-items-center rounded-full font-medium",
         strong ? "bg-primary text-on-primary" : "bg-primary-fixed text-on-primary-fixed",
         SIZES[size],
         className,

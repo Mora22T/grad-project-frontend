@@ -62,7 +62,7 @@ export function RegistrationsSection({ list: listParams, search, snapshot, summa
       sortable: true,
       render: (row) => (
         <span className="whitespace-nowrap">
-          <span dir="ltr" className="font-semibold">
+          <span dir="ltr" className="font-medium">
             {row.course_code}
           </span>{" "}
           <span className="text-body-sm text-on-surface-variant">

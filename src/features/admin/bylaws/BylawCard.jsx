@@ -8,11 +8,9 @@ import { useCohortLabel } from "./useCohortLabel";
 function Metric({ label, value, unit, hint }) {
   return (
     <div className="min-w-0">
-      <p className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
-        {label}
-      </p>
+      <p className="text-label-sm font-medium text-on-surface-variant">{label}</p>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <span className="font-serif text-headline-md font-semibold text-on-surface">{value}</span>
+        <span className="tabular-nums text-headline-md font-medium text-on-surface">{value}</span>
         {unit && <span className="text-body-sm text-on-surface-variant">{unit}</span>}
       </p>
       {hint && <div className="mt-1 text-body-sm text-on-surface-variant">{hint}</div>}
@@ -41,7 +39,7 @@ export function BylawCard({ bylaw, onDetails, onEdit, onDelete }) {
             <div className="flex flex-wrap items-center gap-2">
               <h3
                 id={`bylaw-${bylaw.id}-title`}
-                className="font-serif text-headline-md font-semibold text-on-surface"
+                className="font-serif text-headline-md font-medium text-on-surface"
               >
                 {bylaw.name}
               </h3>
@@ -61,10 +59,10 @@ export function BylawCard({ bylaw, onDetails, onEdit, onDelete }) {
           </div>
         </div>
         <div className="shrink-0 md:text-end">
-          <p className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+          <p className="text-label-sm font-medium text-on-surface-variant">
             {t("card.governedCohorts")}
           </p>
-          <p className="mt-1 font-semibold text-on-surface">{cohortLabel(bylaw)}</p>
+          <p className="mt-1 font-medium text-on-surface">{cohortLabel(bylaw)}</p>
         </div>
       </div>
 

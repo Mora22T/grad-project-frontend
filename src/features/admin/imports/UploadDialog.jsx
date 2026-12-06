@@ -108,7 +108,7 @@ export function UploadDialog({ open, onClose, onSubmit, submitting, error }) {
               <Icon name="upload_file" size={28} className="text-primary" />
               {file ? (
                 <span className="min-w-0">
-                  <span dir="ltr" className="block truncate font-semibold text-on-surface">
+                  <span dir="ltr" className="block truncate font-medium text-on-surface">
                     {file.name}
                   </span>
                   <span className="text-body-sm text-on-surface-variant">

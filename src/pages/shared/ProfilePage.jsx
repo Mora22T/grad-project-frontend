@@ -164,12 +164,12 @@ export default function ProfilePage() {
       {/* 1. Academic Header Context & Meta */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-label-sm uppercase tracking-wider text-on-surface-variant">
+          <div className="mb-2 flex items-center gap-2 text-label-sm text-on-surface-variant">
             <span>
               {t("meta.directory")} · {identifierInfo.label} #{identifierInfo.value}
             </span>
           </div>
-          <h1 className="font-serif text-headline-xl font-semibold text-on-surface">
+          <h1 className="font-serif text-headline-xl font-medium text-on-surface">
             {t("meta.title")}
           </h1>
           <p className="mt-1 text-body-md text-on-surface-variant">{t("meta.subtitle")}</p>
@@ -179,7 +179,7 @@ export default function ProfilePage() {
         <div className="flex items-center gap-3 rounded-lg border border-outline-variant/70 bg-surface-container-low px-4 py-2.5 shadow-sm">
           <Icon name="verified_user" size={24} className="text-primary" />
           <div className="flex flex-col">
-            <span className="text-label-sm font-semibold text-on-surface">
+            <span className="text-label-sm font-medium text-on-surface">
               {t("meta.accountActive")}
             </span>
             <span className="text-body-xs text-on-surface-variant">{t("meta.accountSource")}</span>
@@ -203,7 +203,7 @@ export default function ProfilePage() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="truncate font-serif text-headline-md font-semibold text-on-surface">
+                <h2 className="truncate font-serif text-headline-md font-medium text-on-surface">
                   {fullName || user?.displayName || "Nile User"}
                 </h2>
                 <Badge tone={roleBadgeTone}>
@@ -223,7 +223,7 @@ export default function ProfilePage() {
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {/* Full Name */}
             <div className="flex flex-col gap-1.5 md:col-span-2">
-              <label htmlFor={fullNameId} className="text-label-md font-semibold text-on-surface">
+              <label htmlFor={fullNameId} className="text-label-md font-medium text-on-surface">
                 {t("fields.fullName")}
               </label>
               <div className="relative">
@@ -245,7 +245,7 @@ export default function ProfilePage() {
 
             {/* University Email (Read-only) */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={usernameId} className="text-label-md font-semibold text-on-surface">
+              <label htmlFor={usernameId} className="text-label-md font-medium text-on-surface">
                 {t("fields.username")}
               </label>
               <div className="relative">
@@ -267,7 +267,7 @@ export default function ProfilePage() {
 
             {/* Institutional Identifier (Read-only) */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={idFieldId} className="text-label-md font-semibold text-on-surface">
+              <label htmlFor={idFieldId} className="text-label-md font-medium text-on-surface">
                 {identifierInfo.label}
               </label>
               <div className="relative">
@@ -276,7 +276,7 @@ export default function ProfilePage() {
                   type="text"
                   readOnly
                   value={identifierInfo.value}
-                  className="h-10 w-full cursor-not-allowed rounded-md border border-outline-variant bg-surface-container-low px-3 ps-10 font-mono text-body-md font-semibold text-on-surface"
+                  className="h-10 w-full cursor-not-allowed rounded-md border border-outline-variant bg-surface-container-low px-3 ps-10 font-mono text-body-md font-medium text-on-surface"
                 />
                 <Icon
                   name="badge"
@@ -289,7 +289,7 @@ export default function ProfilePage() {
 
             {/* Academic Department (Read-only) */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={programId} className="text-label-md font-semibold text-on-surface">
+              <label htmlFor={programId} className="text-label-md font-medium text-on-surface">
                 {t("fields.program")}
               </label>
               <div className="relative">
@@ -315,16 +315,14 @@ export default function ProfilePage() {
           {/* System Role & Permissions (Read-only Governance Specification) */}
           <div className="space-y-1.5 rounded-lg border border-outline-variant/60 bg-surface-container-low/60 p-4">
             <div className="flex items-center justify-between">
-              <span className="text-label-md font-semibold text-on-surface">
-                {t("fields.role")}
-              </span>
+              <span className="text-label-md font-medium text-on-surface">{t("fields.role")}</span>
               <Badge tone={roleBadgeTone} icon="lock">
                 {role === "student" ? t("fields.restricted") : t("fields.verified")}
               </Badge>
             </div>
             <div className="flex items-center gap-2 pt-1 text-body-md text-on-surface">
               <Icon name="verified" size={18} className="text-primary" />
-              <span className="font-semibold">
+              <span className="font-medium">
                 {t(`common:roles.${role}`, {
                   defaultValue: role.charAt(0).toUpperCase() + role.slice(1),
                 })}{" "}
@@ -339,7 +337,7 @@ export default function ProfilePage() {
 
           {/* 3. Curriculum Interface Language Preference */}
           <div className="space-y-2 pt-2">
-            <label className="block text-label-md font-semibold text-on-surface">
+            <label className="block text-label-md font-medium text-on-surface">
               {t("preferences.langTitle")}
             </label>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -368,7 +366,7 @@ export default function ProfilePage() {
                     )}
                   </span>
                   <div>
-                    <div className="text-label-md font-semibold text-on-surface">
+                    <div className="text-label-md font-medium text-on-surface">
                       {t("preferences.enOption")}
                     </div>
                     <div className="text-body-xs text-on-surface-variant">
@@ -406,7 +404,7 @@ export default function ProfilePage() {
                     )}
                   </span>
                   <div>
-                    <div className="text-label-md font-semibold text-on-surface font-sans">
+                    <div className="text-label-md font-medium text-on-surface font-sans">
                       {t("preferences.arOption")}
                     </div>
                     <div className="text-body-xs text-on-surface-variant">
@@ -423,7 +421,7 @@ export default function ProfilePage() {
 
           {/* 4. Workspace Visual Theme Preference */}
           <div className="space-y-2 pt-2">
-            <label className="block text-label-md font-semibold text-on-surface">
+            <label className="block text-label-md font-medium text-on-surface">
               {t("preferences.themeTitle")}
             </label>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -441,7 +439,7 @@ export default function ProfilePage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <Icon name="light_mode" size={18} className="text-primary" />
-                    <span className="text-label-md font-semibold text-on-surface">
+                    <span className="text-label-md font-medium text-on-surface">
                       {t("preferences.themeLight")}
                     </span>
                   </div>
@@ -482,7 +480,7 @@ export default function ProfilePage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <Icon name="dark_mode" size={18} className="text-primary" />
-                    <span className="text-label-md font-semibold text-on-surface">
+                    <span className="text-label-md font-medium text-on-surface">
                       {t("preferences.themeDark")}
                     </span>
                   </div>
@@ -512,7 +510,7 @@ export default function ProfilePage() {
           <div className="rounded-xl border border-outline-variant/70 bg-surface-container-low p-5">
             {role === "student" && (
               <div className="space-y-4" aria-busy={isStudentAcademicLoading}>
-                <div className="flex items-center gap-2 text-label-lg font-semibold text-on-surface">
+                <div className="flex items-center gap-2 text-label-lg font-medium text-on-surface">
                   <Icon name="school" size={20} className="text-primary" />
                   <span>{t("roles.student.title")}</span>
                 </div>
@@ -521,7 +519,7 @@ export default function ProfilePage() {
                     <div className="text-body-xs text-on-surface-variant">
                       {t("roles.student.standing")}
                     </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
+                    <div className="mt-0.5 text-label-md font-medium text-on-surface">
                       {standingLabel}
                     </div>
                   </div>
@@ -529,7 +527,7 @@ export default function ProfilePage() {
                     <div className="text-body-xs text-on-surface-variant">
                       {t("roles.student.cohort")}
                     </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
+                    <div className="mt-0.5 text-label-md font-medium text-on-surface">
                       {cohortValue}
                     </div>
                   </div>
@@ -537,7 +535,7 @@ export default function ProfilePage() {
                     <div className="text-body-xs text-on-surface-variant">
                       {t("roles.student.creditHours")}
                     </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
+                    <div className="mt-0.5 text-label-md font-medium text-on-surface">
                       {creditsValue}
                     </div>
                   </div>
@@ -545,7 +543,7 @@ export default function ProfilePage() {
                     <div className="text-body-xs text-on-surface-variant">
                       {t("roles.student.program")}
                     </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
+                    <div className="mt-0.5 text-label-md font-medium text-on-surface">
                       {programValue}
                     </div>
                   </div>
@@ -553,7 +551,7 @@ export default function ProfilePage() {
                     <div className="text-body-xs text-on-surface-variant">
                       {t("roles.student.path")}
                     </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
+                    <div className="mt-0.5 text-label-md font-medium text-on-surface">
                       {pathsValue}
                     </div>
                   </div>
@@ -567,7 +565,7 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => refetchStudentAcademic()}
-                      className="font-semibold underline"
+                      className="font-medium underline"
                     >
                       {t("actions.retry")}
                     </button>
@@ -618,7 +616,7 @@ export default function ProfilePage() {
             <Icon name="policy" size={22} />
           </div>
           <div className="space-y-1">
-            <h3 className="text-label-md font-semibold text-on-surface">{t("compliance.title")}</h3>
+            <h3 className="text-label-md font-medium text-on-surface">{t("compliance.title")}</h3>
             <p className="text-body-sm text-on-surface-variant">{t("compliance.text")}</p>
           </div>
         </div>

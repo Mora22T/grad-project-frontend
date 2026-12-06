@@ -121,9 +121,9 @@ export function LoginForm() {
 
   return (
     <>
-      <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-2.5 sm:gap-3">
+      <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
         {formError && (
-          <Alert tone="danger" className="text-xs sm:text-sm py-1.5 sm:py-2">
+          <Alert tone="danger" className="text-body-md py-2">
             {formError}
           </Alert>
         )}
@@ -131,7 +131,7 @@ export function LoginForm() {
         <div
           role="tablist"
           aria-label={t("signInAs")}
-          className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 p-1"
+          className="grid grid-cols-2 gap-1 rounded-lg bg-surface-container-low p-1"
         >
           {["staff", "student"].map((key) => (
             <button
@@ -140,10 +140,10 @@ export function LoginForm() {
               role="tab"
               aria-selected={mode === key}
               onClick={() => switchMode(key)}
-              className={`pressable flex h-8 items-center justify-center gap-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+              className={`pressable flex h-8 items-center justify-center gap-1.5 rounded-md text-body-sm font-medium transition-colors cursor-pointer ${
                 mode === key
-                  ? "bg-white dark:bg-slate-700 text-[#123B70] dark:text-white shadow-2xs"
-                  : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                  ? "bg-surface-container-lowest text-on-surface"
+                  : "text-on-surface-variant hover:text-on-surface"
               }`}
             >
               <Icon name={key === "staff" ? "badge" : "school"} size={15} />
@@ -156,13 +156,13 @@ export function LoginForm() {
           <div key="student" className="fade-swap flex flex-col gap-1">
             <label
               htmlFor="login-university-id"
-              className="text-[11px] sm:text-xs font-semibold text-[#123B70] dark:text-blue-200 transition-colors"
+              className="text-body-sm font-medium text-on-surface transition-colors"
             >
               {t("universityId")}
             </label>
             <div className="relative">
               <span
-                className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+                className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
                 aria-hidden="true"
               >
                 <Icon name="id_card" size={17} />
@@ -184,23 +184,23 @@ export function LoginForm() {
                 aria-describedby={
                   fieldErrors.universityId ? "university-id-error" : "university-id-hint"
                 }
-                className={`h-9.5 sm:h-10 w-full rounded-lg border bg-white dark:bg-slate-800/80 ps-9.5 pe-4 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors focus:border-[#123B70] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#123B70]/15 dark:focus:ring-blue-400/20 focus:outline-none ${
+                className={`h-10 w-full rounded-lg border bg-surface-container-lowest ps-10 pe-4 text-body-md text-on-surface placeholder:text-outline transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none ${
                   fieldErrors.universityId
-                    ? "border-red-500 focus:border-red-500 focus:ring-red-100 dark:focus:ring-red-950/40"
-                    : "border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600"
+                    ? "border-error focus:border-error focus:ring-error/20"
+                    : "border-outline-variant hover:border-outline"
                 }`}
               />
             </div>
             {fieldErrors.universityId ? (
               <p
                 id="university-id-error"
-                className="flex items-center gap-1 text-[11px] text-red-600 dark:text-red-400"
+                className="flex items-center gap-1 text-body-sm text-error"
               >
                 <Icon name="error" size={13} />
                 <span>{fieldErrors.universityId}</span>
               </p>
             ) : (
-              <p id="university-id-hint" className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p id="university-id-hint" className="text-body-sm text-on-surface-variant">
                 {t("universityIdHint")}
               </p>
             )}
@@ -211,13 +211,13 @@ export function LoginForm() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="login-email"
-                className="text-[11px] sm:text-xs font-semibold text-[#123B70] dark:text-blue-200 transition-colors"
+                className="text-body-sm font-medium text-on-surface transition-colors"
               >
                 {t("usernameOrEmail")}
               </label>
               <div className="relative">
                 <span
-                  className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+                  className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
                   aria-hidden="true"
                 >
                   <Icon name="mail" size={17} />
@@ -238,18 +238,15 @@ export function LoginForm() {
                   }}
                   aria-invalid={fieldErrors.email ? true : undefined}
                   aria-describedby={fieldErrors.email ? "email-error" : undefined}
-                  className={`h-9.5 sm:h-10 w-full rounded-lg border bg-white dark:bg-slate-800/80 ps-9.5 pe-4 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors focus:border-[#123B70] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#123B70]/15 dark:focus:ring-blue-400/20 focus:outline-none ${
+                  className={`h-10 w-full rounded-lg border bg-surface-container-lowest ps-10 pe-4 text-body-md text-on-surface placeholder:text-outline transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none ${
                     fieldErrors.email
-                      ? "border-red-500 focus:border-red-500 focus:ring-red-100 dark:focus:ring-red-950/40"
-                      : "border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600"
+                      ? "border-error focus:border-error focus:ring-error/20"
+                      : "border-outline-variant hover:border-outline"
                   }`}
                 />
               </div>
               {fieldErrors.email && (
-                <p
-                  id="email-error"
-                  className="flex items-center gap-1 text-[11px] text-red-600 dark:text-red-400"
-                >
+                <p id="email-error" className="flex items-center gap-1 text-body-sm text-error">
                   <Icon name="error" size={13} />
                   <span>{fieldErrors.email}</span>
                 </p>
@@ -260,13 +257,13 @@ export function LoginForm() {
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="login-password"
-                className="text-[11px] sm:text-xs font-semibold text-[#123B70] dark:text-blue-200 transition-colors"
+                className="text-body-sm font-medium text-on-surface transition-colors"
               >
                 {t("password")}
               </label>
               <div className="relative">
                 <span
-                  className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+                  className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
                   aria-hidden="true"
                 >
                   <Icon name="lock" size={17} />
@@ -285,26 +282,23 @@ export function LoginForm() {
                   }}
                   aria-invalid={fieldErrors.password ? true : undefined}
                   aria-describedby={fieldErrors.password ? "password-error" : undefined}
-                  className={`h-9.5 sm:h-10 w-full rounded-lg border bg-white dark:bg-slate-800/80 ps-9.5 pe-10 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors focus:border-[#123B70] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#123B70]/15 dark:focus:ring-blue-400/20 focus:outline-none ${
+                  className={`h-10 w-full rounded-lg border bg-surface-container-lowest ps-10 pe-10 text-body-md text-on-surface placeholder:text-outline transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none ${
                     fieldErrors.password
-                      ? "border-red-500 focus:border-red-500 focus:ring-red-100 dark:focus:ring-red-950/40"
-                      : "border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600"
+                      ? "border-error focus:border-error focus:ring-error/20"
+                      : "border-outline-variant hover:border-outline"
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? t("hidePassword") : t("showPassword")}
-                  className="absolute end-1.5 top-1/2 grid size-7.5 -translate-y-1/2 place-items-center rounded-md text-slate-400 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none cursor-pointer"
+                  className="absolute end-1.5 top-1/2 grid size-7.5 -translate-y-1/2 place-items-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface focus:outline-none cursor-pointer"
                 >
                   <Icon name={showPassword ? "visibility_off" : "visibility"} size={17} />
                 </button>
               </div>
               {fieldErrors.password && (
-                <p
-                  id="password-error"
-                  className="flex items-center gap-1 text-[11px] text-red-600 dark:text-red-400"
-                >
+                <p id="password-error" className="flex items-center gap-1 text-body-sm text-error">
                   <Icon name="error" size={13} />
                   <span>{fieldErrors.password}</span>
                 </p>
@@ -312,18 +306,18 @@ export function LoginForm() {
             </div>
 
             {/* Remember me & password help */}
-            <div className="flex items-center justify-between pt-0.5 text-xs">
-              <label className="inline-flex cursor-pointer select-none items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <div className="flex items-center justify-between pt-0.5 text-body-sm">
+              <label className="inline-flex cursor-pointer select-none items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="size-3.5 sm:size-4 rounded border-slate-300 dark:border-slate-600 dark:bg-slate-800 text-[#123B70] dark:text-blue-500 accent-[#123B70] focus:ring-[#123B70] dark:focus:ring-blue-500 cursor-pointer"
+                  className="size-3.5 sm:size-4 rounded border-outline-variant text-on-surface accent-primary cursor-pointer"
                 />
-                <span className="text-[11px] sm:text-xs">{t("rememberMe")}</span>
+                <span className="text-body-sm">{t("rememberMe")}</span>
               </label>
               {/* No password reset: an admin resets staff passwords (user:reset-password). */}
-              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-body-sm text-on-surface-variant">
                 {t("forgotPasswordAskAdmin")}
               </span>
             </div>
@@ -334,11 +328,11 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-1 sm:mt-1.5 flex h-9.5 sm:h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#123B70] dark:bg-blue-600 hover:bg-[#0c2a52] dark:hover:bg-blue-500 active:bg-[#09203f] dark:active:bg-blue-700 px-4 text-xs sm:text-sm font-semibold text-white shadow-sm dark:shadow-blue-950/40 transition-all disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
+          className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary text-on-primary hover:bg-primary/90 px-4 text-body-md font-medium pressable disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
         >
           {submitting ? (
             <span className="flex items-center gap-2">
-              <span className="size-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              <span className="size-3.5 animate-spin rounded-full border-2 border-on-primary/30 border-t-on-primary" />
               <span>{t("submit")}...</span>
             </span>
           ) : (
@@ -349,23 +343,20 @@ export function LoginForm() {
           )}
         </button>
 
-        <p className="text-center text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-center text-body-sm text-on-surface-variant">
           {t("advisorPrompt")}{" "}
-          <Link
-            to={PATHS.advisorSignUp}
-            className="font-semibold text-[#123B70] dark:text-blue-400 hover:underline"
-          >
+          <Link to={PATHS.advisorSignUp} className="font-medium text-on-surface hover:underline">
             {t("advisorSignUpLink")}
           </Link>
         </p>
 
         {/* Contact Administrator / Account Assistance */}
-        <p className="mt-1 sm:mt-1.5 text-center text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-2 text-center text-body-sm text-on-surface-variant">
           {t("noAccount")}{" "}
           <button
             type="button"
             onClick={() => setAdminDialogOpen(true)}
-            className="font-semibold text-[#123B70] dark:text-blue-400 hover:text-[#0a2347] dark:hover:text-blue-300 hover:underline focus:outline-none transition-colors cursor-pointer"
+            className="font-medium text-on-surface hover:text-primary hover:underline focus:outline-none transition-colors cursor-pointer"
           >
             {t("contactAdmin")}
           </button>
@@ -382,7 +373,7 @@ export function LoginForm() {
           <div className="flex gap-2">
             <a
               href="mailto:it-support@nu.edu.eg?subject=ACOPS%20Account%20Request"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-[#123B70] dark:bg-blue-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0c2a52] dark:hover:bg-blue-500"
+              className="inline-flex h-9 items-center justify-center rounded-md pressable bg-primary px-4 text-body-sm font-medium text-on-primary hover:bg-primary/90"
             >
               <Icon name="mail" size={16} className="me-1.5" />
               <span>it-support@nu.edu.eg</span>
@@ -393,19 +384,19 @@ export function LoginForm() {
           </div>
         }
       >
-        <div className="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+        <div className="space-y-3 text-body-md text-on-surface-variant">
           <p>{t("contactModal.desc")}</p>
-          <div className="rounded-lg bg-slate-50 dark:bg-slate-800/80 p-3 text-xs space-y-1.5 border border-slate-200 dark:border-slate-700">
-            <div className="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-medium">
-              <Icon name="domain" size={16} className="text-[#123B70] dark:text-blue-400" />
+          <div className="rounded-lg bg-surface-container-low p-3 text-body-sm space-y-1.5 border border-outline-variant">
+            <div className="flex items-center gap-2 text-on-surface font-medium">
+              <Icon name="domain" size={16} className="text-on-surface" />
               <span>{t("branding.nuCs")}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Icon name="location_on" size={16} className="text-slate-400 dark:text-slate-500" />
+              <Icon name="location_on" size={16} className="text-on-surface-variant" />
               <span>{t("contactModal.office")}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Icon name="email" size={16} className="text-slate-400 dark:text-slate-500" />
+              <Icon name="email" size={16} className="text-on-surface-variant" />
               <span>{t("contactModal.email")}</span>
             </div>
           </div>

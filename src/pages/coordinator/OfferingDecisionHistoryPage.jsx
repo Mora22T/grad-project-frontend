@@ -67,7 +67,7 @@ export default function OfferingDecisionHistoryPage() {
       header: t("course"),
       render: (row) => (
         <>
-          <bdi className="font-semibold">{row.course_code ?? "—"}</bdi>
+          <bdi className="font-medium">{row.course_code ?? "—"}</bdi>
           <span className="block">{row.course_title}</span>
         </>
       ),

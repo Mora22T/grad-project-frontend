@@ -26,7 +26,7 @@ export function TopBar({ role, user, onOpenMenu, onSignOut, unreadCount = 0 }) {
         to={ROLE_HOME[role] ?? PATHS.landing}
         className="flex min-w-0 items-baseline gap-2 rounded-sm font-serif text-on-surface"
       >
-        <span className="text-headline-sm font-semibold whitespace-nowrap text-primary sm:text-headline-md">
+        <span className="text-headline-sm font-medium whitespace-nowrap text-primary sm:text-headline-md">
           {t("app.university")}
         </span>
         <span aria-hidden="true" className="hidden text-on-surface-variant md:inline">
@@ -51,11 +51,7 @@ export function TopBar({ role, user, onOpenMenu, onSignOut, unreadCount = 0 }) {
           title={t("nav:aiChat", { defaultValue: "AI Chat" })}
           aria-label={t("nav:aiChat", { defaultValue: "AI Chat" })}
         >
-          <Icon
-            name="auto_awesome"
-            size={20}
-            className="text-primary transition-transform duration-300 ease-[var(--ease-out)] group-hover:rotate-12 group-hover:scale-110"
-          />
+          <Icon name="auto_awesome" size={20} className="text-primary " />
           <span className="hidden sm:inline">{t("nav:aiChat", { defaultValue: "AI Chat" })}</span>
         </button>
 

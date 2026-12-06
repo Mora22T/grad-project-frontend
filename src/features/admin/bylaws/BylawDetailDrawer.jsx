@@ -9,9 +9,7 @@ import { useBylaw } from "./useBylaws";
 function Section({ title, children }) {
   return (
     <section className="border-b border-outline-variant/70 px-5 py-4 last:border-b-0">
-      <h3 className="mb-3 text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
-        {title}
-      </h3>
+      <h3 className="mb-3 text-label-sm font-medium text-on-surface-variant">{title}</h3>
       {children}
     </section>
   );
@@ -76,7 +74,7 @@ export function BylawDetailDrawer({ bylawId, onClose, onEdit }) {
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-body-sm text-on-surface-variant">{label}</dt>
-                  <dd className="font-semibold text-on-surface">{value}</dd>
+                  <dd className="font-medium text-on-surface">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -101,7 +99,7 @@ export function BylawDetailDrawer({ bylawId, onClose, onEdit }) {
                         <Badge tone="primary">
                           <span dir="ltr">{program.code}</span>
                         </Badge>
-                        <span className="font-semibold text-on-surface">{program.name}</span>
+                        <span className="font-medium text-on-surface">{program.name}</span>
                       </div>
                       {tracks.length > 0 ? (
                         <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -130,11 +128,11 @@ export function BylawDetailDrawer({ bylawId, onClose, onEdit }) {
               <table className="w-full text-body-md">
                 <caption className="sr-only">{t("detail.standingBands")}</caption>
                 <thead>
-                  <tr className="text-start text-label-sm tracking-wider text-on-surface-variant uppercase">
-                    <th scope="col" className="pb-2 text-start font-semibold">
+                  <tr className="text-start text-label-sm text-on-surface-variant">
+                    <th scope="col" className="pb-2 text-start font-medium">
                       {t("detail.level")}
                     </th>
-                    <th scope="col" className="pb-2 text-start font-semibold">
+                    <th scope="col" className="pb-2 text-start font-medium">
                       {t("detail.creditsPassed")}
                     </th>
                   </tr>
@@ -142,7 +140,7 @@ export function BylawDetailDrawer({ bylawId, onClose, onEdit }) {
                 <tbody className="divide-y divide-outline-variant/60">
                   {bylaw.standing_bands.map((band) => (
                     <tr key={band.id}>
-                      <td className="py-2 pe-3 font-semibold text-on-surface">
+                      <td className="py-2 pe-3 font-medium text-on-surface">
                         {t(`levels.${band.level}`, { defaultValue: band.level })}
                       </td>
                       <td className="py-2">

@@ -33,7 +33,7 @@ export function Drawer({ open, onClose, title, side = "end", width = "22rem", ch
         <Frozen open={open}>
           <div className="flex h-full flex-col">
             <header className="flex h-shell-header shrink-0 items-center justify-between gap-2 border-b border-outline-variant/70 px-4">
-              <h2 id={titleId} className="font-serif text-headline-sm font-semibold">
+              <h2 id={titleId} className="font-serif text-headline-sm font-medium">
                 {title}
               </h2>
               <IconButton icon="close" label={t("actions.close")} size="sm" onClick={onClose} />

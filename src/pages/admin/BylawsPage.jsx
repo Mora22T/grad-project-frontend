@@ -113,7 +113,7 @@ export default function BylawsPage() {
         description={t("description")}
         actions={
           <>
-            <span className="inline-flex items-center gap-2 rounded-lg bg-primary-fixed px-3 py-2 text-label-md font-semibold text-on-primary-fixed">
+            <span className="inline-flex items-center gap-2 rounded-lg bg-primary-fixed px-3 py-2 text-label-md font-medium text-on-primary-fixed">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
               {t("scope")}
             </span>
@@ -130,9 +130,7 @@ export default function BylawsPage() {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-label-lg font-semibold tracking-wider text-primary uppercase">
-              {t("isolation.title")}
-            </h2>
+            <h2 className="text-label-lg font-medium text-primary">{t("isolation.title")}</h2>
             {s && !s.cross_bylaw_merge_allowed && (
               <Badge tone="danger">{t("isolation.badge")}</Badge>
             )}
@@ -162,7 +160,7 @@ export default function BylawsPage() {
       </Card>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="font-serif text-headline-md font-semibold text-on-surface">
+        <h2 className="font-serif text-headline-md font-medium text-on-surface">
           {t("listTitle")}
         </h2>
         <Tabs

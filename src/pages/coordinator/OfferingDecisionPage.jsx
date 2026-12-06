@@ -160,7 +160,7 @@ export default function OfferingDecisionPage() {
       header: t("course"),
       render: (row) => (
         <>
-          <bdi className="font-semibold">{row.course_code ?? formatNumber(row.course_id)}</bdi>
+          <bdi className="font-medium">{row.course_code ?? formatNumber(row.course_id)}</bdi>
           <span className="block text-body-sm text-on-surface-variant">{row.course_title}</span>
         </>
       ),
@@ -484,7 +484,7 @@ function DecisionEditor({ termId, courseId, record, assistant, onClose, onSaved 
         <StatCard label={t("headcount")} value={formatNumber(record?.predicted_headcount)} />
       </div>
       <section aria-label={t("provisioning")} className="space-y-3">
-        <h3 className="font-serif text-headline-sm font-semibold">{t("provisioning")}</h3>
+        <h3 className="font-serif text-headline-sm font-medium">{t("provisioning")}</h3>
         <div className="grid gap-3 sm:grid-cols-3">
           {COMPONENTS.map((type) => {
             const key = flagKey(type);
@@ -494,7 +494,7 @@ function DecisionEditor({ termId, courseId, record, assistant, onClose, onSaved 
                 disabled={mutation.isPending || !supported.includes(type)}
                 className="space-y-2 rounded-lg border border-outline-variant bg-surface-container-low p-3"
               >
-                <legend className="px-1 font-semibold">{t(`components.${type}`)}</legend>
+                <legend className="px-1 font-medium">{t(`components.${type}`)}</legend>
                 <p className="text-body-sm">
                   {t("implied", { value: formatNumber(record?.[countKey(type)]) })}
                 </p>

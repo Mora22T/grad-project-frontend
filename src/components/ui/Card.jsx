@@ -21,7 +21,7 @@ export function CardHeader({ title, subtitle, actions, className, titleAs: Title
       className={cn("flex flex-wrap items-start justify-between gap-3 px-5 pt-5 pb-3", className)}
     >
       <div className="min-w-0">
-        <Title className="font-serif text-headline-md font-semibold text-on-surface">{title}</Title>
+        <Title className="font-serif text-headline-md font-medium text-on-surface">{title}</Title>
         {subtitle && <p className="mt-0.5 text-body-sm text-on-surface-variant">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

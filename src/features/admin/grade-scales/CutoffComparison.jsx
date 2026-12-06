@@ -49,7 +49,7 @@ export function CutoffComparison({ summary, activeLetter, pinnedLetter, onActive
   return (
     <Card className="p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="flex items-center gap-2 font-serif text-headline-md font-semibold text-on-surface">
+        <h2 className="flex items-center gap-2 font-serif text-headline-md font-medium text-on-surface">
           <Icon name="difference" size={22} className="text-primary" />
           {t("compare.title")}
         </h2>
@@ -132,7 +132,7 @@ export function CutoffComparison({ summary, activeLetter, pinnedLetter, onActive
                 >
                   <span className="flex items-baseline justify-between gap-2 text-label-md">
                     <span
-                      className={cn("font-semibold", isFloor ? "text-primary" : "text-on-surface")}
+                      className={cn("font-medium", isFloor ? "text-primary" : "text-on-surface")}
                     >
                       {t(isFloor ? "compare.letterFloor" : "compare.letter", {
                         letter: row.letter,
@@ -142,9 +142,7 @@ export function CutoffComparison({ summary, activeLetter, pinnedLetter, onActive
                       <span
                         className={cn(
                           "tabular-nums",
-                          row.delta === 0
-                            ? "text-on-surface-variant"
-                            : "font-semibold text-primary",
+                          row.delta === 0 ? "text-on-surface-variant" : "font-medium text-primary",
                         )}
                       >
                         {t(metric === "min" ? "compare.delta" : "compare.deltaPoints", {
@@ -179,7 +177,7 @@ export function CutoffComparison({ summary, activeLetter, pinnedLetter, onActive
                         key={value.bylaw_id}
                         className={
                           i === row.values.length - 1
-                            ? "font-semibold text-primary"
+                            ? "font-medium text-primary"
                             : "font-normal text-on-surface-variant"
                         }
                       >
@@ -201,7 +199,7 @@ export function CutoffComparison({ summary, activeLetter, pinnedLetter, onActive
           layout
           className="rounded-lg border border-outline-variant/70 bg-surface-container-low p-3"
         >
-          <p className="flex items-center gap-1.5 text-label-md font-semibold text-on-surface">
+          <p className="flex items-center gap-1.5 text-label-md font-medium text-on-surface">
             <Icon
               name={summary.grade_points_consistent ? "check_circle" : "warning"}
               size={16}

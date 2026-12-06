@@ -24,7 +24,7 @@ export function ErrorState({ error, onRetry, className }) {
     >
       <ErrorEntry kind={kind} compact className="w-full sm:w-64" />
       <div className="min-w-0 flex-1 basis-56">
-        <p className="font-serif text-headline-sm font-semibold text-on-surface">
+        <p className="font-serif text-headline-sm font-medium text-on-surface">
           {t(`errors.kinds.${kind}.title`)}
         </p>
         <p className="mt-1 max-w-prose text-body-md text-on-surface-variant">

@@ -78,7 +78,7 @@ export function AuditEventDrawer({ eventId, onClose, onSelect }) {
                 {t(`outcome.${e.outcome}`)}
               </Badge>
             </div>
-            <p className="mt-3 font-serif text-headline-md font-semibold text-on-surface">
+            <p className="mt-3 font-serif text-headline-md font-medium text-on-surface">
               {t(actionKey(e.action), { defaultValue: e.action })}
             </p>
             <p dir="auto" className="mt-1 text-body-md text-on-surface-variant">
@@ -105,7 +105,7 @@ export function AuditEventDrawer({ eventId, onClose, onSelect }) {
           </dl>
 
           <section>
-            <h3 className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+            <h3 className="text-label-sm font-medium text-on-surface-variant">
               {t("drawer.details")}
             </h3>
             {e.details && Object.keys(e.details).length ? (
@@ -127,7 +127,7 @@ export function AuditEventDrawer({ eventId, onClose, onSelect }) {
           </section>
 
           <section>
-            <h3 className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+            <h3 className="text-label-sm font-medium text-on-surface-variant">
               {t("drawer.related")}
             </h3>
             {e.related_events.length ? (
@@ -147,7 +147,7 @@ export function AuditEventDrawer({ eventId, onClose, onSelect }) {
                         }
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-body-md font-semibold text-on-surface">
+                        <span className="block text-body-md font-medium text-on-surface">
                           {t(actionKey(row.action), { defaultValue: row.action })}
                         </span>
                         <span className="block text-body-sm text-on-surface-variant">

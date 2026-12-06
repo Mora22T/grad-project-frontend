@@ -9,7 +9,7 @@ export function BylawCharterBadge({ code, className }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-label-sm font-semibold whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-label-sm font-medium whitespace-nowrap",
         isNew ? "bg-primary text-on-primary" : "bg-surface-container-high text-on-surface-variant",
         className,
       )}

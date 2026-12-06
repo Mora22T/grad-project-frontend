@@ -10,23 +10,23 @@
 
 @theme {
   /* Surfaces */
-  --color-background: #f9f9ff;
-  --color-on-background: #141b2c;
-  --color-surface: #f9f9ff;
-  --color-surface-dim: #d2daf0;
-  --color-surface-bright: #f9f9ff;
+  --color-background: #fafaf8;
+  --color-on-background: #1a1a1c;
+  --color-surface: #fafaf8;
+  --color-surface-dim: #dedede;
+  --color-surface-bright: #fafaf8;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f1f3ff;
-  --color-surface-container: #e9edff;
-  --color-surface-container-high: #e0e8ff;
-  --color-surface-container-highest: #dbe2f9;
-  --color-surface-variant: #dbe2f9;
-  --color-on-surface: #141b2c;
-  --color-on-surface-variant: #454653;
-  --color-inverse-surface: #293041;
-  --color-inverse-on-surface: #edf0ff;
-  --color-outline: #757684;
-  --color-outline-variant: #c5c5d5;
+  --color-surface-container-low: #f5f5f3;
+  --color-surface-container: #eeeeeb;
+  --color-surface-container-high: #e8e8e5;
+  --color-surface-container-highest: #e1e1de;
+  --color-surface-variant: #e1e1de;
+  --color-on-surface: #1a1a1c;
+  --color-on-surface-variant: #55555b;
+  --color-inverse-surface: #2b2b2e;
+  --color-inverse-on-surface: #f0f0ee;
+  --color-outline: #85858b;
+  --color-outline-variant: #d8d8d4;
 
   /* Brand */
   --color-primary: #001060;
@@ -36,10 +36,10 @@
   --color-primary-fixed: #dee0ff;
   --color-on-primary-fixed: #000f5d;
   --color-inverse-primary: #bbc3ff;
-  --color-secondary: #525f73;
+  --color-secondary: #55555b;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #d6e3fb;
-  --color-on-secondary-container: #3b485a;
+  --color-secondary-container: #e4e4e1;
+  --color-on-secondary-container: #3a3a3f;
   --color-tertiary: #00115e;
   --color-on-tertiary: #ffffff;
   --color-tertiary-container: #002093;
@@ -84,17 +84,16 @@
   --text-label-lg--line-height: 1.25rem;
   --text-label-md: 0.8125rem;
   --text-label-md--line-height: 1.125rem;
-  --text-label-sm: 0.6875rem;
-  --text-label-sm--line-height: 0.875rem;
-  --text-label-sm--letter-spacing: 0.06em;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
 
-  --shadow-card: 0 1px 2px rgb(20 27 44 / 0.04), 0 1px 3px rgb(20 27 44 / 0.06);
-  --shadow-overlay: 0 12px 32px rgb(20 27 44 / 0.18);
+  --shadow-card: 0 0 #0000;
+  --shadow-overlay: 0 8px 24px rgb(26 26 28 / 0.14);
 
   --spacing-shell-header: 3.5rem;
   --spacing-explain: 22rem;
@@ -166,9 +165,6 @@
   /* Arabic reads better slightly larger and without Latin letter-spacing */
   :lang(ar) body {
     @apply text-body-lg;
-  }
-  :lang(ar) .uppercase {
-    letter-spacing: 0;
   }
 
   :focus-visible {
@@ -262,12 +258,6 @@
   }
 }
 
-@keyframes soft-pulse {
-  50% {
-    opacity: 0.55;
-  }
-}
-
 /*
  * Route entrance. Every signed-in page renders  .route-stage > page root > sections,
  * so the sections rise in as one wave whenever a new page mounts. The header leads and
@@ -358,12 +348,11 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .lift:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-overlay);
+      border-color: var(--color-outline);
     }
   }
   .lift:active {
-    transform: translateY(0) scale(0.99);
+    transform: scale(0.99);
   }
 
   /* Skeleton: a light sweep instead of a blink, so loading reads as progress. */
@@ -433,20 +422,16 @@
     --rise: 10px;
   }
 
-  /* A completed action's check mark lands with a small overshoot (rare, so it may delight). */
+  /* A completed action's check mark settles in without overshoot. */
   @keyframes success-pop {
-    0% {
+    from {
       opacity: 0;
-      transform: scale(0.6);
-    }
-    60% {
-      opacity: 1;
-      transform: scale(1.08);
+      transform: scale(0.9);
     }
   }
   .success-pop,
   .icon-pop {
-    animation: success-pop 520ms var(--ease-out) 120ms backwards;
+    animation: success-pop 320ms var(--ease-out) 80ms backwards;
   }
 
   /* Inline validation and status messages slide in a few pixels so the change is noticed. */
@@ -482,7 +467,6 @@
     display: none;
   }
   .pressable:active:not(:disabled),
-  .lift:hover,
   .lift:active {
     transform: none;
   }
@@ -498,5 +482,46 @@
 
 .error-digit {
   display: inline-block;
-  animation: error-digit-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: error-digit-rise 420ms var(--ease-out) both;
+}
+
+/* Landing: drifting hairline grid and the autoplay progress under the active tab. */
+.landing-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-outline-variant) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-outline-variant) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+@keyframes landing-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.landing-tab-progress {
+  transform-origin: left;
+  animation: landing-tab-progress linear forwards;
+}
+[dir="rtl"] .landing-tab-progress {
+  transform-origin: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-grid {
+    animation: landing-grid-drift 40s linear infinite;
+  }
+  @keyframes landing-grid-drift {
+    to {
+      transform: translate(48px, 48px);
+    }
+  }
 }

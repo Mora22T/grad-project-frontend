@@ -47,7 +47,7 @@ export function DataTable({
                     active ? (sort.direction === "asc" ? "ascending" : "descending") : undefined
                   }
                   className={cn(
-                    "px-4 py-3 text-label-sm font-semibold tracking-wider whitespace-nowrap text-on-surface-variant uppercase",
+                    "px-4 py-3 text-label-sm font-medium  whitespace-nowrap text-on-surface-variant ",
                     alignClass(column.align),
                     column.headerClassName,
                   )}
@@ -56,7 +56,7 @@ export function DataTable({
                     <button
                       type="button"
                       onClick={() => toggleSort(column.key)}
-                      className="inline-flex items-center gap-1 uppercase hover:text-on-surface"
+                      className="inline-flex items-center gap-1 hover:text-on-surface"
                     >
                       {column.header}
                       <Icon

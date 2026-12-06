@@ -10,7 +10,7 @@ import { useGSAP } from "@gsap/react";
  */
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin);
 
-gsap.defaults({ ease: "expo.out", duration: 0.6 });
+gsap.defaults({ ease: "power3.out", duration: 0.6 });
 
 export { gsap, ScrollTrigger, useGSAP };
 
@@ -47,7 +47,7 @@ export function useScrollReveal(scope, selector = "[data-reveal]", deps = []) {
               autoAlpha: 1,
               y: 0,
               duration: 0.6,
-              ease: "expo.out",
+              ease: "power3.out",
               // Shrinking gaps read as a wave, equal gaps as a metronome.
               stagger: { each: 0.07, ease: "power1.in" },
               overwrite: true,

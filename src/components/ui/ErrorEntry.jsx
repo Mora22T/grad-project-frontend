@@ -29,7 +29,7 @@ export function ErrorEntry({ kind, rows = [], compact = false, stacked = false, 
       <div className="flex items-start justify-between gap-4">
         <p
           className={cn(
-            "flex items-baseline gap-3 font-serif font-semibold text-primary tabular-nums",
+            "flex items-baseline gap-3 font-serif font-medium text-primary tabular-nums",
             compact ? "text-headline-md" : "text-[clamp(4.5rem,12vw,8.5rem)] leading-[0.9]",
           )}
           dir="ltr"

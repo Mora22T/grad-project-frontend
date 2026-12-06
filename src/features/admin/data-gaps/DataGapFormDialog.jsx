@@ -137,7 +137,7 @@ export function DataGapFormDialog({ open, onClose, onSubmit, submitting, error }
           )}
         </Field>
         <fieldset className="flex flex-col gap-2 sm:col-span-2">
-          <legend className="mb-1.5 text-label-md font-semibold text-on-surface">
+          <legend className="mb-1.5 text-label-md font-medium text-on-surface">
             {t("form.bylawScope")}
           </legend>
           <div className="flex flex-wrap gap-x-6 gap-y-2">

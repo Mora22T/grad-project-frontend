@@ -7,7 +7,7 @@ function InfoCard({ icon, title, badge, footer, children }) {
   return (
     <Card className="flex flex-col p-4">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="flex min-w-0 items-center gap-2 font-semibold text-on-surface">
+        <h3 className="flex min-w-0 items-center gap-2 font-medium text-on-surface">
           <Icon name={icon} size={20} className="text-primary" />
           <span className="truncate">{title}</span>
         </h3>
@@ -35,7 +35,7 @@ export function ChecksCard({ batch, loading }) {
       title={t("checksCard.title")}
       badge={
         batch && (
-          <Badge tone={passed === checks.length ? "success" : "neutral"} className="uppercase">
+          <Badge tone={passed === checks.length ? "success" : "neutral"} className="">
             {t("checksCard.passed", {
               passed: formatNumber(passed),
               total: formatNumber(checks.length),
@@ -86,7 +86,7 @@ export function ReviewQueueCard({ summary, batch, onShowRejected }) {
       title={t("reviewCard.title")}
       badge={
         s && (
-          <Badge tone={s.open_review_count ? "danger" : "success"} className="uppercase">
+          <Badge tone={s.open_review_count ? "danger" : "success"} className="">
             {t("reviewCard.open", { count: formatNumber(s.open_review_count) })}
           </Badge>
         )
@@ -120,7 +120,7 @@ export function ReviewQueueCard({ summary, batch, onShowRejected }) {
           ].map(([key, value, tone]) => (
             <div key={key} className="rounded-lg bg-surface-container-low px-2 py-2">
               <dt className="text-label-sm text-on-surface-variant">{t(`outcomes.${key}`)}</dt>
-              <dd className={`font-semibold ${tone}`}>{formatNumber(value)}</dd>
+              <dd className={`font-medium ${tone}`}>{formatNumber(value)}</dd>
             </div>
           ))}
         </dl>
@@ -140,7 +140,7 @@ export function SourceFeedsCard({ summary, onSelect }) {
       title={t("feedsCard.title")}
       badge={
         s && (
-          <Badge tone={s.failed ? "warning" : "success"} className="uppercase">
+          <Badge tone={s.failed ? "warning" : "success"} className="">
             {t("feedsCard.batches", { count: formatNumber(s.total_batches) })}
           </Badge>
         )

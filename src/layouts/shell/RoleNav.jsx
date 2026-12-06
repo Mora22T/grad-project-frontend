@@ -43,7 +43,7 @@ export function RoleNav({ items, variant = "tabs", onNavigate }) {
                   cn(
                     "pressable flex items-center gap-3 rounded-md px-3 py-2.5 text-label-lg",
                     lit(item, isActive)
-                      ? "bg-primary-fixed font-semibold text-on-primary-fixed"
+                      ? "bg-primary-fixed font-medium text-on-primary-fixed"
                       : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                   )
                 }
@@ -70,7 +70,7 @@ export function RoleNav({ items, variant = "tabs", onNavigate }) {
                 cn(
                   "group relative -mb-px block pt-2.5 pb-2 text-label-lg whitespace-nowrap transition-colors duration-150",
                   isActive
-                    ? "font-semibold text-primary"
+                    ? "font-medium text-primary"
                     : "text-on-surface-variant hover:text-on-surface",
                 )
               }

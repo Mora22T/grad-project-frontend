@@ -188,7 +188,7 @@ export default function StudyPlansPage() {
           type="button"
           onClick={() => selectTemplate(row.id)}
           aria-current={String(row.id) === selectedId ? "true" : undefined}
-          className="flex items-center gap-2 text-start font-semibold text-primary hover:underline"
+          className="flex items-center gap-2 text-start font-medium text-primary hover:underline"
         >
           <Icon name={String(row.id) === selectedId ? "visibility" : "table_view"} size={18} />
           <span dir="ltr" className="whitespace-nowrap">
@@ -312,12 +312,12 @@ export default function StudyPlansPage() {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-semibold text-on-surface">{t("notice.title")}</p>
+            <p className="font-medium text-on-surface">{t("notice.title")}</p>
             <Badge tone="primary">{t("notice.badge")}</Badge>
           </div>
           <p className="mt-1 text-body-md text-on-surface-variant">{t("notice.body")}</p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2 text-label-lg font-semibold text-primary md:self-center">
+        <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2 text-label-lg font-medium text-primary md:self-center">
           <Icon name="lock" size={18} />
           {t("notice.pill")}
         </span>
@@ -399,14 +399,14 @@ export default function StudyPlansPage() {
               <div className="min-w-0">
                 <h2
                   id="plan-detail-title"
-                  className="font-serif text-headline-md font-semibold text-on-surface sm:text-headline-lg"
+                  className="font-serif text-headline-md font-medium text-on-surface sm:text-headline-lg"
                 >
                   {t("detail.title")}
                 </h2>
                 {p ? (
                   <p className="mt-0.5 text-body-sm text-on-surface-variant">
                     {t("detail.subtitle")}{" "}
-                    <span dir="ltr" className="font-semibold break-all text-primary">
+                    <span dir="ltr" className="font-medium break-all text-primary">
                       {p.source_sheet}
                     </span>
                     {" · "}
@@ -423,10 +423,10 @@ export default function StudyPlansPage() {
             </div>
             {p && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md border border-outline-variant px-3 py-1.5 text-label-md font-semibold">
+                <span className="rounded-md border border-outline-variant px-3 py-1.5 text-label-md font-medium">
                   {t("detail.slotsLoaded", { value: formatNumber(p.slot_count) })}
                 </span>
-                <span className="rounded-md border border-outline-variant px-3 py-1.5 text-label-md font-semibold text-primary">
+                <span className="rounded-md border border-outline-variant px-3 py-1.5 text-label-md font-medium text-primary">
                   {t("detail.creditsTotal", { value: formatNumber(p.credits_total) })}
                 </span>
                 <Button icon="add" size="sm" onClick={() => openCreate(null)}>
@@ -516,7 +516,7 @@ export default function StudyPlansPage() {
         <div className="flex flex-col gap-3 border-b border-outline-variant/70 p-4">
           <div className="flex flex-wrap items-center gap-2">
             <Icon name="table_chart" size={22} className="text-primary" />
-            <h2 className="font-serif text-headline-md font-semibold text-on-surface">
+            <h2 className="font-serif text-headline-md font-medium text-on-surface">
               {t("list.title")}
             </h2>
             <Badge tone="neutral">{t("list.badge")}</Badge>

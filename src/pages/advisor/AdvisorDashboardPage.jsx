@@ -100,7 +100,7 @@ export default function AdvisorDashboardPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="min-w-0">
                           <Link
-                            className="font-semibold text-primary hover:underline"
+                            className="font-medium text-primary hover:underline"
                             to={advisorUrl(paths.studentOverview, {
                               studentId: row.student_id,
                               termId,
@@ -153,7 +153,7 @@ export default function AdvisorDashboardPage() {
                     {data.attention.map((row) => (
                       <li key={row.student_id} className="space-y-2 py-3">
                         <Link
-                          className="font-semibold text-primary hover:underline"
+                          className="font-medium text-primary hover:underline"
                           to={advisorUrl(paths.studentOverview, {
                             studentId: row.student_id,
                             termId,
@@ -212,7 +212,7 @@ export default function AdvisorDashboardPage() {
                   ].map(([key, value]) => (
                     <div className="rounded-lg bg-surface-container-low p-3" key={key}>
                       <dt className="text-body-sm text-on-surface-variant">{t(key)}</dt>
-                      <dd className="font-semibold">{formatNumber(value)}</dd>
+                      <dd className="font-medium">{formatNumber(value)}</dd>
                     </div>
                   ))}
                 </dl>

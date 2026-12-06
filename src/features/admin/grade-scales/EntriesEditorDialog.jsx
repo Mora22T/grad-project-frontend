@@ -104,7 +104,7 @@ export function EntriesEditorDialog({ open = true, scale, onClose, onSubmit, sub
           <table className="w-full min-w-[680px] border-collapse text-body-md">
             <caption className="sr-only">{t("editor.title", { name: scale.bylaw_code })}</caption>
             <thead>
-              <tr className="text-label-sm tracking-wider text-on-surface-variant uppercase">
+              <tr className="text-label-sm text-on-surface-variant">
                 {headers.map(([field, width]) => (
                   <th key={field} scope="col" className={cn("pb-2 pe-2 text-start", width)}>
                     {t(`editor.fields.${field}`)}

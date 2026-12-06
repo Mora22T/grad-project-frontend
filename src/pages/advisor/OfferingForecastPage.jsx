@@ -79,7 +79,7 @@ export default function OfferingForecastPage() {
       header: t("course"),
       render: (row) => (
         <Link
-          className="font-semibold text-primary hover:underline"
+          className="font-medium text-primary hover:underline"
           to={advisorUrl(paths.offeringForecast, { courseId: row.course_id, termId: term?.id })}
         >
           <bdi>{row.code}</bdi>
@@ -250,7 +250,7 @@ export default function OfferingForecastPage() {
                   />
                 </div>
                 <p className="mt-2 text-center text-body-sm">
-                  <bdi className="block font-semibold">{row.code}</bdi>
+                  <bdi className="block font-medium">{row.code}</bdi>
                   {formatNumber(row.predicted_headcount)}
                 </p>
               </li>

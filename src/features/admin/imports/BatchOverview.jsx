@@ -38,7 +38,7 @@ export function BatchOverview({ query }) {
           <div className="flex items-center gap-3">
             <Icon name="progress_activity" className="animate-spin" />
             <div className="min-w-0 flex-1">
-              <p className="font-semibold">{t("validating.title")}</p>
+              <p className="font-medium">{t("validating.title")}</p>
               <p className="text-body-sm opacity-90">
                 {t("validating.body", {
                   rows: formatNumber(batch.rows_total),
@@ -142,12 +142,12 @@ function SessionBanner({ batch, loading }) {
         </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="min-w-0 font-semibold break-all text-on-surface">
+            <p className="min-w-0 font-medium break-all text-on-surface">
               <span className="text-on-surface-variant">{t("banner.session")} </span>
               <span dir="ltr">{batch.file_name}</span>
             </p>
             {sha && (
-              <Badge tone="outline" className="font-mono uppercase">
+              <Badge tone="outline" className="font-mono">
                 <span dir="ltr">SHA256: {sha}</span>
               </Badge>
             )}
@@ -188,20 +188,20 @@ function SessionBanner({ batch, loading }) {
       </div>
       <dl className="grid shrink-0 grid-cols-2 gap-6 border-outline-variant/70 pt-3 max-md:border-t md:border-s md:ps-6 md:pt-0">
         <div className="md:text-end">
-          <dt className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+          <dt className="text-label-sm font-medium text-on-surface-variant">
             {t("banner.latency")}
           </dt>
-          <dd className="mt-0.5 text-label-lg font-semibold text-on-surface">
+          <dd className="mt-0.5 text-label-lg font-medium text-on-surface">
             {batch.duration_ms == null
               ? "—"
               : t("units.ms", { value: formatNumber(batch.duration_ms) })}
           </dd>
         </div>
         <div className="md:text-end">
-          <dt className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+          <dt className="text-label-sm font-medium text-on-surface-variant">
             {t("banner.passRate")}
           </dt>
-          <dd className="mt-0.5 text-label-lg font-semibold text-success">
+          <dd className="mt-0.5 text-label-lg font-medium text-success">
             {batch.pass_rate == null ? "—" : formatPercent(batch.pass_rate, 2)}
           </dd>
         </div>
@@ -229,14 +229,10 @@ function OutcomeCard({
     <Card className="flex flex-col p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
-            {eyebrow}
-          </p>
-          <h3 className="mt-1 font-serif text-headline-sm font-semibold text-on-surface">
-            {title}
-          </h3>
+          <p className="text-label-sm font-medium text-on-surface-variant">{eyebrow}</p>
+          <h3 className="mt-1 font-serif text-headline-sm font-medium text-on-surface">{title}</h3>
         </div>
-        <Badge tone={badge.tone} icon={badge.icon} className="uppercase">
+        <Badge tone={badge.tone} icon={badge.icon} className="">
           {badge.label}
         </Badge>
       </div>
@@ -244,10 +240,10 @@ function OutcomeCard({
         <Skeleton className="mt-4 h-9 w-24" />
       ) : (
         <div className="mt-3 flex items-end justify-between gap-3">
-          <p className="font-serif text-display font-semibold text-on-surface">
+          <p className="tabular-nums text-display font-medium text-on-surface">
             {formatNumber(value)}
           </p>
-          <p className={cn("pb-1.5 text-label-md font-semibold", VALUE_TONE[tone])}>
+          <p className={cn("pb-1.5 text-label-md font-medium", VALUE_TONE[tone])}>
             {total ? shareLabel(formatPercent(share, 1)) : "—"}
           </p>
         </div>
@@ -261,7 +257,7 @@ function OutcomeCard({
       />
       <p className="mt-3 flex items-start justify-between gap-3 text-body-sm text-on-surface-variant">
         <span>{footerStart}</span>
-        {footerEnd && <span className="shrink-0 font-semibold text-on-surface">{footerEnd}</span>}
+        {footerEnd && <span className="shrink-0 font-medium text-on-surface">{footerEnd}</span>}
       </p>
     </Card>
   );

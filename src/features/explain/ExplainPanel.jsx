@@ -59,7 +59,7 @@ export function ExplainPanel({
     <section aria-label={t("title")} className={cn("flex h-full flex-col", className)}>
       <header className="flex items-start justify-between gap-3 border-b border-outline-variant/70 px-5 py-4">
         <div>
-          <h2 className="flex items-center gap-2 font-serif text-headline-md font-semibold text-on-surface">
+          <h2 className="flex items-center gap-2 font-serif text-headline-md font-medium text-on-surface">
             <Icon name="rule" size={22} className="text-primary" />
             {t("title")}
           </h2>
@@ -81,7 +81,7 @@ export function ExplainPanel({
 
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
         <div className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4 shadow-sm">
-          <p className="flex items-center gap-1.5 text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+          <p className="flex items-center gap-1.5 text-label-sm font-medium text-on-surface-variant">
             <Icon name="info" size={16} />
             {t("scopeTitle")}
           </p>
@@ -108,7 +108,7 @@ export function ExplainPanel({
                   : "border-outline-variant bg-surface-container-low text-on-surface",
               )}
             >
-              {message.refused && <p className="mb-1 font-semibold">{t("refused")}</p>}
+              {message.refused && <p className="mb-1 font-medium">{t("refused")}</p>}
               <p>
                 {message.answerKey
                   ? t(

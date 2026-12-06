@@ -343,7 +343,7 @@ function TemplateSlots({ template }) {
         const [year, term] = JSON.parse(key);
         return (
           <details key={key} open className="rounded-lg border border-outline-variant p-3">
-            <summary className="cursor-pointer font-semibold">
+            <summary className="cursor-pointer font-medium">
               {t("studySemester", {
                 year: formatNumber(year),
                 term: t(`terms.${term}`, { defaultValue: term ?? "—" }),

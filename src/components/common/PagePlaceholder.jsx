@@ -15,17 +15,13 @@ export function PagePlaceholder({ titleKey, owner, branch, design }) {
       <Card>
         <EmptyState icon="construction" title={t("common:placeholder.title")} />
         <dl className="grid gap-x-6 gap-y-2 border-t border-outline-variant/70 px-6 py-5 text-body-md sm:grid-cols-[max-content_1fr]">
-          <dt className="font-semibold text-on-surface-variant">{t("common:placeholder.owner")}</dt>
+          <dt className="font-medium text-on-surface-variant">{t("common:placeholder.owner")}</dt>
           <dd className="text-on-surface">{owner}</dd>
-          <dt className="font-semibold text-on-surface-variant">
-            {t("common:placeholder.branch")}
-          </dt>
+          <dt className="font-medium text-on-surface-variant">{t("common:placeholder.branch")}</dt>
           <dd>
             <code className="font-mono text-body-sm text-primary">{branch}</code>
           </dd>
-          <dt className="font-semibold text-on-surface-variant">
-            {t("common:placeholder.design")}
-          </dt>
+          <dt className="font-medium text-on-surface-variant">{t("common:placeholder.design")}</dt>
           <dd>
             <code dir="ltr" className="font-mono text-body-sm break-all text-on-surface">
               Grad_Designs/{design}

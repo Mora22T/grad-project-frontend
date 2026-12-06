@@ -42,7 +42,7 @@ export function AIChatSidebar({ role }) {
         onClick={closeChat}
         aria-hidden="true"
         className={cn(
-          "absolute inset-0 bg-inverse-surface/40 backdrop-blur-xs transition-opacity duration-300 ease-[var(--ease-out)]",
+          "absolute inset-0 bg-inverse-surface/40 transition-opacity duration-300 ease-[var(--ease-out)]",
           isOpen ? "opacity-100" : "opacity-0",
         )}
       />

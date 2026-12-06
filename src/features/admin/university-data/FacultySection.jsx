@@ -57,7 +57,7 @@ export function FacultySection({ list: listParams, search, snapshot, summaryLoad
       key: "full_name",
       header: t("faculty.columns.name"),
       sortable: true,
-      render: (member) => <span className="font-semibold">{member.full_name}</span>,
+      render: (member) => <span className="font-medium">{member.full_name}</span>,
     },
     {
       key: "department",

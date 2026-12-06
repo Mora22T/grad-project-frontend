@@ -51,7 +51,7 @@ function SlotCard({ slot, onEdit, onRemove }) {
           )}
         </div>
         <div className="flex items-center gap-1">
-          <span className="text-label-md font-semibold whitespace-nowrap text-on-surface-variant">
+          <span className="text-label-md font-medium whitespace-nowrap text-on-surface-variant">
             {slot.credits === null
               ? t("creditsUnknown")
               : t("creditsShort", { value: formatNumber(slot.credits) })}
@@ -84,7 +84,7 @@ function SlotCard({ slot, onEdit, onRemove }) {
 
       {isPool ? (
         <>
-          <p className="mt-2 font-serif text-headline-sm font-semibold text-on-surface">
+          <p className="mt-2 font-serif text-headline-sm font-medium text-on-surface">
             {slot.elective_pool_name}
           </p>
           <p className="text-body-sm text-on-surface-variant">
@@ -113,7 +113,7 @@ function SlotCard({ slot, onEdit, onRemove }) {
         <>
           <p
             dir="ltr"
-            className="mt-2 font-serif text-headline-md font-semibold text-on-surface rtl:text-end"
+            className="mt-2 font-serif text-headline-md font-medium text-on-surface rtl:text-end"
           >
             {slot.course_code}
           </p>
@@ -157,7 +157,7 @@ function TermPanel({ term, gap, onAdd, onEdit, onRemove }) {
             size={18}
             className="text-primary"
           />
-          <h4 className="text-label-lg font-semibold text-on-surface">{title}</h4>
+          <h4 className="text-label-lg font-medium text-on-surface">{title}</h4>
         </div>
         <div className="flex items-center gap-1.5">
           {term.not_guessed ? (
@@ -188,7 +188,7 @@ function TermPanel({ term, gap, onAdd, onEdit, onRemove }) {
       {term.not_guessed ? (
         <div className="mt-3 flex flex-1 flex-col justify-center rounded-lg border-2 border-dashed border-warning/40 p-4 text-center">
           <Icon name="grid_off" size={24} className="mx-auto text-on-warning-container" />
-          <p className="mt-2 text-body-md font-semibold text-on-warning-container">
+          <p className="mt-2 text-body-md font-medium text-on-warning-container">
             {t("notGuessedTitle")}
           </p>
           <p className="mt-1 text-body-sm text-on-surface-variant">
@@ -202,7 +202,7 @@ function TermPanel({ term, gap, onAdd, onEdit, onRemove }) {
             <button
               type="button"
               onClick={() => onAdd(term)}
-              className="mx-auto mt-3 text-label-md font-semibold text-primary hover:underline"
+              className="mx-auto mt-3 text-label-md font-medium text-primary hover:underline"
             >
               {t("addVerifiedSlot")}
             </button>
@@ -271,7 +271,7 @@ export function PlanGrid({ plan, year: onlyYear = null, onAdd, onEdit, onRemove 
         return (
           <div key={year} className="flex flex-col gap-2">
             <div className="flex items-center gap-3">
-              <h3 className="font-serif text-headline-sm font-semibold text-on-surface">
+              <h3 className="font-serif text-headline-sm font-medium text-on-surface">
                 {t("yearN", { n: formatNumber(year) })}
               </h3>
               <span className="h-px flex-1 bg-outline-variant/70" aria-hidden="true" />

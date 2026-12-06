@@ -7,7 +7,7 @@ export function EmptyState({ icon = "inbox", title, description, action, classNa
       <span className="icon-pop grid size-12 place-items-center rounded-full bg-surface-container text-on-surface-variant">
         <Icon name={icon} size={24} />
       </span>
-      <p className="mt-4 font-serif text-headline-sm font-semibold text-on-surface">{title}</p>
+      <p className="mt-4 font-serif text-headline-sm font-medium text-on-surface">{title}</p>
       {description && (
         <p className="mt-1 max-w-sm text-body-md text-on-surface-variant">{description}</p>
       )}

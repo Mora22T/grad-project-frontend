@@ -72,10 +72,7 @@ export function DropdownMenu({ trigger, items, align = "end", className }) {
               if (item.divider) return <hr key={i} className="my-1 border-outline-variant/70" />;
               if (item.header)
                 return (
-                  <div
-                    key={i}
-                    className="px-3 pt-2 pb-1 text-label-sm text-on-surface-variant uppercase"
-                  >
+                  <div key={i} className="px-3 pt-2 pb-1 text-label-sm text-on-surface-variant">
                     {item.header}
                   </div>
                 );

@@ -18,7 +18,7 @@ describe("HelpPage", () => {
   it("shows localized FAQ content and filters it by search", () => {
     render(<HelpPage />);
 
-    expect(screen.getByRole("heading", { name: "Help Center" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Help center" })).toBeTruthy();
     expect(screen.getByText("What is the primary purpose of ACOPS?")).toBeTruthy();
 
     fireEvent.change(screen.getByRole("searchbox"), {

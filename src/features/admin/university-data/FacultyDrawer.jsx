@@ -31,7 +31,7 @@ export function FacultyDrawer({ facultyId, onClose }) {
             <p dir="ltr" className="font-mono text-body-sm text-on-surface-variant rtl:text-end">
               {member.staff_code}
             </p>
-            <h3 className="font-serif text-headline-md font-semibold text-on-surface">
+            <h3 className="font-serif text-headline-md font-medium text-on-surface">
               {member.full_name}
             </h3>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -82,7 +82,7 @@ export function FacultyDrawer({ facultyId, onClose }) {
           </dl>
 
           <section className="flex flex-col gap-2">
-            <h4 className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+            <h4 className="text-label-sm font-medium text-on-surface-variant">
               {t("facultyDetail.account")}
             </h4>
             {member.app_user ? (
@@ -106,11 +106,11 @@ export function FacultyDrawer({ facultyId, onClose }) {
 
           {member.snapshot && (
             <section className="flex flex-col gap-2">
-              <h4 className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+              <h4 className="text-label-sm font-medium text-on-surface-variant">
                 {t("facultyDetail.snapshot")}
               </h4>
               <div className="rounded-lg border border-outline-variant/70 p-3 text-body-sm">
-                <p dir="ltr" className="font-semibold rtl:text-end">
+                <p dir="ltr" className="font-medium rtl:text-end">
                   {member.snapshot.version_label}
                 </p>
                 <p className="text-on-surface-variant">
@@ -134,9 +134,7 @@ export function FacultyDrawer({ facultyId, onClose }) {
 function Fact({ label, value }) {
   return (
     <div>
-      <dt className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
-        {label}
-      </dt>
+      <dt className="text-label-sm font-medium text-on-surface-variant">{label}</dt>
       <dd className="mt-0.5 text-body-md text-on-surface">{value}</dd>
     </div>
   );

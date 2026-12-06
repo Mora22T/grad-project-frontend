@@ -75,7 +75,7 @@ it("keeps forecast rows scoped by bylaw and represents the unavailable 2025 shee
 
 it("opens a standalone course preview and filters the matrix", async () => {
   open(CourseForecastsPage, "/coordinator/course-forecasts");
-  const table = await screen.findByRole("table", { name: "Demand by Course" });
+  const table = await screen.findByRole("table", { name: "Demand by course" });
   fireEvent.click(within(table).getAllByRole("button")[0]);
   expect(await screen.findByRole("dialog")).toBeTruthy();
   fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Close" }));

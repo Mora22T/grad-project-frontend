@@ -46,7 +46,7 @@ export function StatusPage({ kind, message, onRetry, standalone = false }) {
         <ErrorEntry kind={kind} rows={rows} stacked />
 
         <div className="stagger-in max-w-prose">
-          <h1 className="font-serif text-display font-semibold text-on-surface">{title}</h1>
+          <h1 className="font-serif text-display font-medium text-on-surface">{title}</h1>
           <p className="mt-4 text-body-lg text-on-surface-variant">
             {message || t(`errors.kinds.${kind}.body`)}
           </p>
@@ -96,7 +96,7 @@ export function StatusPage({ kind, message, onRetry, standalone = false }) {
             alt={t("app.university")}
             className="h-8 w-auto dark:brightness-0 dark:invert"
           />
-          <span className="text-label-lg font-semibold text-on-surface">{t("app.name")}</span>
+          <span className="text-label-lg font-medium text-on-surface">{t("app.name")}</span>
         </Link>
       </header>
       <main className="flex flex-1">{content}</main>

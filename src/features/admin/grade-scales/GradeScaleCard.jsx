@@ -62,7 +62,7 @@ export function GradeScaleCard({
           onPointerLeave={() => onActiveLetter(null)}
           onFocus={() => onActiveLetter(entry.letter)}
           onBlur={() => onActiveLetter(null)}
-          className="rounded-sm px-1 font-mono font-semibold text-on-surface"
+          className="rounded-sm px-1 font-mono font-medium text-on-surface"
         >
           {entry.letter}
         </button>
@@ -75,7 +75,7 @@ export function GradeScaleCard({
         const label = bandLabel(t, entry);
         return (
           <div className="min-w-0">
-            <span className={cn("tabular-nums", latest && "font-semibold text-primary")}>
+            <span className={cn("tabular-nums", latest && "font-medium text-primary")}>
               {label}
             </span>
             <BandMeter entry={entry} passPercentage={scale.pass_percentage} label={label} />
@@ -116,7 +116,7 @@ export function GradeScaleCard({
               )}
             />
             <div className="min-w-0">
-              <h2 className="font-serif text-headline-md font-semibold text-on-surface">
+              <h2 className="font-serif text-headline-md font-medium text-on-surface">
                 {t("scale.title", { name })}
               </h2>
               <p className="text-body-sm text-on-surface-variant">
@@ -169,7 +169,7 @@ export function GradeScaleCard({
       />
 
       <footer className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/70 px-5 py-3 text-body-sm text-on-surface-variant">
-        <span className={cn(latest && "font-semibold text-primary")}>
+        <span className={cn(latest && "font-medium text-primary")}>
           {scale.final_exam_min_percentage === null
             ? t("scale.passRule", { pass: formatPct(scale.pass_percentage) })
             : t("scale.passRuleFinal", {

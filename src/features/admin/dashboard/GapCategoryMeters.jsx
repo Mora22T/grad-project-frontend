@@ -24,7 +24,7 @@ export function GapCategoryMeters({ query, children }) {
         subtitle={data ? t("gaps.subtitle", { total: formatNumber(total) }) : null}
         actions={
           data && (
-            <Badge tone="outline" className="uppercase">
+            <Badge tone="outline" className="">
               {t("gaps.total", { total: formatNumber(total) })}
             </Badge>
           )
@@ -72,7 +72,7 @@ export function GapCategoryMeters({ query, children }) {
                           </Badge>
                         )}
                       </span>
-                      <span className="shrink-0 text-label-lg font-semibold text-primary">
+                      <span className="shrink-0 text-label-lg font-medium text-primary">
                         {t("gaps.count", {
                           count: row.open_count,
                           value: formatNumber(row.open_count),
@@ -104,7 +104,7 @@ export function GapCategoryMeters({ query, children }) {
         {hidden > 0 && (
           <Link
             to={`${PATHS.admin.dataGaps}?status=open`}
-            className="-mt-2 text-label-lg font-semibold text-primary hover:underline"
+            className="-mt-2 text-label-lg font-medium text-primary hover:underline"
           >
             {t("gaps.more", { count: hidden, value: formatNumber(hidden) })}
           </Link>

@@ -60,7 +60,7 @@ export function DeleteBylawDialog({
                   <span className="text-on-surface-variant">
                     {t(`related.${key}`, { defaultValue: key })}
                   </span>
-                  <span className="font-semibold text-on-surface tabular-nums">
+                  <span className="font-medium text-on-surface tabular-nums">
                     {formatNumber(count)}
                   </span>
                 </li>

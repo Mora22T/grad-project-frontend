@@ -101,7 +101,7 @@ export default function DataGapsPage() {
       sortable: true,
       render: (gap) => (
         <div className="min-w-0">
-          <p className="font-semibold text-primary">{categoryLabel(gap.category)}</p>
+          <p className="font-medium text-primary">{categoryLabel(gap.category)}</p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-body-sm text-on-surface-variant">
             <span dir="ltr" className="font-mono">
               {gap.gap_code}
@@ -287,7 +287,7 @@ export default function DataGapsPage() {
         <div className="flex flex-col gap-3 border-b border-outline-variant/70 p-4 xl:flex-row xl:items-center">
           <div className="flex min-w-0 items-center gap-2 xl:me-auto">
             <Icon name="account_tree" className="text-primary" />
-            <h2 className="font-semibold text-on-surface">{t("register")}</h2>
+            <h2 className="font-medium text-on-surface">{t("register")}</h2>
             <Badge tone="neutral" className="hidden sm:inline-flex">
               {t("registerBadge")}
             </Badge>
@@ -385,7 +385,7 @@ export default function DataGapsPage() {
                 key={item.key}
                 className="rounded-lg border border-outline-variant/70 bg-surface-container-low p-4"
               >
-                <p className="flex items-center gap-2 font-semibold text-on-surface">
+                <p className="flex items-center gap-2 font-medium text-on-surface">
                   <Icon name={item.icon} size={18} className={item.tone} />
                   {t(`protocol.${item.key}.title`)}
                 </p>

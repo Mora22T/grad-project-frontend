@@ -77,7 +77,7 @@ export default function UnresolvedCasesPage() {
       header: t("case"),
       render: (row) => (
         <>
-          <bdi className="block font-semibold">{row.gap_code ?? formatNumber(row.id)}</bdi>
+          <bdi className="block font-medium">{row.gap_code ?? formatNumber(row.id)}</bdi>
           <strong>{row.description ?? "—"}</strong>
           <small className="block text-on-surface-variant">
             {field("categories", row.category)}
@@ -254,7 +254,7 @@ export default function UnresolvedCasesPage() {
           title={t("caseDetails", { id: formatNumber(selected.id) })}
           onClose={() => setSelected(null)}
         >
-          <p className="mb-4 font-semibold">{selected.description ?? "—"}</p>
+          <p className="mb-4 font-medium">{selected.description ?? "—"}</p>
           <RecordDetails
             fields={[
               [t("category"), field("categories", selected.category)],

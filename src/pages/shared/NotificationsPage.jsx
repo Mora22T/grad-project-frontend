@@ -38,7 +38,7 @@ function getNotificationVisuals(item) {
   if (item.severity === "action_required") {
     return {
       icon: "warning_amber",
-      bgClass: "bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400",
+      bgClass: "bg-warning-container text-on-warning-container",
       statusBadge: "actionRequired",
       badgeTone: "warning",
     };
@@ -46,7 +46,7 @@ function getNotificationVisuals(item) {
   if (item.severity === "warning") {
     return {
       icon: "warning",
-      bgClass: "bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400",
+      bgClass: "bg-warning-container text-on-warning-container",
       statusBadge: "pendingReview",
       badgeTone: "warning",
     };
@@ -54,7 +54,7 @@ function getNotificationVisuals(item) {
   if (item.severity === "success") {
     return {
       icon: "check_circle",
-      bgClass: "bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400",
+      bgClass: "bg-success-container text-on-success-container",
       statusBadge: "savedActive",
       badgeTone: "success",
     };
@@ -255,7 +255,7 @@ export default function NotificationsPage() {
       <div className="flex flex-col justify-between gap-4 pb-2 sm:flex-row sm:items-end">
         <div className="flex flex-col">
           <div className="mb-1 flex items-center gap-2">
-            <span className="text-label-sm font-semibold tracking-wider text-secondary uppercase">
+            <span className="text-label-sm font-medium text-secondary">
               {t(`notifications:roles.${role}.stream`)}
             </span>
             <span className="size-1.5 rounded-full bg-secondary" />
@@ -263,7 +263,7 @@ export default function NotificationsPage() {
               {t(`notifications:roles.${role}.engine`)}
             </span>
           </div>
-          <h1 className="font-serif text-headline-lg font-semibold tracking-tight text-on-surface">
+          <h1 className="font-serif text-headline-lg font-medium tracking-tight text-on-surface">
             {t("notifications:title")}
           </h1>
           <p className="mt-1 text-body-md text-on-surface-variant">
@@ -298,10 +298,10 @@ export default function NotificationsPage() {
           {/* Card 1: Unread */}
           <div className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3.5 shadow-sm">
             <div className="flex flex-col">
-              <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
+              <span className="text-label-sm text-on-surface-variant">
                 {t(`notifications:roles.${role}.card1`)}
               </span>
-              <span className="mt-0.5 font-serif text-headline-md font-semibold text-on-surface">
+              <span className="mt-0.5 font-serif text-headline-md font-medium text-on-surface">
                 {isLoading ? <Skeleton className="h-7 w-10" /> : stats.unread}
               </span>
             </div>
@@ -313,14 +313,14 @@ export default function NotificationsPage() {
           {/* Card 2: Action Required / Pending */}
           <div className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3.5 shadow-sm">
             <div className="flex flex-col">
-              <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
+              <span className="text-label-sm text-on-surface-variant">
                 {t(`notifications:roles.${role}.card2`)}
               </span>
-              <span className="mt-0.5 font-serif text-headline-md font-semibold text-on-surface">
+              <span className="mt-0.5 font-serif text-headline-md font-medium text-on-surface">
                 {isLoading ? <Skeleton className="h-7 w-10" /> : stats.actionRequired}
               </span>
             </div>
-            <div className="grid size-9 place-items-center rounded-lg bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
+            <div className="grid size-9 place-items-center rounded-lg bg-warning-container text-on-warning-container">
               <Icon name="schedule" size={20} />
             </div>
           </div>
@@ -328,10 +328,10 @@ export default function NotificationsPage() {
           {/* Card 3: Role Specific Metric */}
           <div className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3.5 shadow-sm">
             <div className="flex flex-col">
-              <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
+              <span className="text-label-sm text-on-surface-variant">
                 {t(`notifications:roles.${role}.card3`)}
               </span>
-              <span className="mt-0.5 font-serif text-headline-md font-semibold text-on-surface">
+              <span className="mt-0.5 font-serif text-headline-md font-medium text-on-surface">
                 {isLoading ? <Skeleton className="h-7 w-10" /> : stats.thirdStat}
               </span>
             </div>
@@ -347,12 +347,10 @@ export default function NotificationsPage() {
         {/* Card Header with count & filter bar */}
         <div className="flex flex-col justify-between gap-3 border-b border-outline-variant/60 bg-surface-container/60 px-4 py-3 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <span className="text-label-sm font-bold tracking-wider text-secondary uppercase">
+            <span className="text-label-sm font-medium text-secondary">
               {t("notifications:recentEntries")} ({total})
             </span>
-            {unreadCount > 0 && (
-              <span className="size-2 animate-pulse rounded-full bg-primary-container" />
-            )}
+            {unreadCount > 0 && <span className="size-2 rounded-full bg-primary-container" />}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -369,7 +367,7 @@ export default function NotificationsPage() {
                   className={cn(
                     "relative isolate rounded-md px-2.5 py-1 text-xs transition-colors duration-150",
                     activeFilter === tab
-                      ? "font-semibold text-on-surface"
+                      ? "font-medium text-on-surface"
                       : "text-on-surface-variant hover:text-on-surface",
                   )}
                 >
@@ -497,7 +495,7 @@ export default function NotificationsPage() {
                   <div className="min-w-0 flex-1">
                     <div className="mb-1 flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-label-lg font-semibold text-on-surface transition-colors group-hover:text-primary">
+                        <h2 className="text-label-lg font-medium text-on-surface transition-colors group-hover:text-primary">
                           {locTitle}
                         </h2>
                         {!item.is_read && (
@@ -506,10 +504,7 @@ export default function NotificationsPage() {
                             className="size-2 rounded-full bg-primary-container"
                           />
                         )}
-                        <Badge
-                          tone={visuals.badgeTone}
-                          className="h-5 px-1.5 text-xs font-semibold"
-                        >
+                        <Badge tone={visuals.badgeTone} className="h-5 px-1.5 text-xs font-medium">
                           {t(`notifications:status.${visuals.statusBadge}`)}
                         </Badge>
                       </div>
@@ -544,7 +539,7 @@ export default function NotificationsPage() {
                         <button
                           type="button"
                           onClick={(event) => handleOpenLink(item, event)}
-                          className="inline-flex items-center gap-1 rounded bg-primary-container px-2.5 py-1 text-label-sm font-semibold text-on-primary transition-colors hover:bg-tertiary-container"
+                          className="inline-flex items-center gap-1 rounded bg-primary-container px-2.5 py-1 text-label-sm font-medium text-on-primary transition-colors hover:bg-tertiary-container"
                         >
                           <span>{actionLabel}</span>
                           <Icon name="arrow_forward" size={14} flipRtl />
@@ -630,7 +625,7 @@ export default function NotificationsPage() {
             return (
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-serif text-headline-sm font-semibold text-on-surface">
+                  <h3 className="font-serif text-headline-sm font-medium text-on-surface">
                     {locTitle}
                   </h3>
                   <p className="mt-1 text-body-xs text-on-surface-variant">
@@ -643,7 +638,7 @@ export default function NotificationsPage() {
                 {Object.keys(getVisibleNotificationParams(selectedNotification.params)).length >
                   0 && (
                   <div className="rounded-lg border border-outline-variant/60 bg-surface-container-low p-3">
-                    <span className="text-label-sm font-semibold text-on-surface">
+                    <span className="text-label-sm font-medium text-on-surface">
                       {t("notifications:details.parameters")}:
                     </span>
                     <dl className="mt-2 space-y-1 text-body-xs text-on-surface-variant">
@@ -651,7 +646,7 @@ export default function NotificationsPage() {
                         getVisibleNotificationParams(selectedNotification.params),
                       ).map(([key, value]) => (
                         <div key={key} className="flex flex-wrap gap-2">
-                          <dt className="font-semibold">{getNotificationParamLabel(key, t)}:</dt>
+                          <dt className="font-medium">{getNotificationParamLabel(key, t)}:</dt>
                           <dd>{String(value)}</dd>
                         </div>
                       ))}

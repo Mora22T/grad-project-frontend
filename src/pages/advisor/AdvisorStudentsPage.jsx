@@ -44,7 +44,7 @@ export default function AdvisorStudentsPage() {
       header: t("student"),
       render: (row) => (
         <Link
-          className="font-semibold text-primary hover:underline"
+          className="font-medium text-primary hover:underline"
           to={advisorUrl(paths.studentOverview, { studentId: row.id, termId })}
         >
           {row.full_name ?? row.university_id}

@@ -23,10 +23,10 @@ export function CreditCeilingChart({ rules, loading, bylawLabel }) {
     <Card className="flex flex-col p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-label-sm font-semibold tracking-wider text-primary uppercase">
+          <p className="text-label-sm font-medium text-primary">
             {t("chart.eyebrow", { bylaw: bylawLabel })}
           </p>
-          <h2 className="mt-1 font-serif text-headline-md font-semibold text-on-surface">
+          <h2 className="mt-1 font-serif text-headline-md font-medium text-on-surface">
             {t("chart.title")}
           </h2>
         </div>
@@ -60,7 +60,7 @@ export function CreditCeilingChart({ rules, loading, bylawLabel }) {
                   className="grid gap-1 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:items-center sm:gap-3"
                 >
                   <span className="truncate text-label-sm text-on-surface-variant sm:text-end">
-                    <span className="font-semibold text-on-surface">
+                    <span className="font-medium text-on-surface">
                       {t("chart.priority", { value: formatNumber(rule.priority) })}
                     </span>{" "}
                     <bdi>{label}</bdi>
@@ -78,7 +78,7 @@ export function CreditCeilingChart({ rules, loading, bylawLabel }) {
                     </span>
                     <span
                       className={cn(
-                        "w-16 shrink-0 text-label-sm font-semibold",
+                        "w-16 shrink-0 text-label-sm font-medium",
                         rule.is_unstated
                           ? "text-on-warning-container dark:text-warning"
                           : "text-on-surface",

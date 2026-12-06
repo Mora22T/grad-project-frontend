@@ -109,7 +109,7 @@ function GapDetail({ gap, onClose }) {
           ))}
         </div>
         <div>
-          <p className="text-label-md font-semibold text-primary">
+          <p className="text-label-md font-medium text-primary">
             {t(`categories.${gap.category}`, { defaultValue: gap.category })}
           </p>
           <p className="mt-1 text-body-lg text-on-surface">{gap.description}</p>
@@ -140,10 +140,7 @@ function GapDetail({ gap, onClose }) {
 
       <section aria-labelledby="gap-issues-title">
         <div className="flex items-center justify-between gap-2">
-          <h3
-            id="gap-issues-title"
-            className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase"
-          >
+          <h3 id="gap-issues-title" className="text-label-sm font-medium text-on-surface-variant">
             {t("detail.linkedIssues")}
           </h3>
           <Badge tone="neutral">{formatNumber(gap.import_issues.length)}</Badge>
@@ -168,7 +165,7 @@ function GapDetail({ gap, onClose }) {
                   </span>
                   <Link
                     to={`${PATHS.admin.imports}?batch=${issue.import_batch_id}`}
-                    className="ms-auto text-label-md font-semibold text-primary hover:underline"
+                    className="ms-auto text-label-md font-medium text-primary hover:underline"
                   >
                     {t("detail.issueRow", { row: formatNumber(issue.row_number) })}
                   </Link>
@@ -190,7 +187,7 @@ function GapDetail({ gap, onClose }) {
         aria-labelledby="gap-decision-title"
         className="flex flex-col gap-4 border-t border-outline-variant/70 pt-5"
       >
-        <h3 id="gap-decision-title" className="font-serif text-headline-sm font-semibold">
+        <h3 id="gap-decision-title" className="font-serif text-headline-sm font-medium">
           {t("detail.decisionTitle")}
         </h3>
         <div className="grid gap-4 sm:grid-cols-2">

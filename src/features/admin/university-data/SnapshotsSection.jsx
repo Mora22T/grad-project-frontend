@@ -27,7 +27,7 @@ export function SnapshotsSection({ list: listParams, search }) {
       sortable: true,
       render: (row) => (
         <div className="flex flex-wrap items-center gap-2">
-          <span dir="ltr" className="font-semibold">
+          <span dir="ltr" className="font-medium">
             {row.version_label}
           </span>
           {row.is_current && (

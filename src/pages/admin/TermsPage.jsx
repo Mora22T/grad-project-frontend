@@ -134,7 +134,7 @@ export default function TermsPage() {
           className={cn(
             "whitespace-nowrap",
             firstOfYear.has(term.id)
-              ? "font-semibold text-primary"
+              ? "font-medium text-primary"
               : "text-body-sm text-on-surface-variant/70",
           )}
         >
@@ -151,7 +151,7 @@ export default function TermsPage() {
             aria-hidden="true"
             className={cn("size-3 rounded-xs", TYPE_SWATCH[term.term_type])}
           />
-          <span className="font-semibold">{label(term)}</span>
+          <span className="font-medium">{label(term)}</span>
         </span>
       ),
     },
@@ -160,7 +160,7 @@ export default function TermsPage() {
       header: t("columns.order"),
       align: "center",
       render: (term) => (
-        <span className="inline-grid size-7 place-items-center rounded-md border border-outline-variant bg-surface-container-low text-label-md font-semibold">
+        <span className="inline-grid size-7 place-items-center rounded-md border border-outline-variant bg-surface-container-low text-label-md font-medium">
           {formatNumber(term.sequence_in_year)}
         </span>
       ),
@@ -215,7 +215,7 @@ export default function TermsPage() {
       render: (term) =>
         term.is_referenced ? (
           <div className="text-body-sm whitespace-nowrap">
-            <p className="flex items-center gap-1 font-semibold text-on-surface">
+            <p className="flex items-center gap-1 font-medium text-on-surface">
               <Icon name="link" size={16} />
               {t("usage.inUse")}
             </p>
@@ -281,7 +281,7 @@ export default function TermsPage() {
             <div className="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container-lowest py-1 ps-3 pe-1">
               <span
                 id="term-cycle-label"
-                className="text-label-sm font-semibold tracking-wider whitespace-nowrap text-on-surface-variant uppercase"
+                className="text-label-sm font-medium whitespace-nowrap text-on-surface-variant"
               >
                 {t("cycle")}
               </span>
@@ -382,7 +382,7 @@ export default function TermsPage() {
         <div className="flex flex-col gap-3 border-b border-outline-variant/70 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-serif text-headline-md font-semibold text-on-surface">
+              <h2 className="font-serif text-headline-md font-medium text-on-surface">
                 {t("list.title")}
               </h2>
               <Badge tone="primary">{t("list.badge")}</Badge>
@@ -458,10 +458,10 @@ export default function TermsPage() {
         <Card className="p-5">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <p className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+              <p className="text-label-sm font-medium text-on-surface-variant">
                 {t("timeline.eyebrow")}
               </p>
-              <h2 className="mt-1 font-serif text-headline-md font-semibold text-on-surface">
+              <h2 className="mt-1 font-serif text-headline-md font-medium text-on-surface">
                 {timelineYear
                   ? t("timeline.title", { label: formatAcademicYear(timelineYear) })
                   : t("timeline.titleNone")}
@@ -478,14 +478,14 @@ export default function TermsPage() {
               <p className="text-body-sm text-on-surface-variant">{t("timeline.empty")}</p>
             )}
           </div>
-          <h3 className="mt-6 text-label-lg font-semibold text-on-surface">{t("usage.title")}</h3>
+          <h3 className="mt-6 text-label-lg font-medium text-on-surface">{t("usage.title")}</h3>
           <ul className="mt-3 grid gap-3 sm:grid-cols-3">
             {timelineTerms.map((term) => (
               <li
                 key={term.id}
                 className="rounded-lg border border-outline-variant/70 p-3 text-body-sm"
               >
-                <p className="flex items-center gap-2 font-semibold text-primary">
+                <p className="flex items-center gap-2 font-medium text-primary">
                   <span
                     aria-hidden="true"
                     className={cn("size-2.5 rounded-full", TYPE_SWATCH[term.term_type])}
@@ -494,15 +494,15 @@ export default function TermsPage() {
                 </p>
                 <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-2 gap-y-1 text-on-surface-variant">
                   <dt>{t("usage.enrollments")}</dt>
-                  <dd className="font-semibold text-on-surface">
+                  <dd className="font-medium text-on-surface">
                     {formatNumber(term.enrollment_count)}
                   </dd>
                   <dt>{t("usage.forecasts")}</dt>
-                  <dd className="font-semibold text-on-surface">
+                  <dd className="font-medium text-on-surface">
                     {formatNumber(term.forecast_run_count)}
                   </dd>
                   <dt>{t("usage.decisions")}</dt>
-                  <dd className="font-semibold text-on-surface">
+                  <dd className="font-medium text-on-surface">
                     {formatNumber(term.decision_count)}
                   </dd>
                 </dl>
@@ -514,7 +514,7 @@ export default function TermsPage() {
         <Card className="p-5">
           <div className="flex items-center gap-2">
             <Icon name="account_balance" size={22} className="text-primary" />
-            <h2 className="font-serif text-headline-md font-semibold text-on-surface">
+            <h2 className="font-serif text-headline-md font-medium text-on-surface">
               {t("rules.title")}
             </h2>
           </div>
@@ -527,7 +527,7 @@ export default function TermsPage() {
               >
                 <Icon name="check_circle" size={20} className="mt-0.5 text-primary" />
                 <div>
-                  <p className="text-body-md font-semibold text-on-surface">
+                  <p className="text-body-md font-medium text-on-surface">
                     {t(`rules.${rule}.title`)}
                   </p>
                   <p className="text-body-sm text-on-surface-variant">{t(`rules.${rule}.body`)}</p>
@@ -560,7 +560,7 @@ function RegistrationDot({ locked }) {
   return (
     <span
       className={cn(
-        "flex items-center gap-1.5 font-semibold",
+        "flex items-center gap-1.5 font-medium",
         locked ? "text-on-surface-variant" : "text-success",
       )}
     >

@@ -274,7 +274,7 @@ function CourseForm({ open, course, bylaws, defaultBylawId, onClose, onSaved }) 
         </div>
 
         <fieldset className="grid gap-4 sm:grid-cols-3">
-          <legend className="mb-2 text-label-md font-semibold text-on-surface">
+          <legend className="mb-2 text-label-md font-medium text-on-surface">
             {t("form.flags")}
           </legend>
           {FLAGS.map((flag) => (
@@ -296,7 +296,7 @@ function CourseForm({ open, course, bylaws, defaultBylawId, onClose, onSaved }) 
         </fieldset>
 
         <fieldset className="flex flex-col gap-3">
-          <legend className="mb-1 text-label-md font-semibold text-on-surface">
+          <legend className="mb-1 text-label-md font-medium text-on-surface">
             {t("form.components")}
           </legend>
           <p className="text-body-sm text-on-surface-variant">{t("form.componentsHint")}</p>

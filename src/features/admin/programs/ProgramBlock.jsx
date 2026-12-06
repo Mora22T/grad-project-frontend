@@ -14,7 +14,7 @@ export function ProgramBlock({ program, onEditProgram, onAddTrack, onEditTrack }
       header: t("columns.track"),
       render: (track) => (
         <div className="min-w-0">
-          <p className="font-semibold text-primary">{track.name}</p>
+          <p className="font-medium text-primary">{track.name}</p>
           {track.description && (
             <p className="text-body-sm text-on-surface-variant">{track.description}</p>
           )}
@@ -36,7 +36,7 @@ export function ProgramBlock({ program, onEditProgram, onAddTrack, onEditTrack }
       align: "end",
       render: (track) => (
         <span className="whitespace-nowrap">
-          <span className="font-semibold">{formatNumber(track.graduation_credits)}</span>{" "}
+          <span className="font-medium">{formatNumber(track.graduation_credits)}</span>{" "}
           <span className="text-body-sm text-on-surface-variant">{t("ch")}</span>
         </span>
       ),
@@ -95,7 +95,7 @@ export function ProgramBlock({ program, onEditProgram, onAddTrack, onEditTrack }
         <div className="flex min-w-0 items-start gap-3">
           <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-primary" />
           <div className="min-w-0">
-            <h3 className="flex flex-wrap items-baseline gap-x-2 font-serif text-headline-sm font-semibold text-on-surface">
+            <h3 className="flex flex-wrap items-baseline gap-x-2 font-serif text-headline-sm font-medium text-on-surface">
               {program.name}
               <span className="font-sans text-body-sm font-normal text-on-surface-variant">
                 ({t(`degree.${program.degree}`, { defaultValue: program.degree ?? "" })}{" "}

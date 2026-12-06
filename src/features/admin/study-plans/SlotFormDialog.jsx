@@ -152,7 +152,7 @@ export function SlotFormDialog({
         </Field>
 
         <fieldset className="sm:col-span-3">
-          <legend className="mb-1.5 text-label-md font-semibold text-on-surface">
+          <legend className="mb-1.5 text-label-md font-medium text-on-surface">
             {t("form.kind")}
           </legend>
           <div
@@ -163,7 +163,7 @@ export function SlotFormDialog({
               <label
                 key={kind}
                 className={cn(
-                  "flex cursor-pointer items-center justify-center gap-2 rounded-md px-3 py-2 text-label-md font-semibold transition-colors",
+                  "flex cursor-pointer items-center justify-center gap-2 rounded-md px-3 py-2 text-label-md font-medium transition-colors",
                   "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary",
                   values.kind === kind
                     ? "bg-surface-container-lowest text-primary shadow-card"

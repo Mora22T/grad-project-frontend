@@ -73,7 +73,7 @@ it("shows a dash for missing component capacity and demand on a direct link", as
     "/coordinator/sections?runId=" + RUN_ID + "&courseId=18",
   );
   const dialog = await screen.findByRole("dialog");
-  const table = await within(dialog).findByRole("table", { name: "Section Calculation" });
+  const table = await within(dialog).findByRole("table", { name: "Section calculation" });
   const lecture = within(table).getByText("Lecture").closest("tr");
   expect(
     within(lecture)

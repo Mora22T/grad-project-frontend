@@ -193,7 +193,7 @@ export function CreditLimitFormDialog({
         </Field>
 
         <fieldset className="grid gap-4 rounded-lg border border-outline-variant/70 p-4 sm:col-span-2 sm:grid-cols-2">
-          <legend className="px-1 text-label-md font-semibold text-on-surface">
+          <legend className="px-1 text-label-md font-medium text-on-surface">
             {t("form.cgpaBand")}
           </legend>
           <div className="flex flex-col gap-2">

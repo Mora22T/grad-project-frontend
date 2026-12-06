@@ -57,7 +57,7 @@ export default function StudentOverviewPage() {
       header: t("course"),
       render: (row) => (
         <>
-          <bdi className="font-semibold">{row.code}</bdi>
+          <bdi className="font-medium">{row.code}</bdi>
           <span className="block">{row.title}</span>
         </>
       ),
@@ -216,7 +216,7 @@ export default function StudentOverviewPage() {
           <div className="divide-y divide-outline-variant/60">
             {[...transcript].reverse().map((term, index) => (
               <details key={term.academic_term_id} open={index === 0}>
-                <summary className="cursor-pointer px-4 py-3 font-semibold">
+                <summary className="cursor-pointer px-4 py-3 font-medium">
                   {termLabel(t, term)}{" "}
                   <span className="ms-2 text-body-sm font-normal text-on-surface-variant">
                     {t("termGpa", { value: formatNumber(term.term_gpa) })}

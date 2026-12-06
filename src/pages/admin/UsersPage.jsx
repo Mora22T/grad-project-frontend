@@ -154,7 +154,7 @@ export default function UsersPage() {
         <div className="flex items-center gap-3">
           <Avatar name={user.full_name} size="md" strong={user.role === ROLES.ADMIN} />
           <div className="min-w-0">
-            <p className="font-semibold text-on-surface">{user.full_name}</p>
+            <p className="font-medium text-on-surface">{user.full_name}</p>
             <p dir="ltr" className="font-mono text-body-sm text-on-surface-variant rtl:text-end">
               {user.display_id ?? user.username}
             </p>

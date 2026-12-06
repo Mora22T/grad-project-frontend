@@ -36,7 +36,7 @@ export function BatchHistory({ listParams, selectedId, onSelect }) {
       render: (batch) => (
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2">
-            <span dir="ltr" className="font-mono font-semibold text-primary">
+            <span dir="ltr" className="font-mono font-medium text-primary">
               {batch.batch_code}
             </span>
             {batch.id === selectedId && <Badge tone="primary">{t("history.viewing")}</Badge>}
@@ -126,7 +126,7 @@ export function BatchHistory({ listParams, selectedId, onSelect }) {
     <Card>
       <div className="flex flex-col gap-3 border-b border-outline-variant/70 p-4 lg:flex-row lg:items-center">
         <div className="min-w-0 lg:me-auto">
-          <h2 className="font-serif text-headline-sm font-semibold text-on-surface">
+          <h2 className="font-serif text-headline-sm font-medium text-on-surface">
             {t("history.title")}
           </h2>
           <p className="text-body-sm text-on-surface-variant">{t("history.subtitle")}</p>

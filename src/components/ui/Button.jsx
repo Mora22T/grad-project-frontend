@@ -43,7 +43,7 @@ export function Button({
       disabled={isButton ? disabled || loading : undefined}
       aria-busy={loading || undefined}
       className={cn(
-        "pressable inline-flex shrink-0 items-center justify-center rounded-md font-semibold whitespace-nowrap",
+        "pressable inline-flex shrink-0 items-center justify-center rounded-md font-medium whitespace-nowrap",
         "disabled:pointer-events-none disabled:opacity-50",
         VARIANTS[variant],
         SIZES[size],

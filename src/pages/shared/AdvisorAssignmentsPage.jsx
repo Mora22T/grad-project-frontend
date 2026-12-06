@@ -137,7 +137,7 @@ export default function AdvisorAssignmentsPage() {
       header: t("student"),
       render: (row) => (
         <>
-          <bdi className="font-semibold">{row.university_id}</bdi>
+          <bdi className="font-medium">{row.university_id}</bdi>
           {row.student_name && <span className="block text-body-sm">{row.student_name}</span>}
         </>
       ),
@@ -210,7 +210,7 @@ export default function AdvisorAssignmentsPage() {
                       {item.sub && <small className="block truncate opacity-75">{item.sub}</small>}
                     </span>
                     {item.count != null && (
-                      <span className="text-body-sm font-semibold">{formatNumber(item.count)}</span>
+                      <span className="text-body-sm font-medium">{formatNumber(item.count)}</span>
                     )}
                   </button>
                 </li>

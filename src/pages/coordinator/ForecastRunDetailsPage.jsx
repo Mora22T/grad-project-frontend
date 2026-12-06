@@ -178,7 +178,7 @@ export default function ForecastRunDetailsPage() {
           {BYLAW_CODES.map((code) => (
             <div key={code} className="rounded-md border border-outline-variant p-4">
               <p className="text-label-md text-on-surface-variant">{t(`bylaws.${code}`)}</p>
-              <p className="font-serif text-headline-md font-semibold text-on-surface">
+              <p className="font-serif text-headline-md font-medium text-on-surface">
                 {headcount(totals.find((item) => item.bylaw === code)?.headcount ?? 0)}
               </p>
               <p className="text-body-sm text-on-surface-variant">
@@ -228,7 +228,7 @@ function Fact({ term, value }) {
   return (
     <div>
       <dt className="text-label-sm text-on-surface-variant">{term}</dt>
-      <dd className="font-semibold text-on-surface">{value}</dd>
+      <dd className="font-medium text-on-surface">{value}</dd>
     </div>
   );
 }
@@ -260,7 +260,7 @@ function CourseTable({ rows, route }) {
       header: t("table.course"),
       render: (row) => (
         <div className="flex min-w-0 flex-col">
-          <Link to={detailPath(row)} className="font-semibold text-primary hover:underline">
+          <Link to={detailPath(row)} className="font-medium text-primary hover:underline">
             {row.course_code}
           </Link>
           <span className="text-body-sm text-on-surface-variant">{row.course_title}</span>

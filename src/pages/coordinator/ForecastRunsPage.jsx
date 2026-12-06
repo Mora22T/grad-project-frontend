@@ -97,7 +97,7 @@ export default function ForecastRunsPage() {
       header: t("log.run"),
       render: (run) => (
         <div className="flex min-w-0 flex-col">
-          <Link to={runPath(run)} className="font-semibold text-primary hover:underline">
+          <Link to={runPath(run)} className="font-medium text-primary hover:underline">
             {formatDate(run.started_at, "datetime")}
           </Link>
           <span className="font-mono text-label-sm text-on-surface-variant">{runId(run)}</span>
@@ -270,7 +270,7 @@ export default function ForecastRunsPage() {
           { key: "audit", icon: "description" },
         ].map((card) => (
           <Card key={card.key} className="p-5">
-            <h2 className="flex items-center gap-2 font-serif text-headline-sm font-semibold text-on-surface">
+            <h2 className="flex items-center gap-2 font-serif text-headline-sm font-medium text-on-surface">
               <Icon name={card.icon} size={20} className="text-primary" />
               {t(`info.${card.key}Title`)}
             </h2>

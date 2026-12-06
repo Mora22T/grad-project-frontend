@@ -152,7 +152,7 @@ export default function OfferingDetailsPage() {
   const requirementText = (req) => {
     switch (req.requisite_type) {
       case "course":
-        return <bdi className="font-semibold">{req.required_course_code ?? "—"}</bdi>;
+        return <bdi className="font-medium">{req.required_course_code ?? "—"}</bdi>;
       case "standing":
         return t("detail.req.standing", { level: label(t, "detail.standing", req.standing_level) });
       case "credits":
@@ -208,7 +208,7 @@ export default function OfferingDetailsPage() {
       render: (row) => (
         <>
           <Link
-            className="font-semibold text-primary hover:underline"
+            className="font-medium text-primary hover:underline"
             to={generatePath(PATHS.student.offeringDetails, { courseId: String(row.course_id) })}
           >
             <bdi>{row.code}</bdi>
@@ -288,7 +288,7 @@ export default function OfferingDetailsPage() {
                     >
                       <Icon name={check.icon} size={22} className={cn("shrink-0", check.text)} />
                       <div className="min-w-0 flex-1">
-                        <p className="font-semibold text-on-surface">
+                        <p className="font-medium text-on-surface">
                           {t(`detail.reasons.${reason.code}`, { defaultValue: reason.code })}
                         </p>
                         <p className="text-body-sm text-on-surface-variant">
@@ -329,7 +329,7 @@ export default function OfferingDetailsPage() {
                     className="rounded-lg bg-surface-container-low p-3"
                   >
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-semibold text-on-surface">
+                      <h3 className="font-medium text-on-surface">
                         {t("detail.group", { number: formatNumber(group.group_number) })}
                       </h3>
                       <Badge dot tone={CHECK[String(group.satisfied)]?.tone ?? "warning"}>

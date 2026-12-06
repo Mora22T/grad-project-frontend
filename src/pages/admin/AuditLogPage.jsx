@@ -91,7 +91,7 @@ export default function AuditLogPage() {
       sortable: true,
       render: (row) => (
         <div className="whitespace-nowrap">
-          <p className="font-semibold text-on-surface">{formatDate(row.occurred_at, "datetime")}</p>
+          <p className="font-medium text-on-surface">{formatDate(row.occurred_at, "datetime")}</p>
           <p dir="ltr" className="font-mono text-body-sm text-on-surface-variant rtl:text-end">
             {formatTime(row.occurred_at, "en-GB")}
           </p>
@@ -107,7 +107,7 @@ export default function AuditLogPage() {
           <div className="min-w-0">
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-label-md font-semibold",
+                "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-label-md font-medium",
                 row.actor_role === "admin"
                   ? "bg-primary text-on-primary"
                   : "border border-outline-variant text-on-surface",
@@ -120,7 +120,7 @@ export default function AuditLogPage() {
           </div>
         ) : (
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-outline px-2 py-0.5 text-label-md font-semibold text-on-surface-variant">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-outline px-2 py-0.5 text-label-md font-medium text-on-surface-variant">
               <Icon name="person_off" size={16} />
               {t("anonymous")}
             </span>
@@ -142,7 +142,7 @@ export default function AuditLogPage() {
             <button
               type="button"
               onClick={() => setOpenId(row.id)}
-              className="text-start font-semibold text-on-surface hover:text-primary hover:underline"
+              className="text-start font-medium text-on-surface hover:text-primary hover:underline"
             >
               {t(actionKey(row.action), { defaultValue: row.action })}
             </button>
@@ -173,7 +173,7 @@ export default function AuditLogPage() {
         <div className="flex flex-col items-end gap-1">
           <span
             className={cn(
-              "inline-flex items-center gap-1 text-label-md font-semibold uppercase",
+              "inline-flex items-center gap-1 text-label-md font-medium ",
               row.outcome === "success" ? "text-success" : "text-error",
             )}
           >
@@ -201,7 +201,7 @@ export default function AuditLogPage() {
         description={t("description")}
         actions={
           <>
-            <span className="inline-flex h-10 items-center gap-2 rounded-md border border-outline-variant bg-surface-container-lowest px-3 text-label-md font-semibold">
+            <span className="inline-flex h-10 items-center gap-2 rounded-md border border-outline-variant bg-surface-container-lowest px-3 text-label-md font-medium">
               <span aria-hidden="true" className="size-2 rounded-full bg-success" />
               {t("ledger", { value: formatNumber(s?.total) })}
             </span>
@@ -286,7 +286,7 @@ export default function AuditLogPage() {
               onChange={(event) => setSearch(event.target.value)}
             />
           </div>
-          <p className="flex items-center gap-2 text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
+          <p className="flex items-center gap-2 text-label-sm font-medium text-on-surface-variant">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-on-surface-variant" />
             {t("readOnly")}
           </p>
