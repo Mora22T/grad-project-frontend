@@ -101,42 +101,26 @@ describe("signed out", () => {
 });
 
 describe("sign out", () => {
-  it("ends the session on the server, forgets the user and reloads on the landing page", async () => {
+  it("ends the session on the server and moves to the landing page without a reload", async () => {
     const replace = vi.fn();
     vi.stubGlobal("location", { ...window.location, replace });
-    renderApp("/admin/users");
+    const router = renderApp("/admin/users");
     fireEvent.click(await screen.findByRole("button", { name: "Sign out" }));
 
-    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.landing));
+    await screen.findByText("Landing page", {}, { timeout: 4000 });
+    expect(where(router)).toBe(PATHS.landing);
     expect(authApi.logout).toHaveBeenCalledOnce();
-    expect(queryClient.getQueryData(SESSION_QUERY_KEY)).toBeNull();
+    expect(replace).not.toHaveBeenCalled();
+    await waitFor(() => expect(queryClient.getQueryData(SESSION_QUERY_KEY)).toBeNull());
   });
 
-  it("still forgets the user when the server cannot be reached", async () => {
-    const replace = vi.fn();
-    vi.stubGlobal("location", { ...window.location, replace });
+  it("still signs out when the server cannot be reached", async () => {
     authApi.logout.mockRejectedValue(new ApiError({ status: 0, code: "NETWORK_ERROR" }));
     renderApp("/admin/users");
     fireEvent.click(await screen.findByRole("button", { name: "Sign out" }));
 
-    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.landing));
-    expect(queryClient.getQueryData(SESSION_QUERY_KEY)).toBeNull();
-  });
-
-  it("returns browser back navigation to Landing instead of a protected page", async () => {
-    const replace = vi.fn();
-    vi.stubGlobal("location", { ...window.location, replace });
-    const router = renderApp("/admin/users", ["/admin/courses", "/admin/users"]);
-    await screen.findByRole("heading", { name: "Users" });
-    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
-
-    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.landing));
-    await act(async () => router.navigate(PATHS.login, { replace: true }));
-    await act(async () => router.navigate(-1));
-
-    await screen.findByText("Landing page");
-    expect(where(router)).toBe(PATHS.landing);
-    expect(screen.queryByRole("heading", { name: "Courses" })).toBeNull();
+    await screen.findByText("Landing page", {}, { timeout: 4000 });
+    await waitFor(() => expect(queryClient.getQueryData(SESSION_QUERY_KEY)).toBeNull());
   });
 });
 

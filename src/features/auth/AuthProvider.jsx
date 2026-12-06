@@ -13,18 +13,22 @@ import { clearSignedOut, markSignedOut, SESSION_QUERY_KEY, toSessionUser } from 
 // Removes everything the browser holds about the signed-in user: every cached API
 // response, the session entry, the remembered username, session storage and the mock
 // session. Language and theme stay: they are settings of this device, not of the user.
-function clearUserData(queryClient) {
-  // The session entry is set to null, never removed: AuthProvider watches that entry, and
-  // removing it (queryClient.clear()) would leave the screen on the old user.
-  queryClient.cancelQueries({ queryKey: SESSION_QUERY_KEY });
-  queryClient.setQueryData(SESSION_QUERY_KEY, null);
-  queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== SESSION_QUERY_KEY[0] });
+function clearStoredUserData() {
   try {
     localStorage.removeItem("acops_remember_email");
     sessionStorage.clear();
   } catch {
     // Storage can be blocked (private mode); there is nothing stored to clear then.
   }
+}
+
+function clearUserData(queryClient) {
+  // The session entry is set to null, never removed: AuthProvider watches that entry, and
+  // removing it (queryClient.clear()) would leave the screen on the old user.
+  queryClient.cancelQueries({ queryKey: SESSION_QUERY_KEY });
+  queryClient.setQueryData(SESSION_QUERY_KEY, null);
+  queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== SESSION_QUERY_KEY[0] });
+  clearStoredUserData();
 }
 
 /**
@@ -124,8 +128,8 @@ export function AuthProvider({ children }) {
     [startSession],
   );
 
-  // Logs out: the server revokes the session and deletes the cookie, then everything this
-  // browser kept about the user is removed and the user lands on the landing page.
+  // Logs out: the server revokes the session and deletes the cookie, then the user lands on
+  // the landing page and everything this browser kept about them is removed.
   // The local cleanup runs even if the server cannot be reached.
   const signOut = useCallback(async () => {
     try {
@@ -133,12 +137,16 @@ export function AuthProvider({ children }) {
     } catch {
       // Still clear everything below: a failed request must not leave the user signed in here.
     }
-    clearUserData(queryClient);
+    // No page reload and no cache wipe while the signed-in page is on screen: both showed
+    // a loading skeleton for a moment. The landing code is fetched first, so the route
+    // changes at once; the cached user data is dropped after the signed-in page is gone.
+    await import("@/pages/public/LandingPage").catch(() => {});
+    clearStoredUserData();
     markSignedOut();
-    // A full page load, not a router navigation: nothing of the old session survives in
-    // memory, and the app starts again by asking the server who is signed in (nobody).
-    window.location.replace(PATHS.landing);
-  }, [queryClient]);
+    queryClient.cancelQueries();
+    await navigate(PATHS.landing, { replace: true });
+    clearUserData(queryClient);
+  }, [navigate, queryClient]);
 
   // Any other request that comes back 401 mid-session means the same thing.
   useEffect(() => {
