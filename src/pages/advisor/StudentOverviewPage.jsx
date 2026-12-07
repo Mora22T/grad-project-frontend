@@ -112,6 +112,12 @@ export default function StudentOverviewPage() {
             >
               {t("remainingCourses")}
             </Button>
+            <Button as={Link} variant="secondary" icon="route" to={advisorUrl(paths.studentCustomPlan, { studentId })}>
+              {t("advising:customPlanLink")}
+            </Button>
+            <Button as={Link} variant="secondary" icon="swap_horiz" to={advisorUrl(paths.studentAddDrop, { studentId })}>
+              {t("advising:addDropLink")}
+            </Button>
           </div>
         )}
       />

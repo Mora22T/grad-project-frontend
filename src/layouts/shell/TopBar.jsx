@@ -2,6 +2,7 @@ import { Link, NavLink } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Badge, Icon, IconButton } from "@/components/ui";
 import { ROLE_HOME } from "@/config/roles";
+import { useConversations } from "@/features/messages/useMessages";
 import { useAIChat } from "@/hooks/useAIChat";
 import { PATHS } from "@/routes/paths";
 import { AccountMenu } from "./AccountMenu";
@@ -12,6 +13,7 @@ import { PreferenceControls } from "./PreferenceControls";
 export function TopBar({ role, user, onOpenMenu, onSignOut, unreadCount = 0 }) {
   const { t } = useTranslation(["common", "nav", "shell"]);
   const { openChat } = useAIChat();
+  const unreadMessages = useConversations().data?.unread_total ?? 0;
 
   return (
     <div className="flex h-shell-header items-center gap-2">
@@ -61,6 +63,19 @@ export function TopBar({ role, user, onOpenMenu, onSignOut, unreadCount = 0 }) {
         >
           <Icon name="help" size={20} />
           {t("nav:help")}
+        </NavLink>
+        <NavLink
+          to={PATHS.messages}
+          aria-label={t("nav:messages")}
+          className="pressable relative flex h-10 items-center gap-1.5 rounded-md px-2.5 text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+        >
+          <Icon name="chat" size={20} />
+          <span className="hidden lg:inline">{t("nav:messages")}</span>
+          {unreadMessages > 0 && (
+            <span className="absolute end-0.5 top-1 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-label-sm text-on-primary">
+              {unreadMessages > 9 ? "9+" : unreadMessages}
+            </span>
+          )}
         </NavLink>
         <NotificationMenu unreadCount={unreadCount} />
         <PreferenceControls className="hidden sm:flex" saveToAccount />

@@ -3823,7 +3823,8 @@
     "aiChat": "AI chat",
     "profile": "Profile",
     "advisorAssignments": "Advisor assignments",
-    "myPlan": "My study plan"
+    "myPlan": "My study plan",
+    "messages": "Messages"
   },
   "notifications": {
     "title": "Notifications",
@@ -4990,5 +4991,146 @@
     "noSheetBody": "This student's program has no plan sheets, so there is no plan to show.",
     "notAssigned": "Plan unavailable",
     "backToStudent": "Back to student"
+  },
+  "advising": {
+    "customPlanLink": "Custom plan",
+    "addDropLink": "Add/drop check",
+    "backToStudent": "Back to student",
+    "addDrop": {
+      "eyebrow": "Add/drop",
+      "title": "Add/drop check",
+      "description": "See whether adding or dropping courses keeps your credit load inside your limit. This only checks: nothing is changed or requested.",
+      "advisorDescription": "Check an add/drop for this student against their credit limit. This only checks: nothing is changed.",
+      "failed": "The check could not run",
+      "noTermTitle": "No registration term",
+      "noTermBody": "There is no term to check against yet.",
+      "readOnly": "Read only. Registration itself is done in the university system; who approves an add/drop is not decided yet.",
+      "dropTitle": "Drop",
+      "dropLegend": "Registered now",
+      "noRegistered": "No registered courses.",
+      "addTitle": "Add",
+      "addLegend": "Courses still to take",
+      "noCandidates": "No courses to add.",
+      "check": "Check change",
+      "selected": "{{add}} to add, {{drop}} to drop (up to 10 each)",
+      "resultTitle": "Result",
+      "verdict": {
+        "allowed": "Allowed: the load stays inside the limit.",
+        "blocked": "Not allowed: see the reasons below.",
+        "unknown": "Cannot say: the credit limit is not known."
+      },
+      "before": "Credits now",
+      "after": "Credits after",
+      "limit": "Maximum",
+      "problem": {
+        "NOT_REGISTERED": "Not registered",
+        "UNKNOWN_COURSE": "Unknown course",
+        "ALREADY_REGISTERED": "Already registered",
+        "ALREADY_PASSED": "Already passed",
+        "REQUISITES_NOT_MET": "Requisites not met",
+        "EXCEEDS_CREDIT_LIMIT": "Over the credit limit",
+        "BELOW_MINIMUM_LOAD": "Below the minimum load"
+      },
+      "problemNumbers": "{{credits}} credits against {{limit}}",
+      "warning": {
+        "REQUISITES_UNRESOLVED": "Some requisites could not be decided from the data.",
+        "CREDIT_LIMIT_UNKNOWN": "No credit limit is stated for this case."
+      }
+    },
+    "customPlan": {
+      "eyebrow": "Custom plan",
+      "title": "My custom plan",
+      "description": "The terms you have left, planned course by course inside your credit limit. It is computed from your record and is not saved.",
+      "advisorTitle": "Custom plan",
+      "advisorDescription": "The student's remaining terms, computed from their record and the credit limit. Read only and not saved.",
+      "noSheetTitle": "No plan sheet",
+      "noSheetBody": "This student has no study plan sheet, so no plan can be computed.",
+      "term": "{{season}} {{year}}",
+      "season": {
+        "fall": "Fall",
+        "spring": "Spring",
+        "summer": "Summer"
+      },
+      "neededTitle": "A custom plan is needed",
+      "reason": {
+        "probation": "CGPA is under 2.00 (probation).",
+        "ahead_of_plan": "More credits passed than the official sheet expects by now."
+      },
+      "onSheetTitle": "On the official sheet",
+      "onSheetBody": "No custom plan is needed; this is the sheet's order of terms.",
+      "expectedLast": "Expected last term",
+      "graduationYear": "Graduation year {{year}}",
+      "status": {
+        "NONE": "Not available",
+        "PROJECTED": "Projected",
+        "COURSES_UNPLACED": "Some courses could not be placed",
+        "CREDIT_LIMIT_UNKNOWN": "Credit limit unknown",
+        "NO_PLAN": "No plan sheet"
+      },
+      "termsLeft": "Terms left",
+      "creditsPassed": "Credits passed",
+      "expectedBySheet": "{{value}} expected by the sheet",
+      "cgpa": "CGPA",
+      "unplacedTitle": "Courses that could not be placed",
+      "elective": "Elective",
+      "load": "{{credits}} of {{max}} credits",
+      "assumptionsTitle": "Assumptions",
+      "assumption": {
+        "registeredPassed": "Courses registered now count as passed.",
+        "cgpaFixed": "CGPA stays at its current value.",
+        "noSummer": "No summer terms are used.",
+        "sheetSeason": "A course is planned only in the season of its official sheet term.",
+        "noAllowance": "No graduating allowance above the normal cap."
+      },
+      "notSaved": "This is a prediction under these assumptions, not a promise."
+    },
+    "rulesImport": {
+      "link": "Import rules (CSV)",
+      "eyebrow": "Credit limits",
+      "title": "Import credit-limit rules",
+      "description": "Download the current rules as a CSV file, edit it, check it, then apply it. The rules the forecast and the add/drop check use follow the file.",
+      "scope": "The file is the whole rule set of each bylaw it names: rows are matched by bylaw and priority, changed, added, or removed if missing. Standing bands, grade scales and class sizes are not part of this file. A bad file saves nothing.",
+      "step1": "1. Template",
+      "step1Body": "The file holds the rules stored now.",
+      "download": "Download template",
+      "step2": "2. Your file",
+      "choose": "Choose CSV file",
+      "noFile": "No file chosen",
+      "validate": "Check file",
+      "tooLarge": "The file is too large (limit {{max}} characters).",
+      "rejected": "The file was not accepted",
+      "more": "and {{count}} more",
+      "resultApplied": "Applied",
+      "resultChecked": "Checked, nothing saved yet",
+      "counts": "{{rows}} rows, {{unchanged}} unchanged",
+      "noChanges": "The file matches the stored rules.",
+      "created": "To add",
+      "updated": "To change",
+      "deleted": "To remove",
+      "apply": "Apply changes",
+      "applied": "Rules updated.",
+      "confirmTitle": "Apply these changes?",
+      "confirmBody": "The stored credit-limit rules will change now. Each bylaw's change is recorded in the audit log."
+    },
+    "messages": {
+      "title": "Messages",
+      "newMessage": "New message…",
+      "none": "No conversations yet.",
+      "you": "You",
+      "unread": "{{count}} unread",
+      "emptyThread": "No messages yet. Say hello.",
+      "placeholder": "Write a message",
+      "send": "Send",
+      "notAllowed": "You cannot send messages to this person any more.",
+      "pickTitle": "Pick a conversation",
+      "pickBody": "Choose one on the side, or start a new message.",
+      "back": "All conversations",
+      "roles": {
+        "student": "Student",
+        "advisor": "Advisor",
+        "coordinator": "Coordinator",
+        "admin": "Admin"
+      }
+    }
   }
 }

@@ -53,4 +53,16 @@ export const advisorStudentsApi = {
    * as studentApi.plan). Not assigned: 403; graduated or transferred: 403 HISTORICAL_RECORDS_ONLY.
    */
   plan: (studentId) => http.get(`/advisor/students/${encodeURIComponent(studentId)}/plan`),
+
+  /** POST /advisor/students/:studentId/add-drop/check (read only). */
+  addDropCheck: (studentId, body) =>
+    http.post(`/advisor/students/${encodeURIComponent(studentId)}/add-drop/check`, body),
+
+  /** GET /advisor/students/:studentId/custom-plan (same body as studentApi.customPlan). */
+  customPlan: (studentId) =>
+    http.get(`/advisor/students/${encodeURIComponent(studentId)}/custom-plan`),
+
+  /** GET /advisor/students/:studentId/expected-graduation. */
+  expectedGraduation: (studentId) =>
+    http.get(`/advisor/students/${encodeURIComponent(studentId)}/expected-graduation`),
 };

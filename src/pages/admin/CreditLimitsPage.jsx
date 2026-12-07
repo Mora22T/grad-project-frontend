@@ -274,6 +274,10 @@ export default function CreditLimitsPage() {
         title={t("pages:admin.creditLimits")}
         description={t("description")}
         actions={
+          <div className="flex flex-wrap gap-2">
+          <Button as={Link} variant="secondary" icon="upload_file" to={PATHS.admin.creditLimitsImport}>
+            {t("advising:rulesImport.link")}
+          </Button>
           <Button
             icon="add"
             disabled={!bylaws.length}
@@ -281,6 +285,7 @@ export default function CreditLimitsPage() {
           >
             {t("addRule")}
           </Button>
+          </div>
         }
       />
 

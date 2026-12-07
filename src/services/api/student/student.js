@@ -72,4 +72,10 @@ export const studentApi = {
    *   credit_limit: object, items: object[], total: number, page: number, page_size: number }>}
    */
   myCourses: (query) => http.get("/student/my-courses", { query }),
+
+  /** POST /student/add-drop/check: read-only check of an add/drop against the credit limit. */
+  addDropCheck: (body) => http.post("/student/add-drop/check", body),
+
+  /** GET /student/custom-plan: the computed term-by-term plan with its projected last term. */
+  customPlan: () => http.get("/student/custom-plan"),
 };
