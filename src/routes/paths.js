@@ -52,6 +52,7 @@ export const PATHS = Object.freeze({
     expectedOfferings: "/student/expected-offerings",
     offeringDetails: "/student/expected-offerings/:courseId",
     myCourses: "/student/my-courses",
+    myPlan: "/student/plan",
   },
 
   advisor: {
@@ -59,6 +60,7 @@ export const PATHS = Object.freeze({
     students: "/advisor/students",
     studentOverview: "/advisor/students/:studentId",
     studentCourses: "/advisor/students/:studentId/courses",
+    studentPlan: "/advisor/students/:studentId/plan",
     offerings: "/advisor/offerings",
     offeringForecast: "/advisor/offerings/:courseId",
     rules: "/advisor/rules",

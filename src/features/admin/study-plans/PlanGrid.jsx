@@ -1,9 +1,20 @@
 import { useTranslation } from "react-i18next";
 import { Badge, DropdownMenu, Icon, IconButton } from "@/components/ui";
 import { cn } from "@/utils/cn";
+import { PROGRESS_BORDER, PROGRESS_ICON, PROGRESS_TONE } from "@/features/plan-progress/tones";
 import { formatNumber } from "@/utils/format";
 
-const TERM_ORDER = { fall: 0, spring: 1 };
+const TERM_ORDER = { fall: 0, spring: 1, summer: 2 };
+
+function ProgressMark({ progress }) {
+  const { t } = useTranslation("planProgress");
+  return (
+    <Badge tone={PROGRESS_TONE[progress.status]} icon={PROGRESS_ICON[progress.status]}>
+      {t(`status.${progress.status}`)}
+      {progress.letter ? ` · ${progress.letter}` : ""}
+    </Badge>
+  );
+}
 
 /** "CSCI 101 + MATH 111 / Junior standing": same group = AND, different groups = OR. */
 function usePrereqText() {
@@ -36,7 +47,12 @@ function SlotCard({ slot, onEdit, onRemove }) {
     <li
       className={cn(
         "flex min-w-0 flex-col rounded-lg border bg-surface-container-lowest p-3",
-        isPool ? "border-dashed border-primary/40" : "border-outline-variant/70",
+        slot.progress && PROGRESS_BORDER[slot.progress.status]
+          ? PROGRESS_BORDER[slot.progress.status]
+          : isPool
+            ? "border-dashed border-primary/40"
+            : "border-outline-variant/70",
+        slot.progress?.status === "passed" && "bg-success-container/20",
       )}
     >
       <div className="flex items-center justify-between gap-2">
@@ -44,6 +60,7 @@ function SlotCard({ slot, onEdit, onRemove }) {
           <Badge tone="primary">
             {t("slotN", { n: formatNumber(slot.position, { minimumIntegerDigits: 2 }) })}
           </Badge>
+          {slot.progress && <ProgressMark progress={slot.progress} />}
           {isPool && (
             <Badge tone="info" icon="call_split">
               {t("slotKind.elective_pool")}
@@ -93,6 +110,15 @@ function SlotCard({ slot, onEdit, onRemove }) {
               total: formatNumber(slot.pool_courses.length),
             })}
           </p>
+          {slot.progress?.taken?.length > 0 && (
+            <p className="mt-1 text-body-sm font-medium text-on-surface">
+              <bdi>
+                {slot.progress.taken
+                  .map((c) => `${c.code} (${c.letter ?? c.status})`)
+                  .join(", ")}
+              </bdi>
+            </p>
+          )}
           {slot.pool_courses.length > 0 && (
             <ul className="mt-2 flex flex-wrap gap-1">
               {slot.pool_courses.map((course) => (

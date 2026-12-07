@@ -34,6 +34,14 @@ export const studentApi = {
   academicData: () => http.get("/student/academic-data"),
 
   /**
+   * GET /student/plan: the whole plan sheet in the admin plan grid shape, each slot with
+   * `progress: { status, attempts, letter, taken? }` (passed | registered | failed | withdrawn |
+   * unresolved | not_taken), plus has_template, source_sheet, graduation_credits, credits_passed,
+   * credits_passed_on_sheet, credits_registered_on_sheet, counts per status.
+   */
+  plan: () => http.get("/student/plan"),
+
+  /**
    * GET /student/expected-offerings
    * @param {{ academic_term_id?: number, q?: string, decision_status?: string,
    *   eligibility?: string, plan_status?: string, on_my_plan?: boolean,

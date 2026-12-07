@@ -100,13 +100,19 @@ export default function StudentOverviewPage() {
           </>
         }
         actions={!nonActive && (
-          <Button
-            as={Link}
-            icon="list_alt"
-            to={advisorUrl(paths.studentCourses, { studentId, termId })}
-          >
-            {t("remainingCourses")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button as={Link} icon="account_tree" to={advisorUrl(paths.studentPlan, { studentId })}>
+              {t("studyPlan")}
+            </Button>
+            <Button
+              as={Link}
+              variant="secondary"
+              icon="list_alt"
+              to={advisorUrl(paths.studentCourses, { studentId, termId })}
+            >
+              {t("remainingCourses")}
+            </Button>
+          </div>
         )}
       />
       {nonActive && (

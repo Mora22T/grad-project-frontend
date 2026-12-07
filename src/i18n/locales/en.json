@@ -1509,7 +1509,8 @@
     },
     "termType": {
       "fall": "Fall",
-      "spring": "Spring"
+      "spring": "Spring",
+      "summer": "Summer"
     },
     "status": {
       "complete": "Complete",
@@ -2377,7 +2378,8 @@
     "none": "None",
     "targetTerm": "Target term",
     "titleWithCredits": "{{title}} ({{count}} credits)",
-    "weeklyHoursValue": "{{component}} ({{count}} hrs/wk)"
+    "weeklyHoursValue": "{{component}} ({{count}} hrs/wk)",
+    "studyPlan": "Study plan"
   },
   "advisorAssignments": {
     "title": "Advisor assignments",
@@ -3763,7 +3765,8 @@
     "help": "Help",
     "aiChat": "AI chat",
     "profile": "Profile",
-    "advisorAssignments": "Advisor assignments"
+    "advisorAssignments": "Advisor assignments",
+    "myPlan": "My study plan"
   },
   "notifications": {
     "title": "Notifications",
@@ -4970,5 +4973,40 @@
       "junior": "Junior",
       "senior": "Senior"
     }
+  },
+  "planProgress": {
+    "title": "My study plan",
+    "studentTitle": "Study plan of {{name}}",
+    "eyebrow": "Study plan",
+    "description": "Your plan sheet, term by term, marked with what you have passed, registered, failed or not taken yet.",
+    "advisorDescription": "The student's plan sheet marked with their progress. Read only.",
+    "sheet": "Sheet: {{name}}",
+    "status": {
+      "passed": "Passed",
+      "registered": "Registered",
+      "failed": "Failed",
+      "withdrawn": "Withdrawn",
+      "unresolved": "Unresolved",
+      "not_taken": "Not taken"
+    },
+    "stats": {
+      "credits": "Credits passed",
+      "creditsHint": "{{total}} needed to graduate",
+      "sheetCredits": "Passed on this sheet",
+      "sheetCreditsHint": "{{registered}} registered now",
+      "passed": "Passed slots",
+      "remaining": "Not taken slots",
+      "attention": "Failed or withdrawn",
+      "attentionHint": "Retake these"
+    },
+    "legend": "Slot status",
+    "taken": "Taken: {{list}}",
+    "attempts": "Attempts: {{value}}",
+    "grade": "Grade {{letter}}",
+    "poolDone": "Elective box complete",
+    "noSheetTitle": "No plan sheet for this student",
+    "noSheetBody": "This student's program has no plan sheets, so there is no plan to show.",
+    "notAssigned": "Plan unavailable",
+    "backToStudent": "Back to student"
   }
 }
