@@ -37,9 +37,9 @@ export function TopBar({ role, user, onOpenMenu, onSignOut, unreadCount = 0 }) {
         </span>
       </Link>
       {role && (
-        <Badge tone="primary" className="hidden sm:inline-flex">
-          {t(`roles.${role}`)}
-        </Badge>
+        <span className="hidden sm:inline-flex">
+          <Badge tone="primary">{t(`roles.${role}`)}</Badge>
+        </span>
       )}
 
       <div className="ms-auto flex items-center gap-0.5">
