@@ -90,50 +90,54 @@ export default [
     path: "/coordinator/bylaw-reference",
     handler: () => {
       requireRole("coordinator");
-      return {
-        bylaws: bylaws.map((bylaw) => {
-          const limits = creditLimits
-            .filter((limit) => limit.bylaw_id === bylaw.id)
-            .sort((a, b) => a.priority - b.priority);
-          const bands = standingBands.filter((band) => band.bylaw_id === bylaw.id);
-          const scale = gradeScales.find((item) => item.bylaw_id === bylaw.id) ?? null;
-          const courseIds = courses.filter((c) => c.bylaw_id === bylaw.id).map((c) => c.id);
-          const requisiteCount = requisites.filter((r) => courseIds.includes(r.course_id)).length;
-          const ownPrograms = programs.filter((program) => program.bylaw_id === bylaw.id);
-          const ownTracks = tracks.filter((track) =>
-            ownPrograms.some((program) => program.id === track.program_id),
-          );
-          const letters = gradeScaleEntries.filter((entry) => entry.grade_scale_id === scale?.id);
-          return {
-            ...bylaw,
-            programs: ownPrograms,
-            tracks: ownTracks,
-            program_count: ownPrograms.length,
-            track_count: ownTracks.length,
-            credit_limit_count: limits.length,
-            grade_scale_id: scale?.id ?? null,
-            grade_letter_count: letters.length,
-            standing_band_count: bands.length,
-            plan_template_count: planTemplates.filter((plan) => plan.bylaw_id === bylaw.id).length,
-            student_count: students.filter((student) => student.bylaw_id === bylaw.id).length,
-            credit_limits: limits,
-            standing_bands: bands,
-            grade_scale: scale
-              ? {
-                  ...scale,
-                  entries: letters,
-                }
-              : null,
-            // Derived counts for the "Registered constraints" stat card.
-            course_count: courseIds.length,
-            requisite_count: requisiteCount,
-            rule_count: limits.length,
-          };
-        }),
-        // PR #39 leaves the class-size source open.
-        class_sizes: null,
-        comparison: comparison(),
-      };
+      return bylawReferenceData();
     },
   },
 ];
+
+export function bylawReferenceData() {
+  return {
+    bylaws: bylaws.map((bylaw) => {
+      const limits = creditLimits
+        .filter((limit) => limit.bylaw_id === bylaw.id)
+        .sort((a, b) => a.priority - b.priority);
+      const bands = standingBands.filter((band) => band.bylaw_id === bylaw.id);
+      const scale = gradeScales.find((item) => item.bylaw_id === bylaw.id) ?? null;
+      const courseIds = courses.filter((c) => c.bylaw_id === bylaw.id).map((c) => c.id);
+      const requisiteCount = requisites.filter((r) => courseIds.includes(r.course_id)).length;
+      const ownPrograms = programs.filter((program) => program.bylaw_id === bylaw.id);
+      const ownTracks = tracks.filter((track) =>
+        ownPrograms.some((program) => program.id === track.program_id),
+      );
+      const letters = gradeScaleEntries.filter((entry) => entry.grade_scale_id === scale?.id);
+      return {
+        ...bylaw,
+        programs: ownPrograms,
+        tracks: ownTracks,
+        program_count: ownPrograms.length,
+        track_count: ownTracks.length,
+        credit_limit_count: limits.length,
+        grade_scale_id: scale?.id ?? null,
+        grade_letter_count: letters.length,
+        standing_band_count: bands.length,
+        plan_template_count: planTemplates.filter((plan) => plan.bylaw_id === bylaw.id).length,
+        student_count: students.filter((student) => student.bylaw_id === bylaw.id).length,
+        credit_limits: limits,
+        standing_bands: bands,
+        grade_scale: scale
+          ? {
+              ...scale,
+              entries: letters,
+            }
+          : null,
+        // Derived counts for the "Registered constraints" stat card.
+        course_count: courseIds.length,
+        requisite_count: requisiteCount,
+        rule_count: limits.length,
+      };
+    }),
+    // PR #39 leaves the class-size source open.
+    class_sizes: null,
+    comparison: comparison(),
+  };
+}

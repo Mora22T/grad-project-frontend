@@ -100,10 +100,18 @@ export function CreditCeilingChart({ rules, loading, bylawLabel }) {
             <span className="hidden sm:block" />
             <span className="flex items-center gap-2">
               <span className="relative h-4 flex-1 border-t border-outline-variant">
-                {ticks.map((tick) => (
+                {ticks.map((tick, index) => (
                   <span
                     key={tick}
-                    className="absolute top-1 -translate-x-1/2 text-label-sm font-normal tracking-normal text-on-surface-variant rtl:translate-x-1/2"
+                    className={cn(
+                      "absolute top-1 text-label-sm font-normal tracking-normal text-on-surface-variant",
+                      // The end labels sit inside the track instead of poking out of it.
+                      index === 0
+                        ? ""
+                        : index === ticks.length - 1
+                          ? "-translate-x-full rtl:translate-x-full"
+                          : "-translate-x-1/2 rtl:translate-x-1/2",
+                    )}
                     style={{ insetInlineStart: position(tick) }}
                   >
                     {formatNumber(tick)}

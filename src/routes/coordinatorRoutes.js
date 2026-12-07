@@ -23,7 +23,7 @@ export const coordinatorRoutes = [
   },
   { path: p.rulesImport, ...lazyPage(() => import("@/pages/shared/RulesImportPage")) },
   { path: p.rules, ...lazyPage(() => import("@/pages/coordinator/RuleReferencePage")) },
-  { path: p.studyPlans, ...lazyPage(() => import("@/pages/coordinator/StudyPlanBaselinePage")) },
+  { path: p.studyPlans, ...lazyPage(() => import("@/pages/admin/StudyPlansPage")) },
   { path: p.dataGaps, ...lazyPage(() => import("@/pages/coordinator/UnresolvedCasesPage")) },
   {
     path: p.advisorAssignments,
