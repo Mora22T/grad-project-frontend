@@ -20,14 +20,14 @@ import {
 } from "@/components/ui";
 import { useToast } from "@/hooks/useToast";
 import { PATHS } from "@/routes/paths";
-import { createForecastRun } from "@/services/api/coordinator/forecastRuns";
+import { createForecastRun, exportForecastRuns } from "@/services/api/coordinator/forecastRuns";
 import { setPlanningTerm } from "@/services/api/coordinator/terms";
 import { formatDate, formatNumber } from "@/utils/format";
 import { ForecastState, TermField } from "./ForecastControls";
 import {
   defaultCutoffId,
   defaultTermId,
-  downloadForecastCsv,
+  saveCsvText,
   useForecastRuns,
   useForecastTerms,
 } from "./forecastData";
@@ -68,28 +68,12 @@ export default function ForecastRunsPage() {
   const cutoffName = (run) =>
     termName(label, { term_type: run.cutoff_term_type, academic_year: run.cutoff_academic_year });
 
-  function exportRuns() {
-    downloadForecastCsv(`forecast-runs-${termId}`, [
-      [
-        "run_id",
-        "target_term",
-        "cutoff_term",
-        "status",
-        "started_at",
-        "courses",
-        "incomplete_courses",
-      ],
-      ...rows.map((run) => [
-        runId(run),
-        termName(label, run),
-        cutoffName(run),
-        run.status,
-        run.started_at,
-        run.course_count,
-        run.incomplete_course_count,
-      ]),
-    ]);
-  }
+  // The server builds the detailed file: every run of the term, every course, all result columns.
+  const exporting = useMutation({
+    mutationFn: () => exportForecastRuns({ termId }),
+    onSuccess: (csv) => saveCsvText(`forecast-runs-${termId}`, String(csv)),
+    onError: (error) => toast.error(error.message),
+  });
 
   const columns = [
     {
@@ -230,7 +214,8 @@ export default function ForecastRunsPage() {
                 <Button
                   variant="secondary"
                   icon="download"
-                  onClick={exportRuns}
+                  onClick={() => exporting.mutate()}
+                  loading={exporting.isPending}
                   disabled={!rows.length}
                 >
                   {t("log.export")}

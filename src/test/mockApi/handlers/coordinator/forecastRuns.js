@@ -82,6 +82,19 @@ export default [
     },
   },
   {
+    // Registered before /forecast-runs/:runId/... so "export" is never read as a run id.
+    method: "GET",
+    path: "/forecast-runs/export",
+    handler: ({ query }) => {
+      requireRole("coordinator");
+      const termId = requireId(query.termId, "termId");
+      const lines = forecastRuns
+        .filter((run) => run.academic_term_id === termId)
+        .flatMap((run) => rowsForRun(run.id).map((row) => `${run.id},${row.course_code}`));
+      return ["run_id,course_code", ...lines].join("\n") + "\n";
+    },
+  },
+  {
     method: "GET",
     path: "/forecast-runs",
     handler: ({ query }) => {
