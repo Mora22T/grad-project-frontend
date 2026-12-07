@@ -4952,5 +4952,80 @@
       "created_at": "Created",
       "updated_at": "Updated"
     }
+  },
+  "advisorRules": {
+    "title": "Advisor rules",
+    "intro": "The saved rules behind advising, registration, courses, add/drop and grades. Read only.",
+    "readOnly": "Read only",
+    "sections": "Rule sections",
+    "tabs": {
+      "advising": "Advising",
+      "registration": "Registration",
+      "courses": "Courses",
+      "addDrop": "Add / drop",
+      "grades": "Grades"
+    },
+    "advising": {
+      "scope": "You see only the students a coordinator or admin has assigned to you. Any other student is refused.",
+      "lowCgpa": "A student with a CGPA below 2.00 is flagged as low CGPA on your lists.",
+      "graduating": "A graduating student takes exactly the credits still needed, even above the normal limit or below 2.00 CGPA, with advisor approval."
+    },
+    "registration": {
+      "note": "The first matching row (lowest priority number) decides the maximum credits a student may register in a term."
+    },
+    "courses": {
+      "title": "Courses that need passed credits",
+      "subtitle": "A student must have passed at least this many credits before registering."
+    },
+    "addDrop": {
+      "title": "No add/drop rule is saved yet",
+      "body": "The add/drop rules have not been defined in the system. This tab will show them once they are approved."
+    },
+    "grades": {
+      "highest": "When a course is repeated, the highest grade counts toward the CGPA.",
+      "withdrawn": "W, WP and WF count as withdrawn: the course is not passed and is taken again.",
+      "failed": "F is a fail and the course is retaken. I (incomplete) is unresolved until a final grade is recorded."
+    },
+    "standingTitle": "Academic standing",
+    "creditLimits": "Credit limits",
+    "gradeScale": "Grade scale",
+    "source": "Source",
+    "priority": "Priority",
+    "term": "Academic term",
+    "population": "Applicable group",
+    "cgpa": "CGPA conditions",
+    "minCredits": "Minimum credits",
+    "maxCredits": "Maximum credits",
+    "standing": "Standing",
+    "earnedCredits": "Passed credits",
+    "grade": "Grade",
+    "points": "Grade points",
+    "percentage": "Percentage range",
+    "course": "Course",
+    "courseTitle": "Title",
+    "bylaw": "Bylaw",
+    "passedCredits": "Passed credits needed",
+    "noRules": "No rules to show.",
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "termTypes": {
+      "fall_spring": "Fall or spring",
+      "summer": "Summer"
+    },
+    "populations": {
+      "default": "Default",
+      "past_first_year": "After the first year",
+      "first_semester": "First semester",
+      "graduating": "Graduating students",
+      "credits_remaining_below_minimum": "Remaining credits are below the minimum"
+    },
+    "levels": {
+      "freshman": "Freshman",
+      "sophomore": "Sophomore",
+      "junior": "Junior",
+      "senior": "Senior"
+    }
   }
 }
