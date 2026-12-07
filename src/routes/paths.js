@@ -72,5 +72,6 @@ export const PATHS = Object.freeze({
     addDropRequests: "/advisor/add-drop-requests",
     offerings: "/advisor/offerings",
     offeringForecast: "/advisor/offerings/:courseId",
+    rules: "/advisor/rules",
   },
 });

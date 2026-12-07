@@ -77,5 +77,6 @@ export const NAVIGATION = Object.freeze({
       label: "offeringInformation",
       icon: "event_note",
     },
+    { to: PATHS.advisor.rules, label: "rules", icon: "gavel" },
   ],
 });

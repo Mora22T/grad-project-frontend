@@ -92,7 +92,7 @@ export function GapCategoryMeters({ query, children }) {
                         style={{ width: `${percent}%` }}
                       />
                     </div>
-                    <p className="mt-1.5 line-clamp-2 text-body-sm text-on-surface-variant">
+                    <p className="mt-1.5 line-clamp-2 text-body-sm break-words text-on-surface-variant">
                       {row.sample_description}
                     </p>
                   </Link>
