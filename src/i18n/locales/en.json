@@ -4978,8 +4978,8 @@
       "subtitle": "A student must have passed at least this many credits before registering."
     },
     "addDrop": {
-      "title": "No add/drop rule is saved yet",
-      "body": "The add/drop rules have not been defined in the system. This tab will show them once they are approved."
+      "title": "Add/drop follows the credit limit",
+      "body": "A student cannot add or drop in a way that takes the term load above the credit limit (see the registration tab), or below its minimum. Use Add/drop check on a student's page to test a change. Who approves an add/drop is not decided yet."
     },
     "grades": {
       "highest": "When a course is repeated, the highest grade counts toward the CGPA.",

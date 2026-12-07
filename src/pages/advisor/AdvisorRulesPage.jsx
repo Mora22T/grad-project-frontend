@@ -157,7 +157,7 @@ export default function AdvisorRulesPage() {
             </Card>
           )}
           {tab === "addDrop" && (
-            <Alert tone="warning" title={t("addDrop.title")}>
+            <Alert tone="info" title={t("addDrop.title")}>
               {t("addDrop.body")}
             </Alert>
           )}
