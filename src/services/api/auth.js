@@ -3,8 +3,9 @@ import { http } from "@/services/http";
 /** Auth endpoints from docs/api-contract.md. The session itself is an httpOnly cookie. */
 export const authApi = {
   login: ({ username, password }) => http.post("/auth/login", { username, password }),
-  /** Students sign in with the university ID alone (backend decision, 2026-11-29). */
-  studentLogin: (universityId) => http.post("/auth/student-login", { university_id: universityId }),
+  /** Students sign in with the university ID and the one password shared by all students (doctor, 2026-12-07). */
+  studentLogin: ({ universityId, password }) =>
+    http.post("/auth/student-login", { university_id: universityId, password }),
   advisorSignUp: ({ username, password, fullName }) =>
     http.post("/auth/signup/advisor", { username, password, full_name: fullName }),
   logout: () => http.post("/auth/logout"),

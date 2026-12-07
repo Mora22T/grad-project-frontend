@@ -2538,8 +2538,8 @@
     },
     "universityId": "University ID",
     "universityIdPlaceholder": "e.g. 202312345",
-    "universityIdHint": "Students sign in with their university ID only.",
-    "unknownUniversityId": "We don't know this university ID. Check it and try again.",
+    "universityIdHint": "Sign in with your university ID and the student password you were given.",
+    "unknownUniversityId": "The university ID or password is wrong. Check both and try again.",
     "advisorPrompt": "Are you an academic advisor?",
     "advisorSignUpLink": "Create an advisor account",
     "advisorSignUp": {

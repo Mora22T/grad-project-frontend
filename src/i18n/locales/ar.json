@@ -2608,8 +2608,8 @@
     },
     "universityId": "الرقم الجامعي",
     "universityIdPlaceholder": "مثال: 202312345",
-    "universityIdHint": "يسجّل الطلاب الدخول بالرقم الجامعي فقط.",
-    "unknownUniversityId": "لا نعرف هذا الرقم الجامعي. راجعه وحاول مرة أخرى.",
+    "universityIdHint": "سجّل الدخول بالرقم الجامعي وكلمة مرور الطلاب التي أُعطيت لك.",
+    "unknownUniversityId": "الرقم الجامعي أو كلمة المرور غير صحيحة. راجعهما وحاول مرة أخرى.",
     "advisorPrompt": "هل أنت مرشد أكاديمي؟",
     "advisorSignUpLink": "إنشاء حساب مرشد",
     "advisorSignUp": {
