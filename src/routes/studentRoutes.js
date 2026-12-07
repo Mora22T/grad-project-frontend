@@ -9,4 +9,5 @@ export const studentRoutes = [
   { path: p.expectedOfferings, ...lazyPage(() => import("@/pages/student/ExpectedOfferingsPage")) },
   { path: p.offeringDetails, ...lazyPage(() => import("@/pages/student/OfferingDetailsPage")) },
   { path: p.myCourses, ...lazyPage(() => import("@/pages/student/MyCoursesPage")) },
+  { path: p.myPlan, ...lazyPage(() => import("@/pages/student/MyPlanPage")) },
 ];

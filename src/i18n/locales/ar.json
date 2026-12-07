@@ -1575,7 +1575,8 @@
     },
     "termType": {
       "fall": "الخريف",
-      "spring": "الربيع"
+      "spring": "الربيع",
+      "summer": "الصيفي"
     },
     "status": {
       "complete": "مكتمل",
@@ -2445,7 +2446,8 @@
     "none": "لا يوجد",
     "targetTerm": "الفصل المستهدف",
     "titleWithCredits": "{{title}} ({{count}} ساعات)",
-    "weeklyHoursValue": "{{component}} ({{count}} ساعة/أسبوع)"
+    "weeklyHoursValue": "{{component}} ({{count}} ساعة/أسبوع)",
+    "studyPlan": "الخطة الدراسية"
   },
   "advisorAssignments": {
     "title": "إسناد المرشدين",
@@ -3890,7 +3892,8 @@
     "help": "المساعدة",
     "aiChat": "المحادثة الذكية",
     "profile": "الملف الشخصي",
-    "advisorAssignments": "إسناد المرشدين"
+    "advisorAssignments": "إسناد المرشدين",
+    "myPlan": "خطتي الدراسية"
   },
   "notifications": {
     "title": "الإشعارات",
@@ -5022,5 +5025,40 @@
       "created_at": "تاريخ الإنشاء",
       "updated_at": "آخر تحديث"
     }
+  },
+  "planProgress": {
+    "title": "خطتي الدراسية",
+    "studentTitle": "الخطة الدراسية لـ {{name}}",
+    "eyebrow": "الخطة الدراسية",
+    "description": "ورقة خطتك فصلًا بفصل، مع بيان ما نجحت فيه وما سجلته وما رسبت فيه وما لم تدرسه بعد.",
+    "advisorDescription": "ورقة خطة الطالب مع بيان تقدمه. للقراءة فقط.",
+    "sheet": "الورقة: {{name}}",
+    "status": {
+      "passed": "ناجح",
+      "registered": "مسجل",
+      "failed": "راسب",
+      "withdrawn": "منسحب",
+      "unresolved": "غير محسوم",
+      "not_taken": "لم يُدرس"
+    },
+    "stats": {
+      "credits": "الساعات المجتازة",
+      "creditsHint": "المطلوب للتخرج {{total}}",
+      "sheetCredits": "المجتاز في هذه الورقة",
+      "sheetCreditsHint": "{{registered}} مسجلة الآن",
+      "passed": "خانات ناجحة",
+      "remaining": "خانات لم تُدرس",
+      "attention": "راسب أو منسحب",
+      "attentionHint": "تُعاد دراستها"
+    },
+    "legend": "حالة الخانة",
+    "taken": "المدروس: {{list}}",
+    "attempts": "المحاولات: {{value}}",
+    "grade": "التقدير {{letter}}",
+    "poolDone": "مجموعة الاختيارية مكتملة",
+    "noSheetTitle": "لا توجد ورقة خطة لهذا الطالب",
+    "noSheetBody": "لا توجد أوراق خطة لبرنامج هذا الطالب، فلا توجد خطة لعرضها.",
+    "notAssigned": "الخطة غير متاحة",
+    "backToStudent": "العودة إلى الطالب"
   }
 }

@@ -63,6 +63,7 @@ export const NAVIGATION = Object.freeze({
     { to: PATHS.student.dashboard, label: "dashboard", icon: "dashboard", end: true },
     { to: PATHS.student.academicData, label: "academicData", icon: "school" },
     { to: PATHS.student.expectedOfferings, label: "expectedOfferings", icon: "event_available" },
+    { to: PATHS.student.myPlan, label: "myPlan", icon: "account_tree" },
     { to: PATHS.student.myCourses, label: "myCourses", icon: "menu_book" },
   ],
   [ROLES.ADVISOR]: [

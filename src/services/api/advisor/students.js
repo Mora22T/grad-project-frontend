@@ -47,4 +47,10 @@ export const advisorStudentsApi = {
    */
   courses: (studentId, query) =>
     http.get(`/advisor/students/${encodeURIComponent(studentId)}/courses`, { query }),
+
+  /**
+   * GET /advisor/students/:studentId/plan: the plan sheet with the student's progress (same body
+   * as studentApi.plan). Not assigned: 403; graduated or transferred: 403 HISTORICAL_RECORDS_ONLY.
+   */
+  plan: (studentId) => http.get(`/advisor/students/${encodeURIComponent(studentId)}/plan`),
 };
