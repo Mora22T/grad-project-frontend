@@ -63,5 +63,6 @@ export const PATHS = Object.freeze({
     studentPlan: "/advisor/students/:studentId/plan",
     offerings: "/advisor/offerings",
     offeringForecast: "/advisor/offerings/:courseId",
+    rules: "/advisor/rules",
   },
 });

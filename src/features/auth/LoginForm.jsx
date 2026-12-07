@@ -32,7 +32,7 @@ export function LoginForm() {
   const [formError, setFormError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [adminDialogOpen, setAdminDialogOpen] = useState(false);
-  // Students sign in with their university ID alone; staff with username and password.
+  // Students sign in with their university ID and the shared student password; staff with username and password.
   const [mode, setMode] = useState(() =>
     searchParams.get("as") === "student" ? "student" : "staff",
   );
@@ -47,6 +47,7 @@ export function LoginForm() {
 
   const switchMode = (next) => {
     setMode(next);
+    setPassword("");
     setFieldErrors({});
     setFormError(null);
   };
@@ -55,6 +56,7 @@ export function LoginForm() {
     const errors = {};
     if (isStudent) {
       if (!universityId.trim()) errors.universityId = t("required");
+      if (!password) errors.password = t("required");
       return errors;
     }
     const trimmedEmail = email.trim();
@@ -82,7 +84,7 @@ export function LoginForm() {
     setSubmitting(true);
     if (isStudent) {
       try {
-        const user = await signInWithUniversityId(universityId.trim());
+        const user = await signInWithUniversityId(universityId.trim(), password);
         navigate(postLoginPath(searchParams, user.role), { replace: true });
       } catch (error) {
         setFormError(signInError(error, "unknownUniversityId"));
@@ -252,60 +254,64 @@ export function LoginForm() {
                 </p>
               )}
             </div>
+          </>
+        )}
 
-            {/* Password Field */}
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor="login-password"
-                className="text-body-sm font-medium text-on-surface transition-colors"
+        <>
+          {/* Password Field */}
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor="login-password"
+              className="text-body-sm font-medium text-on-surface transition-colors"
+            >
+              {t("password")}
+            </label>
+            <div className="relative">
+              <span
+                className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
+                aria-hidden="true"
               >
-                {t("password")}
-              </label>
-              <div className="relative">
-                <span
-                  className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
-                  aria-hidden="true"
-                >
-                  <Icon name="lock" size={17} />
-                </span>
-                <input
-                  id="login-password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  placeholder={t("passwordPlaceholder")}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (fieldErrors.password) {
-                      setFieldErrors((prev) => ({ ...prev, password: undefined }));
-                    }
-                  }}
-                  aria-invalid={fieldErrors.password ? true : undefined}
-                  aria-describedby={fieldErrors.password ? "password-error" : undefined}
-                  className={`h-10 w-full rounded-lg border bg-surface-container-lowest ps-10 pe-10 text-body-md text-on-surface placeholder:text-outline transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none ${
-                    fieldErrors.password
-                      ? "border-error focus:border-error focus:ring-error/20"
-                      : "border-outline-variant hover:border-outline"
-                  }`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? t("hidePassword") : t("showPassword")}
-                  className="absolute end-1.5 top-1/2 grid size-7.5 -translate-y-1/2 place-items-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface focus:outline-none cursor-pointer"
-                >
-                  <Icon name={showPassword ? "visibility_off" : "visibility"} size={17} />
-                </button>
-              </div>
-              {fieldErrors.password && (
-                <p id="password-error" className="flex items-center gap-1 text-body-sm text-error">
-                  <Icon name="error" size={13} />
-                  <span>{fieldErrors.password}</span>
-                </p>
-              )}
+                <Icon name="lock" size={17} />
+              </span>
+              <input
+                id="login-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                placeholder={t("passwordPlaceholder")}
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (fieldErrors.password) {
+                    setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                  }
+                }}
+                aria-invalid={fieldErrors.password ? true : undefined}
+                aria-describedby={fieldErrors.password ? "password-error" : undefined}
+                className={`h-10 w-full rounded-lg border bg-surface-container-lowest ps-10 pe-10 text-body-md text-on-surface placeholder:text-outline transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none ${
+                  fieldErrors.password
+                    ? "border-error focus:border-error focus:ring-error/20"
+                    : "border-outline-variant hover:border-outline"
+                }`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? t("hidePassword") : t("showPassword")}
+                className="absolute end-1.5 top-1/2 grid size-7.5 -translate-y-1/2 place-items-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface focus:outline-none cursor-pointer"
+              >
+                <Icon name={showPassword ? "visibility_off" : "visibility"} size={17} />
+              </button>
             </div>
+            {fieldErrors.password && (
+              <p id="password-error" className="flex items-center gap-1 text-body-sm text-error">
+                <Icon name="error" size={13} />
+                <span>{fieldErrors.password}</span>
+              </p>
+            )}
+          </div>
 
-            {/* Remember me & password help */}
+          {/* Remember me & password help */}
+          {!isStudent && (
             <div className="flex items-center justify-between pt-0.5 text-body-sm">
               <label className="inline-flex cursor-pointer select-none items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors">
                 <input
@@ -321,8 +327,8 @@ export function LoginForm() {
                 {t("forgotPasswordAskAdmin")}
               </span>
             </div>
-          </>
-        )}
+          )}
+        </>
 
         {/* Submit Button */}
         <button

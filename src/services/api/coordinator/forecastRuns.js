@@ -78,3 +78,13 @@ export function listRunCourses(runId, query) {
 export function getRunCourse(runId, courseId) {
   return http.get(`/forecast-runs/${encodeURIComponent(runId)}/courses/${courseId}`);
 }
+
+/**
+ * GET /forecast-runs/export?termId=&runId= (doctor meeting 2026-12-07). CSV text: every course
+ * row of the term's runs (or of one run), all result columns plus line counts per rule.
+ * @param {{ termId: number, runId?: string }} query
+ * @returns {Promise<string>}
+ */
+export function exportForecastRuns(query) {
+  return http.get("/forecast-runs/export", { query });
+}

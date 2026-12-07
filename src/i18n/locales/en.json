@@ -1652,7 +1652,9 @@
       "track": "Track",
       "english": "English path",
       "math": "Math path"
-    }
+    },
+    "policyTitleReadOnly": "What coordinators can do here",
+    "policyBodyReadOnly": "The same official sheets the admins keep. Coordinators read them to see which courses each student group is expected to take; only admins change a slot."
   },
   "adminTerms": {
     "eyebrow": [
@@ -2540,8 +2542,8 @@
     },
     "universityId": "University ID",
     "universityIdPlaceholder": "e.g. 202312345",
-    "universityIdHint": "Students sign in with their university ID only.",
-    "unknownUniversityId": "We don't know this university ID. Check it and try again.",
+    "universityIdHint": "Sign in with your university ID and the student password you were given.",
+    "unknownUniversityId": "The university ID or password is wrong. Check both and try again.",
     "advisorPrompt": "Are you an academic advisor?",
     "advisorSignUpLink": "Create an advisor account",
     "advisorSignUp": {
@@ -3127,65 +3129,6 @@
     "retry": "Try again",
     "proposalUnavailable": "This draft reference only shows in mock mode.",
     "loadError": "We couldn't load the bylaw reference. Please try again."
-  },
-  "coordinatorStudyPlanBaseline": {
-    "plansTitle": "Study plan baseline",
-    "plansIntro": "See the official plan sheets, how many students they cover, and the course slots for each semester.",
-    "readOnly": "Read only",
-    "templates": "Templates",
-    "newBylawWithoutSheet": "2025 students with no sheet",
-    "templateCoverage": "Template coverage",
-    "program": "Program",
-    "programNumber": "Program {{id}}",
-    "track": "Track",
-    "sheet": "Sheet name",
-    "englishPath": "English path",
-    "mathPath": "Math path",
-    "termsUsed": "Terms used",
-    "matchedStudents": "Matched students",
-    "partial": "Partial",
-    "noTemplates": "No templates match these filters.",
-    "no2025Templates": "There are no study plan templates for the 2025 bylaw.",
-    "sheetValidation": "Sheet checks",
-    "slots": "Course slots",
-    "credits": "Credits",
-    "unreadableSheet": "We couldn't read some parts of the source sheet.",
-    "noSlots": "No slots are saved for this template.",
-    "studySemester": "Year {{year}} · {{term}}",
-    "chooseCourses": "Courses to choose: {{count}}",
-    "unavailableSlot": "Slot details aren't available",
-    "search": "Search records",
-    "inspect": "Inspect",
-    "clearFilters": "Clear filters",
-    "source": "Source",
-    "bylaws": {
-      "old_cs": "Old CS bylaw",
-      "bylaw_2025": "2025 bylaw"
-    },
-    "bylaw": "Bylaw",
-    "complete": "Complete",
-    "all": "All",
-    "allBylaws": "All bylaws",
-    "status": "Status",
-    "actions": "Actions",
-    "terms": {
-      "fall": "Fall",
-      "spring": "Spring",
-      "summer": "Summer"
-    },
-    "missingTemplates": "Students without a template",
-    "recordNotFound": "We can't find this record.",
-    "retry": "Try again",
-    "proposalUnavailable": "This draft baseline only shows in mock mode.",
-    "loadError": "We couldn't load the study plan baseline. Please try again.",
-    "englishPaths": {
-      "intensive": "Intensive",
-      "english_1": "English 1"
-    },
-    "mathPaths": {
-      "precalculus": "Precalculus",
-      "calculus_1": "Calculus 1"
-    }
   },
   "courseForecastDetails": {
     "courseDetails": "Course Forecast Details: {{code}}",
@@ -4954,6 +4897,81 @@
       "affected_entity": "Affected entity",
       "created_at": "Created",
       "updated_at": "Updated"
+    }
+  },
+  "advisorRules": {
+    "title": "Advisor rules",
+    "intro": "The saved rules behind advising, registration, courses, add/drop and grades. Read only.",
+    "readOnly": "Read only",
+    "sections": "Rule sections",
+    "tabs": {
+      "advising": "Advising",
+      "registration": "Registration",
+      "courses": "Courses",
+      "addDrop": "Add / drop",
+      "grades": "Grades"
+    },
+    "advising": {
+      "scope": "You see only the students a coordinator or admin has assigned to you. Any other student is refused.",
+      "lowCgpa": "A student with a CGPA below 2.00 is flagged as low CGPA on your lists.",
+      "graduating": "A graduating student takes exactly the credits still needed, even above the normal limit or below 2.00 CGPA, with advisor approval."
+    },
+    "registration": {
+      "note": "The first matching row (lowest priority number) decides the maximum credits a student may register in a term."
+    },
+    "courses": {
+      "title": "Courses that need passed credits",
+      "subtitle": "A student must have passed at least this many credits before registering."
+    },
+    "addDrop": {
+      "title": "Add/drop follows the credit limit",
+      "body": "A student cannot add or drop in a way that takes the term load above the credit limit (see the registration tab), or below its minimum. Use Add/drop check on a student's page to test a change. Who approves an add/drop is not decided yet."
+    },
+    "grades": {
+      "highest": "When a course is repeated, the highest grade counts toward the CGPA.",
+      "withdrawn": "W, WP and WF count as withdrawn: the course is not passed and is taken again.",
+      "failed": "F is a fail and the course is retaken. I (incomplete) is unresolved until a final grade is recorded."
+    },
+    "standingTitle": "Academic standing",
+    "creditLimits": "Credit limits",
+    "gradeScale": "Grade scale",
+    "source": "Source",
+    "priority": "Priority",
+    "term": "Academic term",
+    "population": "Applicable group",
+    "cgpa": "CGPA conditions",
+    "minCredits": "Minimum credits",
+    "maxCredits": "Maximum credits",
+    "standing": "Standing",
+    "earnedCredits": "Passed credits",
+    "grade": "Grade",
+    "points": "Grade points",
+    "percentage": "Percentage range",
+    "course": "Course",
+    "courseTitle": "Title",
+    "bylaw": "Bylaw",
+    "passedCredits": "Passed credits needed",
+    "noRules": "No rules to show.",
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "termTypes": {
+      "fall_spring": "Fall or spring",
+      "summer": "Summer"
+    },
+    "populations": {
+      "default": "Default",
+      "past_first_year": "After the first year",
+      "first_semester": "First semester",
+      "graduating": "Graduating students",
+      "credits_remaining_below_minimum": "Remaining credits are below the minimum"
+    },
+    "levels": {
+      "freshman": "Freshman",
+      "sophomore": "Sophomore",
+      "junior": "Junior",
+      "senior": "Senior"
     }
   },
   "planProgress": {

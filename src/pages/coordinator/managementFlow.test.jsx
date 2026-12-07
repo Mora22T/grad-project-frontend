@@ -19,7 +19,6 @@ import { appUsers } from "@/test/mockApi/data/people";
 import { academicTerms, PLANNING_TERM_ID } from "@/test/mockApi/data/reference";
 import { setSessionUser } from "@/test/mockApi/session";
 import { coordinatorRoutes } from "@/routes/coordinatorRoutes";
-import { listStudyPlanBaseline } from "@/services/api/coordinator/studyPlans";
 
 configure({ asyncUtilTimeout: 5000 });
 
@@ -101,19 +100,6 @@ describe("Coordinator management routes", { timeout: 16000 }, () => {
       target: { value: "standing" },
     });
     await screen.findByRole("table", { name: "2025 bylaw · Academic standing" });
-  });
-
-  it("opens a study plan directly and shows the 2025 coverage gap", async () => {
-    const baseline = await listStudyPlanBaseline();
-    open(`/coordinator/study-plans?templateId=${baseline.items[0].id}`);
-    const dialog = await screen.findByRole("dialog");
-    await within(dialog).findAllByText(/Year .+ ·/);
-    fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    fireEvent.change(await screen.findByRole("combobox", { name: "Bylaw" }), {
-      target: { value: "bylaw_2025" },
-    });
-    await screen.findByText("There are no study plan templates for the 2025 bylaw.");
   });
 
   it("filters and inspects the read-only gap registry in Arabic, RTL and dark mode", async () => {
