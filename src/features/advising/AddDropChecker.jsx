@@ -41,10 +41,10 @@ function Pick({ legend, items, picked, onToggle, empty }) {
 
 /**
  * Checks an add/drop against the credit limit. Read only: nothing is saved.
- * `addOptions` are the courses the student could add; `check(body)` calls the API.
- * `queryKey` identifies the student. The drop list is the courses the check itself reports as registered.
+ * `check(body)` calls the API; `queryKey` identifies the student. The check itself lists what is
+ * registered (to drop) and what can be added.
  */
-export function AddDropChecker({ addOptions, check, queryKey }) {
+export function AddDropChecker({ check, queryKey }) {
   const { t } = useTranslation("advising");
   const [add, setAdd] = useState(new Set());
   const [drop, setDrop] = useState(new Set());
@@ -94,7 +94,7 @@ export function AddDropChecker({ addOptions, check, queryKey }) {
           <CardBody>
             <Pick
               legend={t("addDrop.addLegend")}
-              items={addOptions}
+              items={base.data?.addable ?? []}
               picked={add}
               onToggle={(id) => toggle(add, setAdd, id)}
               empty={t("addDrop.noCandidates")}
