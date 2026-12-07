@@ -69,7 +69,7 @@ export default function AddDropRequestsPage() {
               request={r}
               who={
                 <Link className="hover:underline" to={advisorUrl(paths.studentOverview, { studentId: r.student_id })}>
-                  {r.student_name ?? t("requests.student", { id: r.student_id })}
+                  {r.student_name ?? t("requests.student", { id: r.university_id })}
                 </Link>
               }
             >
