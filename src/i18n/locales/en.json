@@ -1651,7 +1651,9 @@
       "track": "Track",
       "english": "English path",
       "math": "Math path"
-    }
+    },
+    "policyTitleReadOnly": "What coordinators can do here",
+    "policyBodyReadOnly": "The same official sheets the admins keep. Coordinators read them to see which courses each student group is expected to take; only admins change a slot."
   },
   "adminTerms": {
     "eyebrow": [
@@ -3125,65 +3127,6 @@
     "retry": "Try again",
     "proposalUnavailable": "This draft reference only shows in mock mode.",
     "loadError": "We couldn't load the bylaw reference. Please try again."
-  },
-  "coordinatorStudyPlanBaseline": {
-    "plansTitle": "Study plan baseline",
-    "plansIntro": "See the official plan sheets, how many students they cover, and the course slots for each semester.",
-    "readOnly": "Read only",
-    "templates": "Templates",
-    "newBylawWithoutSheet": "2025 students with no sheet",
-    "templateCoverage": "Template coverage",
-    "program": "Program",
-    "programNumber": "Program {{id}}",
-    "track": "Track",
-    "sheet": "Sheet name",
-    "englishPath": "English path",
-    "mathPath": "Math path",
-    "termsUsed": "Terms used",
-    "matchedStudents": "Matched students",
-    "partial": "Partial",
-    "noTemplates": "No templates match these filters.",
-    "no2025Templates": "There are no study plan templates for the 2025 bylaw.",
-    "sheetValidation": "Sheet checks",
-    "slots": "Course slots",
-    "credits": "Credits",
-    "unreadableSheet": "We couldn't read some parts of the source sheet.",
-    "noSlots": "No slots are saved for this template.",
-    "studySemester": "Year {{year}} · {{term}}",
-    "chooseCourses": "Courses to choose: {{count}}",
-    "unavailableSlot": "Slot details aren't available",
-    "search": "Search records",
-    "inspect": "Inspect",
-    "clearFilters": "Clear filters",
-    "source": "Source",
-    "bylaws": {
-      "old_cs": "Old CS bylaw",
-      "bylaw_2025": "2025 bylaw"
-    },
-    "bylaw": "Bylaw",
-    "complete": "Complete",
-    "all": "All",
-    "allBylaws": "All bylaws",
-    "status": "Status",
-    "actions": "Actions",
-    "terms": {
-      "fall": "Fall",
-      "spring": "Spring",
-      "summer": "Summer"
-    },
-    "missingTemplates": "Students without a template",
-    "recordNotFound": "We can't find this record.",
-    "retry": "Try again",
-    "proposalUnavailable": "This draft baseline only shows in mock mode.",
-    "loadError": "We couldn't load the study plan baseline. Please try again.",
-    "englishPaths": {
-      "intensive": "Intensive",
-      "english_1": "English 1"
-    },
-    "mathPaths": {
-      "precalculus": "Precalculus",
-      "calculus_1": "Calculus 1"
-    }
   },
   "courseForecastDetails": {
     "courseDetails": "Course Forecast Details: {{code}}",

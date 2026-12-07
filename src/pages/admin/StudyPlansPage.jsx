@@ -32,6 +32,7 @@ import {
   useStudyPlansSummary,
   useUpdateSlot,
 } from "@/features/admin/study-plans/useStudyPlans";
+import { useAuth } from "@/hooks/useAuth";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useListParams } from "@/hooks/useListParams";
 import { useToast } from "@/hooks/useToast";
@@ -47,6 +48,8 @@ const FOCUS_TERMS = [1, 2, 3, 4].flatMap((year) =>
 export default function StudyPlansPage() {
   const { t } = useTranslation(["adminStudyPlans", "common", "pages"]);
   const toast = useToast();
+  // Coordinators see the same sheets as admins but cannot edit them (the API refuses it too).
+  const readOnly = useAuth().user?.role !== "admin";
   const { params, sort, setParam, setSort, setPage } = useListParams({
     bylaw_id: "all",
     track_id: "all",
@@ -429,9 +432,11 @@ export default function StudyPlansPage() {
                 <span className="rounded-md border border-outline-variant px-3 py-1.5 text-label-md font-medium text-primary">
                   {t("detail.creditsTotal", { value: formatNumber(p.credits_total) })}
                 </span>
-                <Button icon="add" size="sm" onClick={() => openCreate(null)}>
-                  {t("detail.addSlot")}
-                </Button>
+                {!readOnly && (
+                  <Button icon="add" size="sm" onClick={() => openCreate(null)}>
+                    {t("detail.addSlot")}
+                  </Button>
+                )}
               </div>
             )}
           </div>
@@ -491,9 +496,9 @@ export default function StudyPlansPage() {
                     <PlanGrid
                       plan={p}
                       year={yearFilter}
-                      onAdd={openCreate}
-                      onEdit={(slot) => setDialog({ mode: "edit", slot })}
-                      onRemove={setRemoving}
+                      onAdd={readOnly ? undefined : openCreate}
+                      onEdit={readOnly ? undefined : (slot) => setDialog({ mode: "edit", slot })}
+                      onRemove={readOnly ? undefined : setRemoving}
                     />
                   </m.div>
                 </AnimatePresence>
@@ -638,11 +643,11 @@ export default function StudyPlansPage() {
         )}
       </Card>
 
-      <Alert tone="policy" icon="info" title={t("policyTitle")}>
-        {t("policyBody")}
+      <Alert tone="policy" icon="info" title={t(readOnly ? "policyTitleReadOnly" : "policyTitle")}>
+        {t(readOnly ? "policyBodyReadOnly" : "policyBody")}
       </Alert>
 
-      <ModalSlot value={p ? dialog : null}>
+      <ModalSlot value={p && !readOnly ? dialog : null}>
         {(dialog, open) => (
           <SlotFormDialog
             key={dialog.slot?.id ?? "new"}
