@@ -16,3 +16,10 @@ export const rulesImportApi = {
   /** POST /rules/credit-limits/import. apply=false only validates and lists the changes. */
   run: (csv, apply) => http.post("/rules/credit-limits/import", { csv, apply }),
 };
+
+/** Add/drop requests, advisor side (backend /advisor/add-drop/requests). */
+export const addDropRequestsApi = {
+  list: (status) => http.get("/advisor/add-drop/requests", { query: status ? { status } : undefined }),
+  decide: (id, decision, note) =>
+    http.post(`/advisor/add-drop/requests/${id}/decision`, { decision, ...(note ? { note } : {}) }),
+};

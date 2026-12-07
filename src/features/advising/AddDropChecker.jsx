@@ -1,7 +1,8 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, Badge, Button, Card, CardBody, CardHeader, EmptyState, Skeleton } from "@/components/ui";
+import { Alert, Badge, Button, Card, CardBody, CardHeader, EmptyState, Field, Skeleton, Textarea } from "@/components/ui";
+import { useToast } from "@/hooks/useToast";
 import { formatNumber } from "@/utils/format";
 
 const MAX = 10;
@@ -40,12 +41,28 @@ function Pick({ legend, items, picked, onToggle, empty }) {
 }
 
 /**
- * Checks an add/drop against the credit limit. Read only: nothing is saved.
+ * Checks an add/drop against the credit limit. The check saves nothing.
  * `check(body)` calls the API; `queryKey` identifies the student. The check itself lists what is
- * registered (to drop) and what can be added.
+ * registered (to drop) and what can be added. With `request` ({ send, queryKey }) an allowed change
+ * can be sent to the advisor, who approves or rejects it (student only).
  */
-export function AddDropChecker({ check, queryKey }) {
+export function AddDropChecker({ check, queryKey, request }) {
   const { t } = useTranslation("advising");
+  const toast = useToast();
+  const client = useQueryClient();
+  const [note, setNote] = useState("");
+  const send = useMutation({
+    mutationFn: (body) => request.send(body),
+    onSuccess: () => {
+      toast.success(t("requests.sent"));
+      client.invalidateQueries({ queryKey: request.queryKey });
+      setAdd(new Set());
+      setDrop(new Set());
+      setNote("");
+      mutation.reset();
+    },
+    onError: (e) => toast.error(e.message),
+  });
   const [add, setAdd] = useState(new Set());
   const [drop, setDrop] = useState(new Set());
   const [error, setError] = useState(null);
@@ -75,7 +92,7 @@ export function AddDropChecker({ check, queryKey }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <Alert tone="policy">{t("addDrop.readOnly")}</Alert>
+      <Alert tone="policy">{request ? t("addDrop.requestInfo") : t("addDrop.readOnly")}</Alert>
       <div className="grid gap-5 lg:grid-cols-2">
         <Card className="min-w-0">
           <CardHeader title={t("addDrop.dropTitle")} />
@@ -149,6 +166,22 @@ export function AddDropChecker({ check, queryKey }) {
                   </li>
                 ))}
               </ul>
+            )}
+            {request && result.allowed !== false && (add.size > 0 || drop.size > 0) && (
+              <div className="flex flex-col gap-3 border-t border-outline-variant/70 pt-4">
+                <Field label={t("requests.noteLabel")}>
+                  {(field) => <Textarea {...field} rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />}
+                </Field>
+                <div>
+                  <Button
+                    icon="send"
+                    loading={send.isPending}
+                    onClick={() => send.mutate({ add: [...add], drop: [...drop], ...(note.trim() ? { note: note.trim() } : {}) })}
+                  >
+                    {t("requests.send")}
+                  </Button>
+                </div>
+              </div>
             )}
             {result.warnings.length > 0 && (
               <ul className="flex flex-col gap-1 text-body-sm text-on-surface-variant">

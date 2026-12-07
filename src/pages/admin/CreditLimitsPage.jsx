@@ -37,12 +37,14 @@ import { useListParams } from "@/hooks/useListParams";
 import { useToast } from "@/hooks/useToast";
 import { ModalSlot } from "@/motion/ModalSlot";
 import { PATHS } from "@/routes/paths";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/utils/cn";
 import { formatNumber } from "@/utils/format";
 
 export default function CreditLimitsPage() {
   const { t } = useTranslation(["adminCreditLimits", "common", "pages"]);
   const toast = useToast();
+  const isAdmin = useAuth().user?.role === "admin";
   const { params, setParam } = useListParams({ bylaw: "" });
 
   const summary = useCreditLimitsSummary();
@@ -275,7 +277,7 @@ export default function CreditLimitsPage() {
         description={t("description")}
         actions={
           <div className="flex flex-wrap gap-2">
-          <Button as={Link} variant="secondary" icon="upload_file" to={PATHS.admin.creditLimitsImport}>
+          <Button as={Link} variant="secondary" icon="upload_file" to={isAdmin ? PATHS.admin.creditLimitsImport : PATHS.coordinator.rulesImport}>
             {t("advising:rulesImport.link")}
           </Button>
           <Button
@@ -391,7 +393,7 @@ export default function CreditLimitsPage() {
           tone="warning"
           title={t("gapAlert.title")}
           actions={
-            <Button as={Link} to={PATHS.admin.dataGaps} variant="secondary" size="sm">
+            <Button as={Link} to={isAdmin ? PATHS.admin.dataGaps : PATHS.coordinator.dataGaps} variant="secondary" size="sm">
               {t("gapAlert.open")}
             </Button>
           }
@@ -529,13 +531,15 @@ export default function CreditLimitsPage() {
             <span className="text-label-sm font-medium text-on-surface-variant">
               {t("authority.footer")}
             </span>
-            <Link
-              to={PATHS.admin.bylaws}
-              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-            >
-              {t("authority.link")}
-              <Icon name="arrow_forward" size={16} flipRtl />
-            </Link>
+            {isAdmin && (
+              <Link
+                to={PATHS.admin.bylaws}
+                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+              >
+                {t("authority.link")}
+                <Icon name="arrow_forward" size={16} flipRtl />
+              </Link>
+            )}
           </div>
         </Card>
       </div>

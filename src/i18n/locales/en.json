@@ -3824,7 +3824,8 @@
     "profile": "Profile",
     "advisorAssignments": "Advisor assignments",
     "myPlan": "My study plan",
-    "messages": "Messages"
+    "messages": "Messages",
+    "addDropRequests": "Add/drop requests"
   },
   "notifications": {
     "title": "Notifications",
@@ -4999,7 +5000,7 @@
     "addDrop": {
       "eyebrow": "Add/drop",
       "title": "Add/drop check",
-      "description": "See whether adding or dropping courses keeps your credit load inside your limit. This only checks: nothing is changed or requested.",
+      "description": "See whether adding or dropping courses keeps your credit load inside your limit. If it does, you can send the change to your advisor, who approves or rejects it.",
       "advisorDescription": "Check an add/drop for this student against their credit limit. This only checks: nothing is changed.",
       "failed": "The check could not run",
       "noTermTitle": "No registration term",
@@ -5035,14 +5036,15 @@
       "warning": {
         "REQUISITES_UNRESOLVED": "Some requisites could not be decided from the data.",
         "CREDIT_LIMIT_UNKNOWN": "No credit limit is stated for this case."
-      }
+      },
+      "requestInfo": "The check saves nothing. A change that passes can be sent to your advisor. Approval is a record: registration itself is still done in the university system."
     },
     "customPlan": {
       "eyebrow": "Custom plan",
       "title": "My custom plan",
-      "description": "The terms you have left, planned course by course inside your credit limit. It is computed from your record and is not saved.",
+      "description": "The terms you have left, planned course by course inside your credit limit. Your advisor can save a plan for you; it shows first when there is one.",
       "advisorTitle": "Custom plan",
-      "advisorDescription": "The student's remaining terms, computed from their record and the credit limit. Read only and not saved.",
+      "advisorDescription": "The student's remaining terms, computed from their record and the credit limit. Save the proposal as the student's plan, then change it as needed.",
       "noSheetTitle": "No plan sheet",
       "noSheetBody": "This student has no study plan sheet, so no plan can be computed.",
       "term": "{{season}} {{year}}",
@@ -5082,7 +5084,7 @@
         "sheetSeason": "A course is planned only in the season of its official sheet term.",
         "noAllowance": "No graduating allowance above the normal cap."
       },
-      "notSaved": "This is a prediction under these assumptions, not a promise."
+      "notSaved": "This is a prediction under these assumptions, not a promise. The proposal changes when the record changes; a saved plan does not."
     },
     "rulesImport": {
       "link": "Import rules (CSV)",
@@ -5131,6 +5133,57 @@
         "coordinator": "Coordinator",
         "admin": "Admin"
       }
+    },
+    "savedPlan": {
+      "title": "Saved plan",
+      "proposalTitle": "Current proposal from the record",
+      "source": {
+        "engine": "Saved from the proposal",
+        "advisor": "Edited by the advisor"
+      },
+      "last": "Last term: {{term}}",
+      "credits": "{{credits}} credits",
+      "studentInfo": "Your advisor saved this plan for you.",
+      "editInfo": "Move a course to another term of the plan, or take it out, then save. Credit limits are not enforced on your edits: check the load of each term yourself.",
+      "moveTo": "Move to term",
+      "remove": "Take out of the plan",
+      "emptyTerm": "Nothing planned.",
+      "saveChanges": "Save changes",
+      "saved": "Plan saved.",
+      "delete": "Delete the saved plan",
+      "deleteTitle": "Delete the saved plan?",
+      "deleteBody": "The student will see the computed proposal again. The saved plan cannot be restored.",
+      "saveProposal": "Save as the student's plan",
+      "replaceWithProposal": "Replace with the current proposal"
+    },
+    "requests": {
+      "eyebrow": "Add/drop",
+      "advisorTitle": "Add/drop requests",
+      "advisorDescription": "Requests from your assigned students. Approve or reject each one; the credit limit is checked again when you approve.",
+      "filter": "Filter requests by state",
+      "status": {
+        "pending": "Open",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "emptyTitle": "No requests here",
+      "emptyBody": "Nothing matches this state.",
+      "mineTitle": "My requests",
+      "term": "{{season}} {{year}}",
+      "student": "Student {{id}}",
+      "drop": "To drop",
+      "add": "To add",
+      "credits": "{{before}} credits now, {{after}} after, limit {{limit}}",
+      "studentNote": "Student's note",
+      "decisionNote": "Advisor's note",
+      "noteLabel": "Note for your advisor (optional)",
+      "send": "Send to my advisor",
+      "sent": "Request sent to your advisor.",
+      "cancel": "Cancel the request",
+      "approve": "Approve",
+      "reject": "Reject",
+      "recordOnly": "Approval is a record in this system. The registration change itself is still made in the university system."
     }
   }
 }

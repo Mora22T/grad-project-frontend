@@ -65,4 +65,17 @@ export const advisorStudentsApi = {
   /** GET /advisor/students/:studentId/expected-graduation. */
   expectedGraduation: (studentId) =>
     http.get(`/advisor/students/${encodeURIComponent(studentId)}/expected-graduation`),
+
+  /** GET /advisor/students/:studentId/saved-plan: the saved plan or { saved: false }. */
+  savedPlan: (studentId) => http.get(`/advisor/students/${encodeURIComponent(studentId)}/saved-plan`),
+
+  /** POST: store the engine's current proposal as the student's plan. */
+  saveEnginePlan: (studentId) => http.post(`/advisor/students/${encodeURIComponent(studentId)}/saved-plan`),
+
+  /** PUT { terms: [{ academic_year, term_type, courses: [{ course_id }] }] }: replace the plan. */
+  replaceSavedPlan: (studentId, terms) =>
+    http.put(`/advisor/students/${encodeURIComponent(studentId)}/saved-plan`, { terms }),
+
+  /** DELETE: remove the saved plan. */
+  deleteSavedPlan: (studentId) => http.delete(`/advisor/students/${encodeURIComponent(studentId)}/saved-plan`),
 };

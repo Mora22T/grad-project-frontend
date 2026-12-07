@@ -76,6 +76,18 @@ export const studentApi = {
   /** POST /student/add-drop/check: read-only check of an add/drop against the credit limit. */
   addDropCheck: (body) => http.post("/student/add-drop/check", body),
 
+  /** GET /student/add-drop/requests: this student's requests, newest first. */
+  addDropRequests: () => http.get("/student/add-drop/requests"),
+
+  /** POST /student/add-drop/requests { add, drop, note? }: ask the advisor. 409 ADD_DROP_NOT_ALLOWED / ADD_DROP_PENDING. */
+  requestAddDrop: (body) => http.post("/student/add-drop/requests", body),
+
+  /** POST /student/add-drop/requests/:id/cancel. */
+  cancelAddDrop: (id) => http.post(`/student/add-drop/requests/${id}/cancel`),
+
+  /** GET /student/saved-plan: the plan the advisor saved, or { saved: false }. */
+  savedPlan: () => http.get("/student/saved-plan"),
+
   /** GET /student/custom-plan: the computed term-by-term plan with its projected last term. */
   customPlan: () => http.get("/student/custom-plan"),
 };
