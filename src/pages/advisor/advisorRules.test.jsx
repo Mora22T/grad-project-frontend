@@ -38,5 +38,5 @@ it("shows the five rule sections, read only, with add/drop marked as not defined
   fireEvent.click(screen.getByRole("tab", { name: "Grades" }));
   await screen.findByRole("table", { name: "2025 bylaw · Grade scale" });
   fireEvent.click(screen.getByRole("tab", { name: "Add / drop" }));
-  await screen.findByText("No add/drop rule is saved yet");
+  await screen.findByText("Add/drop follows the credit limit");
 });
