@@ -31,7 +31,7 @@ export function Alert({ tone = "info", icon, title, actions, className, children
       )}
     >
       <Icon name={icon ?? style.icon} size={20} className="mt-0.5" />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 break-words">
         {title && <p className="font-medium">{title}</p>}
         {children && <div className={cn(title && "mt-0.5", "opacity-90")}>{children}</div>}
       </div>

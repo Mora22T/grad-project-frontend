@@ -144,7 +144,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="grid items-start gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <GapCategoryMeters query={dashboard}>
                 <Alert tone="info" icon="verified_user">
                   {t("policy")}
