@@ -56,7 +56,9 @@ export function AuthProvider({ children }) {
   // The 401 page clears the user itself once it is on screen (clearSession below). Cleared
   // earlier, the signed-in page still on screen during the route change would send the
   // user to the login page instead.
+  const signingOut = useRef(false);
   const endSession = () => {
+    if (signingOut.current) return; // our own sign-out revokes the session: not an expiry
     if (!queryClient.getQueryData(SESSION_QUERY_KEY)) return;
     const { pathname, search } = locationRef.current;
     if (pathname === PATHS.sessionExpired) return; // several 401s at once
@@ -132,6 +134,7 @@ export function AuthProvider({ children }) {
   // the landing page and everything this browser kept about them is removed.
   // The local cleanup runs even if the server cannot be reached.
   const signOut = useCallback(async () => {
+    signingOut.current = true;
     try {
       await authApi.logout();
     } catch {
@@ -146,6 +149,7 @@ export function AuthProvider({ children }) {
     queryClient.cancelQueries();
     await navigate(PATHS.landing, { replace: true });
     clearUserData(queryClient);
+    signingOut.current = false;
   }, [navigate, queryClient]);
 
   // Any other request that comes back 401 mid-session means the same thing.
