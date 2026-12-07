@@ -45,14 +45,17 @@ export default [
   {
     method: "POST",
     path: "/auth/student-login",
-    // Mirrors POST /api/auth/student-login: the ID alone; the first sign-in creates the account.
+    // Mirrors POST /api/auth/student-login: ID plus the shared student password; the first sign-in creates the account.
     handler: ({ body }) => {
+      if (body?.password !== MOCK_PASSWORD) {
+        throw mockError(401, "INVALID_CREDENTIALS", "University ID or password is wrong.");
+      }
       const id = String(body?.university_id ?? "")
         .trim()
         .toUpperCase();
       const student = students.find((row) => row.university_id.toUpperCase() === id);
       if (!student) {
-        throw mockError(401, "INVALID_CREDENTIALS", "This university ID is not recognised.");
+        throw mockError(401, "INVALID_CREDENTIALS", "University ID or password is wrong.");
       }
       let user = appUsers.find((row) => row.student_id === student.id);
       if (!user) {

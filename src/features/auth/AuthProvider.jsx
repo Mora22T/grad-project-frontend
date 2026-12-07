@@ -122,7 +122,8 @@ export function AuthProvider({ children }) {
     [startSession],
   );
   const signInWithUniversityId = useCallback(
-    (universityId) => startSession(() => authApi.studentLogin(universityId)),
+    (universityId, password) =>
+      startSession(() => authApi.studentLogin({ universityId, password })),
     [startSession],
   );
   const signUpAdvisor = useCallback(
