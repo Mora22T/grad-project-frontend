@@ -49,7 +49,7 @@ export function AddDropChecker({ check, queryKey }) {
   const [add, setAdd] = useState(new Set());
   const [drop, setDrop] = useState(new Set());
   const [error, setError] = useState(null);
-  const mutation = useMutation({ mutationFn: check, onError: setError, onMutate: () => setError(null) });
+  const mutation = useMutation({ mutationFn: (body) => check(body), onError: setError, onMutate: () => setError(null) });
   const run = (nextAdd, nextDrop) =>
     mutation.mutate({ add: [...nextAdd], drop: [...nextDrop] });
   // The "no change" check also tells which courses are registered now.
