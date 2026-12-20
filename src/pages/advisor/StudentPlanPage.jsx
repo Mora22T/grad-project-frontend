@@ -5,6 +5,7 @@ import { Button, ErrorState, PageHeader, Skeleton } from "@/components/ui";
 import { PlanProgressView } from "@/features/plan-progress/PlanProgressView";
 import { advisorStudentsApi } from "@/services/api/advisor/students";
 import { advisorUrl, paths } from "./advisorData";
+import { StudentPlanTimeline } from "./StudentPlanTimeline";
 
 export default function StudentPlanPage() {
   const { t } = useTranslation("planProgress");
@@ -12,6 +13,10 @@ export default function StudentPlanPage() {
   const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["advisor", "student-plan", studentId],
     queryFn: () => advisorStudentsApi.plan(studentId),
+  });
+  const record = useQuery({
+    queryKey: ["advisor", "student", studentId],
+    queryFn: () => advisorStudentsApi.get(studentId),
   });
   return (
     <div className="flex flex-col gap-6">
@@ -35,7 +40,14 @@ export default function StudentPlanPage() {
       ) : isError ? (
         <ErrorState error={error} onRetry={refetch} />
       ) : (
-        <PlanProgressView plan={data} />
+        <PlanProgressView
+          plan={data}
+          actual={
+            record.data?.transcript ? (
+              <StudentPlanTimeline plan={data} transcript={record.data.transcript} />
+            ) : null
+          }
+        />
       )}
     </div>
   );

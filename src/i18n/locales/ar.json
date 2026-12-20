@@ -2335,7 +2335,7 @@
       "simple_count": "عدّ بسيط"
     },
     "assigned": "طلابك",
-    "degreeCredits": "{{count}} ساعة للتخرج",
+    "degreeCredits": "ساعات الدرجة",
     "adviseeProgress": "تقدّم طلابك نحو التخرج",
     "progressHint": "الساعات التي نجح فيها الطالب من ساعات التخرج",
     "degreeProgress": "التقدّم نحو التخرج",
@@ -2449,7 +2449,23 @@
     "targetTerm": "الفصل المستهدف",
     "titleWithCredits": "{{title}} ({{count}} ساعات)",
     "weeklyHoursValue": "{{component}} ({{count}} ساعة/أسبوع)",
-    "studyPlan": "الخطة الدراسية"
+    "studyPlan": "الخطة الدراسية",
+    "termCredits": "{{attempted}} ساعة مسجلة · {{passed}} ناجحة",
+    "creditsTaken": "الساعات المسجلة",
+    "creditsPassed": "الساعات الناجحة",
+    "expectedGrad": {
+      "button": "التخرج المتوقع",
+      "title": "التخرج المتوقع",
+      "note": "تقدير من الساعات المتبقية ووتيرة الطالب حتى الآن. ليس قاعدة في اللائحة، ولا يشمل الفصل الصيفي.",
+      "remaining": "الساعات المتبقية",
+      "pace": "الساعات الناجحة لكل فصل",
+      "termsLeft": "فصول الخريف والربيع المتبقية",
+      "unknown": "لا توجد ساعات ناجحة كافية للتقدير بعد."
+    },
+    "exportTranscript": "تصدير السجل الأكاديمي",
+    "totalAttempted": "إجمالي الساعات المسجلة",
+    "totalPassed": "إجمالي الساعات الناجحة",
+    "cumulativeGpa": "المعدل التراكمي"
   },
   "advisorAssignments": {
     "title": "إسناد المرشدين",
@@ -4540,6 +4556,29 @@
       "title": "تنبيه المتطلبات السابقة",
       "unavailableDescription": "لا توجد تنبيهات للمتطلبات السابقة في سجلك الآن.",
       "viewDegreeTree": "عرض شجرة المواد"
+    },
+    "transcript": {
+      "title": "السجل الأكاديمي",
+      "export": "تصدير السجل",
+      "empty": "لا توجد مواد مسجلة بعد.",
+      "termCredits": "{{attempted}} ساعة مسجلة · {{passed}} ناجحة",
+      "termGpa": "المعدل {{value}}",
+      "attempted": "الساعات المسجلة",
+      "passed": "الساعات الناجحة",
+      "gpa": "المعدل",
+      "totalAttempted": "إجمالي الساعات المسجلة",
+      "totalPassed": "إجمالي الساعات الناجحة",
+      "degreeCredits": "ساعات الدرجة",
+      "csv": {
+        "term": "الفصل"
+      },
+      "status": {
+        "passed": "ناجح",
+        "failed": "راسب",
+        "withdrawn": "منسحب",
+        "unresolved": "بدون درجة",
+        "active": "مسجل"
+      }
     }
   },
   "studentCourses": {
@@ -5173,11 +5212,33 @@
     "taken": "المدروس: {{list}}",
     "attempts": "المحاولات: {{value}}",
     "grade": "التقدير {{letter}}",
-    "poolDone": "مجموعة الاختيارية مكتملة",
+    "poolDone": "{{done}} من {{need}} مختارة",
     "noSheetTitle": "لا توجد ورقة خطة لهذا الطالب",
     "noSheetBody": "لا توجد أوراق خطة لبرنامج هذا الطالب، فلا توجد خطة لعرضها.",
     "notAssigned": "الخطة غير متاحة",
-    "backToStudent": "العودة إلى الطالب"
+    "backToStudent": "العودة إلى الطالب",
+    "views": {
+      "label": "عرض الخطة",
+      "actual": "ما تمت دراسته",
+      "sheet": "ورقة الخطة"
+    },
+    "credits": "{{value}} ساعة",
+    "offPlan": "خارج الخطة",
+    "plannedAt": "المخطط: السنة {{year}} {{term}}",
+    "termSummary": "{{n}} مقررات · {{credits}} ساعة",
+    "notTakenTitle": "لم يُسجل بعد",
+    "notTakenHint": "مقررات الخطة التي لم يسجل فيها الطالب بعد.",
+    "nothingMissing": "تم تسجيل كل مقررات الخطة.",
+    "sheetLabel": "ورقة الخطة",
+    "sheetUnknown": "غير محددة",
+    "todo": {
+      "title": "ما على المرشد فعله",
+      "none": "لا شيء ينتظر في هذه الخطة.",
+      "retake": "{{n}} راسب أو منسحب منها: خطط لإعادتها",
+      "registered": "{{n}} مسجلة الآن: راجع النتيجة عند صدور الدرجات",
+      "next": "التالي في الورقة، السنة {{year}} {{term}}: {{n}} غير مسجلة ({{codes}})",
+      "titleStudent": "ما التالي"
+    }
   },
   "advising": {
     "customPlanLink": "الخطة المخصصة",
