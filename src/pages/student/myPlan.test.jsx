@@ -1,12 +1,33 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
 import "@/i18n";
 import MyPlanPage from "@/pages/student/MyPlanPage";
 
-const mocks = vi.hoisted(() => ({ plan: vi.fn() }));
-vi.mock("@/services/api/student/student", () => ({ studentApi: { plan: mocks.plan } }));
+const mocks = vi.hoisted(() => ({ plan: vi.fn(), academicData: vi.fn() }));
+vi.mock("@/services/api/student/student", () => ({
+  studentApi: { plan: mocks.plan, academicData: mocks.academicData },
+}));
+
+const taken = (id, code, state, letter) => ({
+  enrollment_id: id,
+  course_id: id,
+  code,
+  title: `${code} title`,
+  credits: 3,
+  attempt_state: state,
+  letter,
+});
+// The student route nests the term; the page flattens it for the timeline.
+const academicData = {
+  terms: [
+    {
+      term: { id: 1, academic_year: 2023, term_type: "fall" },
+      courses: [taken(1, "CSCI 101", "passed", "A"), taken(5, "ARTS 201", "passed", "B")],
+    },
+  ],
+};
 
 const slot = (id, position, code, status, letter = null) => ({
   id,
@@ -62,12 +83,24 @@ function renderPage() {
 describe("student plan view", () => {
   it("marks each slot with passed, registered, failed or not taken", async () => {
     mocks.plan.mockResolvedValue(plan);
+    mocks.academicData.mockResolvedValue(academicData);
     renderPage();
     expect(await screen.findByText("CSCI 101")).toBeTruthy();
     expect(screen.getByText(/Passed · A/)).toBeTruthy();
     expect(screen.getByText("Registered")).toBeTruthy();
     expect(screen.getByText(/Failed · F/)).toBeTruthy();
     expect(screen.getAllByText(/Not taken/).length).toBeGreaterThan(0);
+  });
+
+  it("shows what the student really took next to the plan sheet", async () => {
+    mocks.plan.mockResolvedValue(plan);
+    mocks.academicData.mockResolvedValue(academicData);
+    renderPage();
+    expect(await screen.findByText("ENGL 101")).toBeTruthy(); // the plan sheet comes first
+    expect(screen.queryByText("ARTS 201")).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: "What was taken" }));
+    expect(await screen.findByText("ARTS 201")).toBeTruthy(); // taken, not on the sheet
+    expect(screen.getAllByText("Not on plan").length).toBeGreaterThan(0);
   });
 
   it("says so when the student has no plan sheet", async () => {

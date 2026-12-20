@@ -5160,6 +5160,9 @@
     "notTakenTitle": "Not enrolled yet",
     "notTakenHint": "Plan courses the student has not enrolled in yet.",
     "nothingMissing": "Every plan course has been taken.",
+    "via": "via {{code}}",
+    "unmatchedTitle": "Passed, not counted toward a slot",
+    "unmatchedHint": "These passed courses fill no slot of the plan sheet. They still count toward your total credits.",
     "sheetLabel": "Plan sheet",
     "sheetUnknown": "Not set",
     "todo": {
@@ -5260,8 +5263,14 @@
         "cgpaFixed": "CGPA stays at its current value.",
         "noSummer": "No summer terms are used.",
         "sheetSeason": "A course is planned only in the season of its official sheet term.",
-        "noAllowance": "No graduating allowance above the normal cap."
+        "noAllowance": "No graduating allowance above the normal cap.",
+        "seasonHistory": "A course is planned in its sheet season or in any season where past terms show it ran.",
+        "summerFinish": "A summer term is used only when it finishes the plan, with the graduating cap of the limits table; it may not be offered.",
+        "categorySlots": "A category slot (for example HUMA 103) is filled by a passed course of its accepted list, each course once."
       },
+      "ifOffered": "If offered",
+      "creditsBelowTitle": "Credits are still short",
+      "creditsBelowBody": "Every plan slot is covered, but {{missing}} credits are still missing from the {{total}} the bylaw requires. Free electives are needed.",
       "notSaved": "This is a prediction under these assumptions, not a promise. The proposal changes when the record changes; a saved plan does not."
     },
     "rulesImport": {

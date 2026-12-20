@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useTranslation } from "react-i18next";
 import { Badge, Card, EmptyState, Icon, StatCard, Tabs } from "@/components/ui";
 import { PlanGrid } from "@/features/admin/study-plans/PlanGrid";
+import { DURATION, EASE } from "@/motion/tokens";
 import { PROGRESS_TONE } from "./tones";
 import { formatNumber } from "@/utils/format";
 
@@ -91,17 +94,18 @@ function SheetSummary({ plan, forAdvisor }) {
 /**
  * The student's plan sheet with progress on every slot. The grid is the admin Study plans grid;
  * the data comes from GET /student/plan or GET /advisor/students/:id/plan.
+ * With `actual` (what the student really took) the page offers both views behind tabs.
  */
-export function PlanProgressView({ plan, actual = null }) {
+export function PlanProgressView({ plan, actual = null, forAdvisor = false, startWith = "actual" }) {
   const { t } = useTranslation("planProgress");
-  const [view, setView] = useState("actual");
+  const [view, setView] = useState(startWith);
   if (!plan.has_template) {
     return <EmptyState icon="grid_off" title={t("noSheetTitle")} description={t("noSheetBody")} />;
   }
   const { counts } = plan;
   return (
     <div className="flex flex-col gap-5">
-      <SheetSummary plan={plan} forAdvisor={Boolean(actual)} />
+      <SheetSummary plan={plan} forAdvisor={forAdvisor} />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label={t("stats.credits")}
@@ -140,12 +144,38 @@ export function PlanProgressView({ plan, actual = null }) {
             items={[
               { value: "actual", label: t("views.actual") },
               { value: "sheet", label: t("views.sheet") },
-            ]}
+            ].sort((a) => (a.value === startWith ? -1 : 1))}
           />
-          {view === "actual" ? actual : <PlanGrid plan={plan} />}
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={view}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: DURATION.small, ease: EASE.out }}
+            >
+              {view === "actual" ? actual : <PlanGrid plan={plan} />}
+            </m.div>
+          </AnimatePresence>
         </>
       ) : (
         <PlanGrid plan={plan} />
+      )}
+      {plan.unmatched_passed?.length > 0 && (
+        <Card className="flex flex-col gap-2 p-5">
+          <h2 className="text-headline-sm font-medium">{t("unmatchedTitle")}</h2>
+          <p className="text-body-sm text-on-surface-variant">{t("unmatchedHint")}</p>
+          <ul className="flex flex-wrap gap-2">
+            {plan.unmatched_passed.map((c) => (
+              <li key={c.course_id}>
+                <Badge tone="neutral">
+                  <bdi>{c.code}</bdi> · {formatNumber(c.credits)}
+                  {c.letter ? ` · ${c.letter}` : ""}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </Card>
       )}
     </div>
   );
