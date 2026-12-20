@@ -24,3 +24,13 @@ describe("parseMethodLabel", () => {
     expect(parseMethodLabel(null)).toMatchObject({ method: null, code: null });
   });
 });
+
+describe("courseMark", () => {
+  it("reads the per-course note of a prediction run", async () => {
+    const { courseMark } = await import("./forecastLabels");
+    expect(courseMark("prediction v5; marked offered: CSCI 465; coordinator estimate 56; code abc")).toBe("estimate");
+    expect(courseMark("prediction v5; marked offered: CSCI 465; marked offered, no estimate (low confidence); code abc")).toBe("low");
+    expect(courseMark("prediction v5; marked offered: CSCI 465; code abc")).toBeNull();
+    expect(courseMark(null)).toBeNull();
+  });
+});

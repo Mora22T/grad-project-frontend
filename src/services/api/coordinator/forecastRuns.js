@@ -29,6 +29,7 @@ export function createForecastRun({
   includeOutsidePrerequisites = true,
   includeAboveCapExceptions = true,
   offeredCourseIds = [],
+  offeredEstimates = [],
 }) {
   return http.post("/forecast-runs", {
     targetTermId,
@@ -37,6 +38,7 @@ export function createForecastRun({
     includeOutsidePrerequisites,
     includeAboveCapExceptions,
     offeredCourseIds,
+    offeredEstimates,
   });
 }
 

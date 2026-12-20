@@ -33,7 +33,7 @@ import {
   downloadForecastCsv,
   forecastUrl,
 } from "./forecastData";
-import { parseMethodLabel, termName } from "./forecastLabels";
+import { courseMark, parseMethodLabel, termName } from "./forecastLabels";
 
 // Where the registration data stops, and what was added by hand for later starters (a run for a later term).
 function IntakeNotice({ run, t, label }) {
@@ -343,6 +343,8 @@ function CourseTable({ rows, route }) {
             {row.course_code}
           </Link>
           <span className="text-body-sm text-on-surface-variant">{row.course_title}</span>
+          {courseMark(row.source_reference) === "estimate" && <Badge tone="info" className="mt-1 w-fit">{t("table.estimate")}</Badge>}
+          {courseMark(row.source_reference) === "low" && <Badge tone="warning" className="mt-1 w-fit" title={t("table.lowConfidenceTip")}>{t("table.lowConfidence")}</Badge>}
         </div>
       ),
     },

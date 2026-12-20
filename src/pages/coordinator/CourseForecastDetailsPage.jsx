@@ -17,7 +17,7 @@ import { PATHS } from "@/routes/paths";
 import { getRunCourse, listRunCourses } from "@/services/api/coordinator/forecastRuns";
 import { formatNumber } from "@/utils/format";
 import { ForecastState, RunFields } from "./ForecastControls";
-import { termName } from "./forecastLabels";
+import { courseMark, termName } from "./forecastLabels";
 import {
   allPages,
   COMPONENTS,
@@ -225,6 +225,8 @@ export default function CourseForecastDetailsPage() {
           />
         )}
       </div>
+      {courseMark(course.source_reference) === "estimate" && <Alert tone="info">{t("markEstimate")}</Alert>}
+      {courseMark(course.source_reference) === "low" && <Alert tone="warning">{t("markLow")}</Alert>}
       <SourcesCard source={course.demand_by_source} total={Number(course.predicted_headcount)} t={t} />
       <Card className="min-w-0">
         <CardHeader title={t("ruleEvidence")} subtitle={course.source_reference} />
@@ -295,6 +297,7 @@ const SOURCE_ORDER = [
   "elective_box",
   "other_courses",
   "new_intake",
+  "coordinator_estimate",
 ];
 
 // Seats of the forecast by kind of student (stored with each prediction run; null for the older rules runs).
