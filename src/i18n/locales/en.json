@@ -4780,7 +4780,8 @@
       "myCourses": "My courses",
       "myCoursesDesc": "Your remaining plan courses and their eligibility.",
       "expectedOfferings": "Expected offerings",
-      "expectedOfferingsDesc": "Offering decisions for next term."
+      "expectedOfferingsDesc": "Offering decisions for next term.",
+      "expectedGraduation": "Expected graduation"
     },
     "error": {
       "title": "We couldn't load your dashboard",

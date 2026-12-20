@@ -4850,7 +4850,8 @@
       "myCourses": "موادي",
       "myCoursesDesc": "موادك المتبقية في الخطة وهل يمكنك أخذها.",
       "expectedOfferings": "المواد المتوقع طرحها",
-      "expectedOfferingsDesc": "قرارات المنسق للفصل القادم."
+      "expectedOfferingsDesc": "قرارات المنسق للفصل القادم.",
+      "expectedGraduation": "التخرج المتوقع"
     },
     "error": {
       "title": "لم نستطع تحميل لوحتك",
