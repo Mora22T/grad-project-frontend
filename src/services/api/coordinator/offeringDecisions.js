@@ -27,10 +27,11 @@ export function listOfferingDecisions({ termId, q, bylaw_code, course_id, sort, 
 
 /**
  * PUT /offering-decisions (contract). Upserts the decision for one course and term.
- * The current team contract identifies the record by course and term.
+ * The record is identified by course and term. offering_forecast_id is the forecast row of the run the
+ * coordinator is viewing; without it the backend uses the newest usable row.
  * @param {{ course_id: number, academic_term_id: number,
  *   lecture_open: boolean|null, tutorial_open: boolean|null, lab_open: boolean|null,
- *   decision_notes?: string }} decision Flags are null for components the course lacks.
+ *   decision_notes?: string, offering_forecast_id?: number }} decision Flags are null for components the course lacks.
  *   decision_notes is required when the opening differs from the implied counts (400
  *   `required_when_differs`).
  * @returns {Promise<object>} The saved decision row (same shape as a list item).
@@ -42,10 +43,12 @@ export function saveOfferingDecision({
   tutorial_open,
   lab_open,
   decision_notes,
+  offering_forecast_id,
 }) {
   return http.put("/offering-decisions", {
     course_id,
     academic_term_id,
+    ...(offering_forecast_id && { offering_forecast_id }),
     lecture_open,
     tutorial_open,
     lab_open,
