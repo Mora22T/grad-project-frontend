@@ -42,6 +42,7 @@ export default function StudentPlanPage() {
       ) : (
         <PlanProgressView
           plan={data}
+          forAdvisor
           actual={
             record.data?.transcript ? (
               <StudentPlanTimeline plan={data} transcript={record.data.transcript} />

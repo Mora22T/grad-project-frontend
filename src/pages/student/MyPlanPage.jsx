@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Button, ErrorState, PageHeader, Skeleton } from "@/components/ui";
 import { PlanProgressView } from "@/features/plan-progress/PlanProgressView";
+import { StudentPlanTimeline } from "@/pages/advisor/StudentPlanTimeline";
 import { PATHS } from "@/routes/paths";
 import { studentApi } from "@/services/api/student/student";
 
@@ -12,6 +13,9 @@ export default function MyPlanPage() {
     queryKey: ["student", "plan"],
     queryFn: studentApi.plan,
   });
+  const record = useQuery({ queryKey: ["student", "academic-data"], queryFn: studentApi.academicData });
+  // The advisor's timeline reads the transcript as a flat list of terms; the student route nests the term.
+  const transcript = record.data?.terms?.map(({ term, courses }) => ({ ...term, courses }));
   return (
     <div className="flex flex-col gap-6">
       <PageHeader eyebrow={[t("eyebrow")]} title={t("title")} description={t("description")}
@@ -31,7 +35,17 @@ export default function MyPlanPage() {
       ) : isError ? (
         <ErrorState error={error} onRetry={refetch} />
       ) : (
-        <PlanProgressView plan={data} />
+        <PlanProgressView
+          plan={data}
+          startWith="sheet"
+          actual={
+            transcript ? (
+              <StudentPlanTimeline plan={data} transcript={transcript} />
+            ) : record.isLoading ? (
+              <Skeleton className="h-64 w-full" />
+            ) : null
+          }
+        />
       )}
     </div>
   );
