@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
 import i18n from "@/i18n";
@@ -52,6 +52,8 @@ const academicRecord = () => ({
   terms: [
     {
       term: { term_type: "fall", academic_year: 2025 },
+      credits_attempted: 3,
+      credits_passed: 3,
       courses: [
         {
           code: "CS101",
@@ -65,6 +67,8 @@ const academicRecord = () => ({
     },
     {
       term: { term_type: "spring", academic_year: 2026 },
+      credits_attempted: 3,
+      credits_passed: 3,
       courses: [
         {
           code: "CS201",
@@ -240,11 +244,9 @@ describe("student academic integration", () => {
     expect(screen.getByText("Algorithms")).toBeTruthy();
     expect(screen.getByText("Fall 2025")).toBeTruthy();
     expect(screen.getAllByText("Spring 2026").length).toBeGreaterThan(0);
-    expect(
-      within(screen.getByRole("heading", { name: "Completed courses" }).parentElement).queryByText(
-        "Fall 2025",
-      ),
-    ).toBeNull();
+    expect(screen.getByRole("heading", { name: "Academic transcript" })).toBeTruthy();
+    expect(screen.getAllByText("3 credits taken · 3 passed").length).toBe(2);
+    expect(screen.getByRole("button", { name: /Export transcript/ })).toBeTruthy();
     expect(screen.queryByText("CSCI 201")).toBeNull();
   });
 
@@ -257,7 +259,7 @@ describe("student academic integration", () => {
     });
     renderPage(<AcademicDataPage />);
 
-    expect(await screen.findByText("لا توجد مواد ناجح فيها بعد.")).toBeTruthy();
+    expect(await screen.findByText("لا توجد مواد مسجلة بعد.")).toBeTruthy();
     expect(document.documentElement.dir).toBe("rtl");
   });
 });

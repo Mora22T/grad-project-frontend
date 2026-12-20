@@ -2265,7 +2265,7 @@
       "simple_count": "Simple count"
     },
     "assigned": "Your students",
-    "degreeCredits": "{{count}} credits to graduate",
+    "degreeCredits": "Degree credits",
     "adviseeProgress": "Degree progress of your students",
     "progressHint": "Credits passed toward the degree",
     "degreeProgress": "Degree progress",
@@ -2379,7 +2379,23 @@
     "targetTerm": "Target term",
     "titleWithCredits": "{{title}} ({{count}} credits)",
     "weeklyHoursValue": "{{component}} ({{count}} hrs/wk)",
-    "studyPlan": "Study plan"
+    "studyPlan": "Study plan",
+    "termCredits": "{{attempted}} credits taken · {{passed}} passed",
+    "creditsTaken": "Credits taken",
+    "creditsPassed": "Credits passed",
+    "expectedGrad": {
+      "button": "Expected graduation",
+      "title": "Expected graduation",
+      "note": "An estimate from the credits left and the student's pace so far. Not a bylaw rule, and summer terms are not counted.",
+      "remaining": "Credits left",
+      "pace": "Credits passed per term",
+      "termsLeft": "Fall and spring terms left",
+      "unknown": "Not enough passed credits yet to estimate."
+    },
+    "exportTranscript": "Export transcript",
+    "totalAttempted": "Total credits taken",
+    "totalPassed": "Total credits passed",
+    "cumulativeGpa": "Cumulative GPA"
   },
   "advisorAssignments": {
     "title": "Advisor assignments",
@@ -4470,6 +4486,29 @@
       "title": "Prerequisite alert",
       "unavailableDescription": "There are no prerequisite alerts for your record right now.",
       "viewDegreeTree": "View degree tree"
+    },
+    "transcript": {
+      "title": "Academic transcript",
+      "export": "Export transcript",
+      "empty": "No courses are recorded yet.",
+      "termCredits": "{{attempted}} credits taken · {{passed}} passed",
+      "termGpa": "GPA {{value}}",
+      "attempted": "Credits taken",
+      "passed": "Credits passed",
+      "gpa": "GPA",
+      "totalAttempted": "Total credits taken",
+      "totalPassed": "Total credits passed",
+      "degreeCredits": "Degree credits",
+      "csv": {
+        "term": "Semester"
+      },
+      "status": {
+        "passed": "Passed",
+        "failed": "Failed",
+        "withdrawn": "Withdrawn",
+        "unresolved": "No grade",
+        "active": "Registered"
+      }
     }
   },
   "studentCourses": {
@@ -5103,11 +5142,33 @@
     "taken": "Taken: {{list}}",
     "attempts": "Attempts: {{value}}",
     "grade": "Grade {{letter}}",
-    "poolDone": "Elective box complete",
+    "poolDone": "{{done}} of {{need}} chosen",
     "noSheetTitle": "No plan sheet for this student",
     "noSheetBody": "This student's program has no plan sheets, so there is no plan to show.",
     "notAssigned": "Plan unavailable",
-    "backToStudent": "Back to student"
+    "backToStudent": "Back to student",
+    "views": {
+      "label": "Plan view",
+      "actual": "What was taken",
+      "sheet": "Plan sheet"
+    },
+    "credits": "{{value}} cr",
+    "offPlan": "Not on plan",
+    "plannedAt": "Planned: Year {{year}} {{term}}",
+    "termSummary": "{{n}} courses · {{credits}} credits",
+    "notTakenTitle": "Not enrolled yet",
+    "notTakenHint": "Plan courses the student has not enrolled in yet.",
+    "nothingMissing": "Every plan course has been taken.",
+    "sheetLabel": "Plan sheet",
+    "sheetUnknown": "Not set",
+    "todo": {
+      "title": "What the advisor should do",
+      "none": "Nothing is waiting on this plan.",
+      "retake": "{{n}} failed or withdrawn: plan a retake",
+      "registered": "{{n}} registered now: check the result when grades come in",
+      "next": "Next on the sheet, Year {{year}} {{term}}: {{n}} not enrolled ({{codes}})",
+      "titleStudent": "What is next"
+    }
   },
   "advising": {
     "customPlanLink": "Custom plan",
