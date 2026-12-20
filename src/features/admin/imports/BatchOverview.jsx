@@ -202,7 +202,7 @@ function SessionBanner({ batch, loading }) {
             {t("banner.passRate")}
           </dt>
           <dd className="mt-0.5 text-label-lg font-medium text-success">
-            {batch.pass_rate == null ? "—" : formatPercent(batch.pass_rate, 2)}
+            {batch.pass_rate == null ? "—" : formatPercent(batch.pass_rate / 100, 2)}
           </dd>
         </div>
       </dl>
