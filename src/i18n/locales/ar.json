@@ -2935,7 +2935,6 @@
   "coordinatorForecastRuns": {
     "title": "تشغيلات التوقع",
     "description": "شاهد تشغيلات التوقع لفصل دراسي. ابدأ تشغيلًا جديدًا وافتح نتائجه.",
-    "engine": "PHASE1-BASELINE v1",
     "newRun": "تشغيل جديد",
     "stats": {
       "runs": "تشغيلات هذا الفصل",
