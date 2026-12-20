@@ -161,6 +161,22 @@ export function PlanProgressView({ plan, actual = null, forAdvisor = false, star
       ) : (
         <PlanGrid plan={plan} />
       )}
+      {plan.unmatched_passed?.length > 0 && (
+        <Card className="flex flex-col gap-2 p-5">
+          <h2 className="text-headline-sm font-medium">{t("unmatchedTitle")}</h2>
+          <p className="text-body-sm text-on-surface-variant">{t("unmatchedHint")}</p>
+          <ul className="flex flex-wrap gap-2">
+            {plan.unmatched_passed.map((c) => (
+              <li key={c.course_id}>
+                <Badge tone="neutral">
+                  <bdi>{c.code}</bdi> · {formatNumber(c.credits)}
+                  {c.letter ? ` · ${c.letter}` : ""}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
     </div>
   );
 }

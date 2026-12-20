@@ -9,6 +9,9 @@ const ASSUMPTION_KEYS = {
   "no summer terms are used": "noSummer",
   "a course is planned only in the season of its official sheet term": "sheetSeason",
   "no graduating allowance above the normal cap": "noAllowance",
+  "a course is planned in its sheet season or in any season where past terms show it ran": "seasonHistory",
+  "a summer term is used only when it finishes the plan, with the graduating cap of the limits table, and may not be offered": "summerFinish",
+  "a category slot (for example HUMA 103) is filled by a passed course of its accepted list, each course once": "categorySlots",
 };
 
 /**
@@ -56,6 +59,11 @@ export function CustomPlanView({ plan, graduation }) {
         />
         <StatCard label={t("customPlan.cgpa")} value={plan.cgpa == null ? "—" : formatNumber(plan.cgpa, { minimumFractionDigits: 2 })} />
       </div>
+      {plan.warnings?.filter((w) => w.code === "CREDITS_BELOW_GRADUATION").map((w) => (
+        <Alert key={w.code} tone="warning" title={t("customPlan.creditsBelowTitle")}>
+          {t("customPlan.creditsBelowBody", { missing: formatNumber(w.missing_credits), total: formatNumber(plan.credits_planned_total + w.missing_credits) })}
+        </Alert>
+      ))}
       {plan.unplaced.length > 0 && (
         <Alert tone="warning" title={t("customPlan.unplacedTitle")}>
           <bdi>{plan.unplaced.map((c) => c.code ?? t("customPlan.elective")).join(", ")}</bdi>
@@ -68,9 +76,12 @@ export function CustomPlanView({ plan, graduation }) {
               <CardHeader
                 title={term(x)}
                 actions={
-                  <Badge tone="neutral">
-                    {t("customPlan.load", { credits: formatNumber(x.credits), max: formatNumber(x.max_credits) })}
-                  </Badge>
+                  <span className="flex flex-wrap items-center justify-end gap-1.5">
+                    {x.if_offered && <Badge tone="warning">{t("customPlan.ifOffered")}</Badge>}
+                    <Badge tone="neutral">
+                      {t("customPlan.load", { credits: formatNumber(x.credits), max: formatNumber(x.max_credits) })}
+                    </Badge>
+                  </span>
                 }
               />
               <CardBody>
