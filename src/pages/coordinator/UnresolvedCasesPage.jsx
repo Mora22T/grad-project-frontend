@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
@@ -66,6 +66,7 @@ export default function UnresolvedCasesPage() {
   };
   const query = useQuery({
     queryKey: ["coordinator", "data-gaps", request],
+    placeholderData: keepPreviousData,
     queryFn: () => listDataGaps(request),
   });
   const data = query.data;
