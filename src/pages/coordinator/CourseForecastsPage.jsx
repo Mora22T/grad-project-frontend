@@ -126,6 +126,19 @@ function MatrixResults({ rows, courseId, selectCourse }) {
       render: (row) => formatHeadcount(row.predicted_headcount),
     },
     {
+      key: "range",
+      header: t("range"),
+      render: (row) =>
+        row.headcount_low == null || row.headcount_high == null
+          ? "—"
+          : `${formatNumber(Math.round(Number(row.headcount_low)))} – ${formatNumber(Math.round(Number(row.headcount_high)))}`,
+    },
+    {
+      key: "p80",
+      header: t("sizedOn"),
+      render: (row) => (row.headcount_p80 == null ? "—" : formatNumber(Math.round(Number(row.headcount_p80)))),
+    },
+    {
       key: "method",
       header: t("method"),
       render: (row) => t(`methods.${row.method}`, { defaultValue: t("unknown") }),
