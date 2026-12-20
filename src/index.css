@@ -176,7 +176,23 @@
   }
 }
 
+/* Icon font, served with the app (not from Google): only the FILL axis is shipped, the app uses weight 400. */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url("@fontsource-variable/material-symbols-outlined/files/material-symbols-outlined-latin-fill-normal.woff2")
+    format("woff2-variations");
+}
+
 @layer components {
+  /* Until the font is in: keep the icon's box, show nothing (no names, no overlapping words). */
+  html.icons-pending .material-symbols-outlined {
+    width: 1em;
+    overflow: hidden;
+    color: transparent !important; /* beats the text-* colour utilities on coloured icons */
+  }
   .material-symbols-outlined {
     font-family: "Material Symbols Outlined";
     font-weight: normal;
