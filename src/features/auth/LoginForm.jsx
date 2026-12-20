@@ -32,7 +32,7 @@ export function LoginForm() {
   const [formError, setFormError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [adminDialogOpen, setAdminDialogOpen] = useState(false);
-  // Students sign in with their university ID and the shared student password; staff with username and password.
+  // Students sign in with their university ID and their own password (the first one given to them until they change it); staff with username and password.
   const [mode, setMode] = useState(() =>
     searchParams.get("as") === "student" ? "student" : "staff",
   );
