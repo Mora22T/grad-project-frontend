@@ -15,7 +15,9 @@ export function RootLayout() {
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
-        <ScrollRestoration />
+        {/* Keyed by path only: a page, filter or sort change only edits the query string and
+            must keep the scroll position. A different page still starts at the top. */}
+        <ScrollRestoration getKey={(location) => location.pathname} />
       </AIChatProvider>
     </AuthProvider>
   );
