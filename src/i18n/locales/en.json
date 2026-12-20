@@ -2904,6 +2904,16 @@
         "aboveCap": "Registrations above the credit cap",
         "aboveCapHint": "Some students register above their credit limit, through a council exception or by swapping a course after a withdrawal. The cap stays the rule; the extra seats are counted as their own source.",
         "scope": "Both are on by default and apply to a prediction run (the term right after the newest registrations). Other runs ignore them."
+      },
+      "offered": {
+        "title": "Courses you will offer that history does not show",
+        "body": "A course with no registrations in this season in past terms gets a forecast of 0, because the run treats it as not offered. Mark it here if you will offer it this term.",
+        "search": "Search a course to mark as offered",
+        "results": "Matching courses",
+        "marked": "Courses marked as offered",
+        "none": "No course on a study plan or in an elective pool matches.",
+        "remove": "Remove {{code}}",
+        "rough": "A marked course has no history in this season, so its number comes from the course's other season or from similar courses. Treat it as rough. It applies to prediction runs only."
       }
     },
     "toast": {
@@ -4368,7 +4378,10 @@
     "sectionMatrix": "Section calculation table",
     "courseSections": "Sections for {{code}}",
     "synthetic": "Sample forecast data for planning review.",
-    "componentDemand": "Demand by component"
+    "componentDemand": "Demand by component",
+    "sizedOn": "Sized on",
+    "sizedNote": "Sections are sized on the 80th percentile of the forecast (the \"Sized on\" column), not on the expected headcount, so a course is less likely to run short of seats.",
+    "sizedDetail": "Sized on {{p80}} students (the 80th percentile). The expected headcount is {{mean}}."
   },
   "shell": {
     "skipToContent": "Skip to main content",
