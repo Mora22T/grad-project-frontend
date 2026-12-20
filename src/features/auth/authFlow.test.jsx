@@ -14,7 +14,7 @@ import { ApiError } from "@/services/ApiError";
 import { authApi } from "@/services/api/auth";
 import { queryClient } from "@/services/queryClient";
 import { AuthProvider } from "./AuthProvider";
-import { SESSION_QUERY_KEY } from "./session";
+import { SESSION_QUERY_KEY, wasSignedOut } from "./session";
 
 vi.mock("@/services/api/auth", () => ({
   authApi: { me: vi.fn(), login: vi.fn(), logout: vi.fn() },
@@ -112,6 +112,10 @@ describe("sign out", () => {
     expect(authApi.logout).toHaveBeenCalledOnce();
     expect(replace).not.toHaveBeenCalled();
     await waitFor(() => expect(queryClient.getQueryData(SESSION_QUERY_KEY)).toBeNull());
+    // The flag survives the cleanup: while the old page is still mounted its guard must send
+    // the user to the landing page, not to /login?redirect=<old page> (another role would follow it).
+    expect(wasSignedOut()).toBe(true);
+    expect(where(router)).toBe(PATHS.landing);
   });
 
   it("still signs out when the server cannot be reached", async () => {
