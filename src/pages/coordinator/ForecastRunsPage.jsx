@@ -13,6 +13,7 @@ import {
   EmptyState,
   Field,
   Icon,
+  Input,
   PageHeader,
   Pagination,
   Select,
@@ -267,6 +268,7 @@ export default function ForecastRunsPage() {
       {dialogOpen && terms.data && (
         <NewRunDialog
           terms={terms.data.items}
+          latestStarter={terms.data.latest_starter_term}
           initialTarget={termId}
           onClose={() => setDialogOpen(false)}
           onCreated={(run) => {
@@ -280,7 +282,7 @@ export default function ForecastRunsPage() {
   );
 }
 
-function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
+function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated }) {
   const { t } = useTranslation("coordinatorForecastRuns");
   const { t: label } = useTranslation("coordinatorForecasts");
   const toast = useToast();
@@ -296,11 +298,33 @@ function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
   const cutoffTerm = cutoffs.find((term) => term.id === Number(cutoffValue));
   // termOrder is year * 10 + term, so a gap above 10 is more than a year.
   const isFarCutoff = cutoffTerm && termOrder(targetTerm) - termOrder(cutoffTerm) > 10;
+  // Terms after the newest starter in the data, up to the target: the coordinator may state expected starters.
+  // Summer has no first-year starters. Blank = none. The server treats starters as old bylaw (the data has no 2025-bylaw student).
+  const [intake, setIntake] = useState({});
+  const intakeTerms =
+    latestStarter && targetTerm
+      ? terms
+          .filter(
+            (term) =>
+              term.term_type !== "summer" &&
+              termOrder(term) > termOrder(latestStarter) &&
+              termOrder(term) <= termOrder(targetTerm),
+          )
+          .sort((a, b) => termOrder(a) - termOrder(b))
+      : [];
+  const expectedIntake = intakeTerms
+    .filter((term) => Number(intake[term.id]?.count) > 0)
+    .map((term) => ({
+      termId: term.id,
+      count: Number(intake[term.id].count),
+    }));
+  const setIntakeCount = (id, count) => setIntake((current) => ({ ...current, [id]: { count } }));
   const mutation = useMutation({
     mutationFn: () =>
       createForecastRun({
         targetTermId: Number(target),
         informationCutoffTermId: Number(cutoffValue),
+        expectedIntake,
       }),
     onSuccess: async (run) => {
       await client.invalidateQueries({ queryKey: ["coordinator", "runs"] });
@@ -364,6 +388,30 @@ function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
         </Field>
         {!cutoffs.length && <Alert tone="warning">{t("dialog.noCutoff")}</Alert>}
         {isFarCutoff && <Alert tone="warning">{t("dialog.farCutoff")}</Alert>}
+        {intakeTerms.length > 0 && (
+          <fieldset className="flex flex-col gap-3 rounded-lg border border-outline-variant p-3">
+            <legend className="px-1 text-label-lg">{t("dialog.intake.title")}</legend>
+            <p className="text-body-sm text-on-surface-variant">
+              {t("dialog.intake.body", { term: termName(label, latestStarter) })}
+            </p>
+            {intakeTerms.map((term) => (
+              <div key={term.id} className="grid grid-cols-[1fr_6rem] items-center gap-2">
+                <span className="text-body-sm">{termName(label, term)}</span>
+                <Input
+                  type="number"
+                  min="0"
+                  max="5000"
+                  inputMode="numeric"
+                  aria-label={t("dialog.intake.count", { term: termName(label, term) })}
+                  placeholder="0"
+                  value={intake[term.id]?.count ?? ""}
+                  onChange={(event) => setIntakeCount(term.id, event.target.value)}
+                />
+              </div>
+            ))}
+            <Alert tone="warning">{t("dialog.intake.assumption")}</Alert>
+          </fieldset>
+        )}
         <Alert tone="info">{t("dialog.note")}</Alert>
         {mutation.error && (
           <Alert tone="danger">{mutation.error.message || t("dialog.failed")}</Alert>

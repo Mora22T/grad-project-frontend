@@ -17,7 +17,7 @@ import {
   StatCard,
 } from "@/components/ui";
 import { PATHS } from "@/routes/paths";
-import { listForecastRuns, listRunCourses } from "@/services/api/coordinator/forecastRuns";
+import { listForecastRuns, listRunCourses, listRunPools } from "@/services/api/coordinator/forecastRuns";
 import { formatDate, formatNumber } from "@/utils/format";
 import { ForecastState } from "./ForecastControls";
 import {
@@ -29,6 +29,31 @@ import {
   forecastUrl,
 } from "./forecastData";
 import { termName } from "./forecastLabels";
+
+// Where the registration data stops, and what was added by hand for later starters (a run for a later term).
+function IntakeNotice({ run, t, label }) {
+  const latest = run.latest_starter_term;
+  const target = { academic_year: run.academic_year, term_type: run.term_type };
+  const order = (term) => term.academic_year * 10 + ({ spring: 1, summer: 2, fall: 3 }[term.term_type] ?? 0);
+  if (!latest || order(target) <= order(latest)) return null;
+  const entries = run.expected_intake ?? [];
+  const list = entries
+    .map((entry) =>
+      t("intake.entry", {
+        count: formatNumber(entry.student_count),
+        term: termName(label, entry),
+        bylaw: t(`bylaws.${entry.bylaw_code}`, { defaultValue: entry.bylaw_code }),
+      }),
+    )
+    .join("; ");
+  return (
+    <Alert tone="warning" title={t("intake.title")}>
+      {entries.length
+        ? t("intake.someBody", { term: termName(label, latest), list })
+        : t("intake.noneBody", { term: termName(label, latest) })}
+    </Alert>
+  );
+}
 
 const PAGE_SIZE = 15;
 const paths = PATHS.coordinator;
@@ -52,6 +77,10 @@ export default function ForecastRunDetailsPage() {
       allPages((page) => listForecastRuns({ termId: first.academic_term_id, ...page })),
   });
   const run = runs.data?.find((row) => (row.id ?? row.forecast_run_id) === runId);
+  const pools = useQuery({
+    queryKey: ["coordinator", "pools", runId],
+    queryFn: () => listRunPools(runId),
+  });
 
   if (courses.isPending || courses.isError) {
     return (
@@ -141,6 +170,8 @@ export default function ForecastRunDetailsPage() {
         </Card>
       )}
 
+      {run && <IntakeNotice run={run} t={t} label={label} />}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label={t("stats.courses")}
@@ -193,6 +224,22 @@ export default function ForecastRunDetailsPage() {
 
       {rows.every((row) => Number(row.predicted_headcount) === 0) && (
         <Alert tone="info">{t("noDemand")}</Alert>
+      )}
+
+      {pools.data?.items?.length > 0 && (
+        <Card className="p-5">
+          <CardHeader title={t("intake.pools.title")} subtitle={t("intake.pools.subtitle")} className="p-0 pb-3" />
+          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {pools.data.items.map((pool) => (
+              <div key={pool.elective_pool_id} className="min-w-0 rounded-md border border-outline-variant p-3">
+                <dt className="break-words text-label-md text-on-surface-variant">{pool.pool_name}</dt>
+                <dd className="font-serif text-headline-sm font-medium text-on-surface">
+                  {headcount(pool.predicted_headcount)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
       )}
 
       <CourseTable rows={rows} route={route} />
