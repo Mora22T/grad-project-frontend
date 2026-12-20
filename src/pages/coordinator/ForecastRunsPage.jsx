@@ -37,7 +37,7 @@ import {
   useForecastRuns,
   useForecastTerms,
 } from "./forecastData";
-import { termName } from "./forecastLabels";
+import { termName, parseMethodLabel } from "./forecastLabels";
 import { PageTabs } from "./PageTabs";
 import { FORECAST_TABS } from "./pageTabItems";
 
@@ -70,6 +70,9 @@ export default function ForecastRunsPage() {
   const term = terms.data?.items.find((item) => item.id === termId);
   const rows = runs.data ?? [];
   const latest = rows.find((run) => run.status === "completed");
+  // The engine and code version come from the newest completed run's own label, not from a fixed text.
+  const parsed = latest ? parseMethodLabel(latest.method_label) : null;
+  const engineText = parsed?.method ? [parsed.method.split(";")[0], parsed.code].filter(Boolean).join(" · ") : null;
   const visible = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const cutoffName = (run) =>
     termName(label, { term_type: run.cutoff_term_type, academic_year: run.cutoff_academic_year });
@@ -135,9 +138,11 @@ export default function ForecastRunsPage() {
         title={t("title")}
         description={t("description")}
         meta={
-          <Badge tone="outline" className="font-mono">
-            {t("engine")}
-          </Badge>
+          engineText ? (
+            <Badge tone="outline" className="font-mono" title={latest.method_label}>
+              {engineText}
+            </Badge>
+          ) : null
         }
         actions={
           <>
