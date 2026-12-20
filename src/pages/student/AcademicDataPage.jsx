@@ -6,6 +6,7 @@ import { Button, EmptyState, ErrorState, Icon, Skeleton } from "@/components/ui"
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useAuth } from "@/hooks/useAuth";
 import { PATHS } from "@/routes/paths";
+import { AcademicTranscript } from "./AcademicTranscript";
 import { studentApi } from "@/services/api/student/student";
 
 export default function AcademicDataPage() {
@@ -97,35 +98,6 @@ export default function AcademicDataPage() {
     () => currentCourses.reduce((sum, course) => sum + (Number(course.credits) || 0), 0),
     [currentCourses],
   );
-
-  // Derived completed courses
-  const completedCourses = useMemo(() => {
-    return (data?.terms ?? []).flatMap((termRow) => {
-      const termType = termRow.term?.term_type;
-      const termName = [
-        termType
-          ? t(`terms.${termType}`, {
-              defaultValue: termType.charAt(0).toUpperCase() + termType.slice(1),
-            })
-          : null,
-        termRow.term?.academic_year,
-      ]
-        .filter(Boolean)
-        .join(" ");
-      return (termRow.courses ?? [])
-        .filter((course) => course.attempt_state === "passed")
-        .map((course) => ({
-          code: course.code,
-          title: course.title,
-          credits: course.credits,
-          termLabel: termName || "—",
-          letter: course.letter,
-          gradePoints: course.grade_points,
-        }));
-    });
-  }, [data?.terms, t]);
-
-  const totalCompletedCredits = standingMetrics.creditsPassed;
 
   if (isLoading) {
     return (
@@ -458,99 +430,8 @@ export default function AcademicDataPage() {
         </div>
       </div>
 
-      {/* Section 4: Completed Courses (Historical Transcript) */}
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-2.5">
-            <h2 className="font-serif text-headline-md font-medium text-on-surface">
-              {t("completedCourses.title", { defaultValue: "Completed Courses" })}
-            </h2>
-          </div>
-          <span className="text-body-xs text-secondary font-medium">
-            {t("completedCourses.passedSummary", {
-              count: completedCourses.length,
-              credits: totalCompletedCredits,
-              defaultValue: `${completedCourses.length} courses passed (${totalCompletedCredits} earned credits)`,
-            })}
-          </span>
-        </div>
-
-        <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-start border-collapse">
-              <thead>
-                <tr className="bg-surface-container-low text-label-sm font-medium text-secondary border-b border-outline-variant/40">
-                  <th className="py-3 px-5 text-start">
-                    {t("currentCourses.courseCode", { defaultValue: "Course Code" })}
-                  </th>
-                  <th className="py-3 px-5 text-start">
-                    {t("currentCourses.courseTitle", { defaultValue: "Course Title" })}
-                  </th>
-                  <th className="py-3 px-5 text-start">
-                    {t("currentCourses.credits", { defaultValue: "Credits" })}
-                  </th>
-                  <th className="py-3 px-5 text-start">
-                    {t("currentCourses.term", { defaultValue: "Term" })}
-                  </th>
-                  <th className="py-3 px-5 text-start">
-                    {t("completedCourses.grade", { defaultValue: "Grade" })}
-                  </th>
-                  <th className="py-3 px-5 text-end">
-                    {t("currentCourses.status", { defaultValue: "Status" })}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-surface-container text-body-sm text-on-surface">
-                {completedCourses.length ? (
-                  completedCourses.map((course) => (
-                    <tr
-                      key={`${course.code}-${course.termLabel}`}
-                      className="hover:bg-surface-container-low/70 transition-colors"
-                    >
-                      <td className="py-3 px-5 font-medium text-label-md text-primary">
-                        {course.code}
-                      </td>
-                      <td className="py-3 px-5 font-medium text-label-md text-on-surface">
-                        {course.title}
-                      </td>
-                      <td className="py-3 px-5 text-secondary">
-                        {course.credits == null
-                          ? "—"
-                          : t("currentCourses.creditsUnit", { credits: course.credits })}
-                      </td>
-                      <td className="py-3 px-5 text-secondary">{course.termLabel}</td>
-                      <td className="py-3 px-5">
-                        <span className="font-medium text-label-md text-on-surface">
-                          {course.letter ?? "—"}
-                        </span>
-                        <span className="text-label-sm text-secondary font-medium ms-1">
-                          ({course.gradePoints ?? "—"})
-                        </span>
-                      </td>
-                      <td className="py-3 px-5 text-end">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-label-sm font-medium bg-surface-container text-on-surface-variant">
-                          <Icon name="check" size={13} />
-                          {t("completedCourses.passed", { defaultValue: "Passed" })}
-                        </span>
-                      </td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan={6} className="py-4">
-                      <EmptyState
-                        title={t("completedCourses.empty", {
-                          defaultValue: "No passed courses are recorded.",
-                        })}
-                      />
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+      {/* Section 4: Transcript, semester by semester */}
+      <AcademicTranscript data={data} />
 
       {/* Section 5: Departmental Prerequisite Rule Alert Card */}
       <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">

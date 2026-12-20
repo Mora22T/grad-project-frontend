@@ -6,7 +6,7 @@ import { formatNumber } from "@/utils/format";
 
 const TERM_ORDER = { fall: 0, spring: 1, summer: 2 };
 
-function ProgressMark({ progress }) {
+export function ProgressMark({ progress }) {
   const { t } = useTranslation("planProgress");
   return (
     <Badge tone={PROGRESS_TONE[progress.status]} icon={PROGRESS_ICON[progress.status]}>
@@ -61,6 +61,7 @@ function SlotCard({ slot, onEdit, onRemove }) {
             {t("slotN", { n: formatNumber(slot.position, { minimumIntegerDigits: 2 }) })}
           </Badge>
           {slot.progress && <ProgressMark progress={slot.progress} />}
+          {slot.note && <Badge tone="outline">{slot.note}</Badge>}
           {isPool && (
             <Badge tone="info" icon="call_split">
               {t("slotKind.elective_pool")}
@@ -147,7 +148,7 @@ function SlotCard({ slot, onEdit, onRemove }) {
         </>
       )}
 
-      {!isPool && (
+      {!isPool && !slot.hide_prereq && (
         <div className="mt-auto pt-3">
           <p className="border-t border-outline-variant/60 pt-2 text-body-sm text-on-surface-variant">
             {t("prereq")}:{" "}
@@ -159,12 +160,14 @@ function SlotCard({ slot, onEdit, onRemove }) {
   );
 }
 
-function TermPanel({ term, gap, onAdd, onEdit, onRemove }) {
+export function TermPanel({ term, gap, onAdd, onEdit, onRemove }) {
   const { t } = useTranslation(["adminStudyPlans", "common"]);
-  const title = t("termTitle", {
-    year: formatNumber(term.study_year),
-    term: t(`termType.${term.term_type}`),
-  });
+  const title =
+    term.label ??
+    t("termTitle", {
+      year: formatNumber(term.study_year),
+      term: t(`termType.${term.term_type}`),
+    });
 
   return (
     <section

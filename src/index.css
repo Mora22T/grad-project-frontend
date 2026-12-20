@@ -525,3 +525,14 @@
     }
   }
 }
+
+/* Page behind an open dialog or drawer does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* The app has its own show/hide button; hide the browser's second one (Edge). */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
