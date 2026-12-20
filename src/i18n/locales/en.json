@@ -2804,6 +2804,17 @@
       "complete": "OK",
       "export": "Export CSV",
       "empty": "No courses found"
+    },
+    "intake": {
+      "title": "Starters not in the data",
+      "noneBody": "The registration data has no students who started after {{term}}. This run does not include them, so first-year and second-year courses are low. Start a new run with expected new students to include them.",
+      "someBody": "The registration data has no students who started after {{term}}. This run includes expected starters entered by hand (an assumption): {{list}}.",
+      "entry": "{{count}} starting {{term}} ({{bylaw}})",
+      "pools": {
+        "title": "Elective and general-education boxes",
+        "subtitle": "Students on each pool box this term. A box has no per-course demand, so use these totals, not the single courses in the pool.",
+        "empty": "No pool boxes in this run."
+      }
     }
   },
   "coordinatorForecastRuns": {
@@ -2853,7 +2864,13 @@
       "note": "The run uses the official study plans, prerequisites and credit limits. It takes a few seconds and doesn't approve anything.",
       "cancel": "Cancel",
       "submit": "Start run",
-      "failed": "We couldn't start the run. Please try again."
+      "failed": "We couldn't start the run. Please try again.",
+      "intake": {
+        "title": "Expected new students",
+        "body": "The registration data has no students who started after {{term}}. Enter how many new students you expect per start term so their first-year demand is counted. Leave a term blank for none.",
+        "count": "Expected new students starting {{term}}",
+        "assumption": "These numbers are your assumption, not data. They are saved with the run and shown on its page. The data has no student on the 2025 bylaw, so new students follow the old bylaw: they are placed on the general sheet (English 1, Calculus 1) and counted by how many of a starting class registered for each course in past terms."
+      }
     },
     "toast": {
       "created": "Run done: {{count}} courses forecast.",
