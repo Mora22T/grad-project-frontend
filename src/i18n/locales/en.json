@@ -2806,7 +2806,10 @@
       "export": "Export CSV",
       "empty": "No courses found",
       "range": "Likely range",
-      "sizedOn": "Sized on"
+      "sizedOn": "Sized on",
+      "estimate": "Coordinator estimate",
+      "lowConfidence": "Low confidence",
+      "lowConfidenceTip": "Marked as offered with no history in this season and no estimate typed: the model's number is a rough guess."
     },
     "intake": {
       "title": "Starters not in the data",
@@ -2913,7 +2916,9 @@
         "marked": "Courses marked as offered",
         "none": "No course on a study plan or in an elective pool matches.",
         "remove": "Remove {{code}}",
-        "rough": "A marked course has no history in this season, so its number comes from the course's other season or from similar courses. Treat it as rough. It applies to prediction runs only."
+        "rough": "A marked course has no history in this season, so the model's number for it is rough. Type your own expected headcount for it below; that number replaces the model's and is labelled \"coordinator estimate\". It applies to prediction runs only.",
+        "estimate": "Expected headcount (optional)",
+        "estimateHint": "Type your own number to replace the model's for this course. Leave it empty and the course is marked low confidence."
       }
     },
     "toast": {
@@ -3271,9 +3276,12 @@
         "after_wp": "Prerequisite withdrawn with WP",
         "elective_box": "Elective or general-education box",
         "other_courses": "Other registrations off the plan",
-        "new_intake": "Expected new students (entered by hand)"
+        "new_intake": "Expected new students (entered by hand)",
+        "coordinator_estimate": "Coordinator estimate (typed by hand, replaces the model)"
       }
-    }
+    },
+    "markEstimate": "This number was typed by the coordinator for a course marked as offered. It replaces the model's number.",
+    "markLow": "This course was marked as offered but has no history in this season and no estimate was typed. Treat the model's number as a rough guess."
   },
   "courseForecasts": {
     "bylaws": {
