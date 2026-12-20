@@ -329,6 +329,8 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
   // Courses marked as offered in the target season (they may have no history there).
   const [offered, setOffered] = useState([]);
   const [courseQuery, setCourseQuery] = useState("");
+  // Typed headcount per marked course (by id, as typed). Empty = no estimate: the course shows a low-confidence badge.
+  const [estimates, setEstimates] = useState({});
   const courses = useQuery({ queryKey: ["coordinator", "offerable-courses"], queryFn: listOfferableCourses, staleTime: 5 * 60 * 1000 });
   const needle = courseQuery.trim().toLowerCase();
   const matches = needle
@@ -346,6 +348,9 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
         includeOutsidePrerequisites: outside,
         includeAboveCapExceptions: aboveCap,
         offeredCourseIds: offered.map((course) => course.id),
+        offeredEstimates: offered
+          .filter((course) => estimates[course.id] !== undefined && estimates[course.id] !== "" && Number.isFinite(Number(estimates[course.id])))
+          .map((course) => ({ courseId: course.id, headcount: Number(estimates[course.id]) })),
       }),
     onSuccess: async (run) => {
       await client.invalidateQueries({ queryKey: ["coordinator", "runs"] });
@@ -468,24 +473,39 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
             <p className="text-body-sm text-on-surface-variant">{t("dialog.offered.none")}</p>
           )}
           {offered.length > 0 && (
-            <ul className="flex flex-wrap gap-2" aria-label={t("dialog.offered.marked")}>
+            <ul className="flex flex-col gap-2" aria-label={t("dialog.offered.marked")}>
               {offered.map((course) => (
-                <li key={course.id}>
+                <li key={course.id} className="flex flex-wrap items-center gap-2">
                   <Badge tone="info">
                     <bdi>{course.code}</bdi>
                     <button
                       type="button"
                       className="ms-2 inline-flex"
                       aria-label={t("dialog.offered.remove", { code: course.code })}
-                      onClick={() => setOffered((current) => current.filter((item) => item.id !== course.id))}
+                      onClick={() => {
+                        setOffered((current) => current.filter((item) => item.id !== course.id));
+                        setEstimates((current) => Object.fromEntries(Object.entries(current).filter(([id]) => id !== String(course.id))));
+                      }}
                     >
                       <Icon name="close" size={14} />
                     </button>
                   </Badge>
+                  <Input
+                    type="number"
+                    min="0"
+                    max="5000"
+                    inputMode="numeric"
+                    className="w-32"
+                    aria-label={`${t("dialog.offered.estimate")}: ${course.code}`}
+                    placeholder={t("dialog.offered.estimate")}
+                    value={estimates[course.id] ?? ""}
+                    onChange={(event) => setEstimates((current) => ({ ...current, [course.id]: event.target.value }))}
+                  />
                 </li>
               ))}
             </ul>
           )}
+          {offered.length > 0 && <p className="text-body-sm text-on-surface-variant">{t("dialog.offered.estimateHint")}</p>}
           {offered.length > 0 && <Alert tone="warning">{t("dialog.offered.rough")}</Alert>}
         </fieldset>
         <fieldset className="flex flex-col gap-3 rounded-lg border border-outline-variant p-3">
