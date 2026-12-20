@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import {
   Alert,
   Badge,
@@ -14,6 +15,7 @@ import {
   StatCard,
 } from "@/components/ui";
 import { PageLoader } from "@/components/common/PageLoader";
+import { PATHS } from "@/routes/paths";
 import { useListParams } from "@/hooks/useListParams";
 import { getBylawReference } from "@/services/api/coordinator/rules";
 import { formatNumber } from "@/utils/format";
@@ -163,6 +165,11 @@ export default function RuleReferencePage() {
         title={t("rulesTitle")}
         description={t("rulesIntro")}
         meta={<Badge>{t("readOnly")}</Badge>}
+        actions={
+          <Button as={Link} variant="secondary" icon="upload_file" to={PATHS.coordinator.rulesImport}>
+            {t("advising:rulesImport.link")}
+          </Button>
+        }
       />
       {query.isPending || query.isError ? (
         <ForecastState pending={query.isPending} error={query.error} retry={query.refetch} />

@@ -51,6 +51,7 @@ export const NAVIGATION = Object.freeze({
       also: [PATHS.coordinator.decisionHistory],
     },
     { to: PATHS.coordinator.rules, label: "rules", icon: "gavel" },
+    { to: PATHS.coordinator.creditLimits, label: "creditLimits", icon: "speed" },
     { to: PATHS.coordinator.studyPlans, label: "studyPlans", icon: "list_alt" },
     { to: PATHS.coordinator.dataGaps, label: "dataGaps", icon: "report" },
     {
@@ -69,6 +70,7 @@ export const NAVIGATION = Object.freeze({
   [ROLES.ADVISOR]: [
     { to: PATHS.advisor.dashboard, label: "dashboard", icon: "dashboard", end: true },
     { to: PATHS.advisor.students, forecastContext: "term", label: "students", icon: "groups" },
+    { to: PATHS.advisor.addDropRequests, label: "addDropRequests", icon: "swap_horiz" },
     {
       to: PATHS.advisor.offerings,
       forecastContext: "term",

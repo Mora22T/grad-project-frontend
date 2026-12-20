@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Drawer } from "@/components/ui";
 import { NAVIGATION } from "@/config/navigation";
 import { AIChatSidebar } from "@/features/chat/AIChatSidebar";
+import { useChatStream } from "@/features/messages/useMessages";
 import { useUnreadNotifications } from "@/features/notifications/useNotifications";
 import { PreferenceControls } from "./shell/PreferenceControls";
 import { RoleNav } from "./shell/RoleNav";
@@ -17,6 +18,7 @@ import { TopBar } from "./shell/TopBar";
  */
 export function AppLayout({ role, user, onSignOut, children }) {
   const { t } = useTranslation(["shell"]);
+  useChatStream();
   const { data: unreadData } = useUnreadNotifications();
   const unreadCount = unreadData?.unread_count ?? 0;
   const items = NAVIGATION[role] ?? [];
