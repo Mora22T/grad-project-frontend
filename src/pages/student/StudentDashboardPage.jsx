@@ -162,6 +162,9 @@ export default function StudentDashboardPage() {
             <Button as={Link} variant="secondary" icon="menu_book" to={PATHS.student.myCourses}>
               {t("links.myCourses")}
             </Button>
+            <Button as={Link} variant="secondary" icon="school" to={PATHS.student.customPlan}>
+              {t("links.expectedGraduation")}
+            </Button>
             <Button as={Link} icon="calendar_month" to={PATHS.student.expectedOfferings}>
               {t("links.expectedOfferings")}
             </Button>
