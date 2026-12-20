@@ -3342,7 +3342,9 @@
     },
     "synthetic": "Sample forecast data for planning review.",
     "decision": "Opening decision",
-    "decided": "Decided"
+    "decided": "Decided",
+    "range": "Likely range",
+    "sizedOn": "Sized on"
   },
   "explain": {
     "title": "Explain",
