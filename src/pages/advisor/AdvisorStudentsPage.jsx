@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Badge, Card, CardHeader, DataTable, PageHeader, Pagination } from "@/components/ui";
@@ -36,6 +36,8 @@ export default function AdvisorStudentsPage() {
   const query = useQuery({
     queryKey: ["advisor", "students", request],
     queryFn: () => advisorStudentsApi.list(request),
+    // Keep the current rows on screen while the next page loads, instead of a loader.
+    placeholderData: keepPreviousData,
   });
   const data = query.isError ? undefined : query.data;
   const columns = [
