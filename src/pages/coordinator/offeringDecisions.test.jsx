@@ -149,7 +149,7 @@ describe("Offering Decisions API page", () => {
     ).toBe(true);
   });
 
-  it("drops forecast, section, and approver fields at the service boundary", async () => {
+  it("drops section and approver fields but forwards the named forecast row at the service boundary", async () => {
     await saveOfferingDecision({
       ...record,
       approvedBy: 12,
@@ -160,12 +160,49 @@ describe("Offering Decisions API page", () => {
       {
         course_id: 38,
         academic_term_id: 7,
+        offering_forecast_id: 42,
         lecture_open: null,
         tutorial_open: false,
         lab_open: null,
         decision_notes: "Verified",
       },
     ]);
+  });
+
+  it("names the forecast row of the viewed run when the run is for this term", async () => {
+    env.realApiPaths = ["/auth", "/me", "/offering-decisions", "/data-gaps", "/forecast-runs"];
+    fetchMock.mockImplementation(async (url, init) => {
+      if (init.method === "PUT") return json(record);
+      if (new URL(url).pathname.startsWith("/api/forecast-runs/"))
+        return json({ offering_forecast_id: 901, academic_term_id: 7, course_id: 38 });
+      return json(envelope([record]));
+    });
+    open("/coordinator/decisions?termId=7&runId=run-9");
+    const editor = await openEditor();
+    fireEvent.change(within(editor).getByRole("textbox", { name: "Decision notes" }), {
+      target: { value: "Room confirmed" },
+    });
+    fireEvent.click(within(editor).getByRole("button", { name: "Save decision" }));
+    await screen.findByText("Offering decision saved.");
+    expect(puts()[0].offering_forecast_id).toBe(901);
+  });
+
+  it("does not name a forecast row from a run of another term", async () => {
+    env.realApiPaths = ["/auth", "/me", "/offering-decisions", "/data-gaps", "/forecast-runs"];
+    fetchMock.mockImplementation(async (url, init) => {
+      if (init.method === "PUT") return json(record);
+      if (new URL(url).pathname.startsWith("/api/forecast-runs/"))
+        return json({ offering_forecast_id: 902, academic_term_id: 8, course_id: 38 });
+      return json(envelope([record]));
+    });
+    open("/coordinator/decisions?termId=7&runId=run-9");
+    const editor = await openEditor();
+    fireEvent.change(within(editor).getByRole("textbox", { name: "Decision notes" }), {
+      target: { value: "Room confirmed" },
+    });
+    fireEvent.click(within(editor).getByRole("button", { name: "Save decision" }));
+    await screen.findByText("Offering decision saved.");
+    expect(puts()[0]).not.toHaveProperty("offering_forecast_id");
   });
 
   it("keeps null headcount and counts as em dashes and preserves real zero", async () => {

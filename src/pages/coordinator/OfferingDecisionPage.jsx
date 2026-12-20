@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 import {
   Alert,
   Badge,
@@ -25,6 +25,7 @@ import {
   listOfferingDecisions,
   saveOfferingDecision,
 } from "@/services/api/coordinator/offeringDecisions";
+import { getRunCourse } from "@/services/api/coordinator/forecastRuns";
 import { listCoordinatorTerms } from "@/services/api/coordinator/terms";
 import { readAssistantDraft } from "./assistantDraft";
 import { formatDate, formatNumber } from "@/utils/format";
@@ -426,6 +427,19 @@ function DecisionEditor({ termId, courseId, record, assistant, onClose, onSaved 
   const [draft, setDraft] = useState(() => assistant?.flags ?? {});
   const [notes, setNotes] = useState(assistant?.notes ?? record?.decision_notes ?? "");
   const [attempted, setAttempted] = useState(false);
+  // The run the coordinator is viewing (the navigation keeps ?runId): the decision is compared with that
+  // run's forecast row, not with whichever run is newest. Only used when the run is for this term.
+  const runId = useSearchParams()[0].get("runId");
+  const runCourse = useQuery({
+    queryKey: ["coordinator", "run-course", runId, courseId],
+    enabled: Boolean(runId && courseId),
+    queryFn: () => getRunCourse(runId, courseId),
+    retry: false,
+  });
+  const runRowId =
+    runCourse.data && Number(runCourse.data.academic_term_id) === Number(termId)
+      ? runCourse.data.offering_forecast_id
+      : undefined;
   const supported = record?.components?.length ? record.components : COMPONENTS;
   const values = Object.fromEntries(
     COMPONENTS.map((type) => {
@@ -459,10 +473,11 @@ function DecisionEditor({ termId, courseId, record, assistant, onClose, onSaved 
   function submit(event) {
     event.preventDefault();
     setAttempted(true);
-    if ((notesHint && !notes.trim()) || mutation.isPending) return;
+    if ((notesHint && !notes.trim()) || mutation.isPending || (runId && runCourse.isPending)) return;
     mutation.mutate({
       course_id: courseId,
       academic_term_id: termId,
+      offering_forecast_id: runRowId,
       ...values,
       ...(notes.trim() && { decision_notes: notes.trim() }),
     });
