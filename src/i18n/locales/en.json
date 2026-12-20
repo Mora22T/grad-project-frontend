@@ -2763,7 +2763,8 @@
       "target": "Target term",
       "cutoff": "Data up to",
       "started": "Started",
-      "method": "Method"
+      "method": "Method",
+      "code": "Code version"
     },
     "stats": {
       "courses": "Courses",
@@ -2803,7 +2804,46 @@
       "incomplete": "Needs a check",
       "complete": "OK",
       "export": "Export CSV",
-      "empty": "No courses found"
+      "empty": "No courses found",
+      "range": "Likely range",
+      "sizedOn": "Sized on",
+      "estimate": "Coordinator estimate",
+      "lowConfidence": "Low confidence",
+      "lowConfidenceTip": "Marked as offered with no history in this season and no estimate typed: the model's number is a rough guess."
+    },
+    "intake": {
+      "title": "Starters not in the data",
+      "noneBody": "The registration data has no students who started after {{term}}. This run does not include them, so first-year and second-year courses are low. Start a new run with expected new students to include them.",
+      "someBody": "The registration data has no students who started after {{term}}. This run includes expected starters entered by hand (an assumption): {{list}}.",
+      "entry": "{{count}} starting {{term}} ({{bylaw}})",
+      "pools": {
+        "title": "Elective and general-education boxes",
+        "subtitle": "Students on each pool box this term. A box has no per-course demand, so use these totals, not the single courses in the pool.",
+        "empty": "No pool boxes in this run."
+      }
+    },
+    "switches": {
+      "outsideOn": "Includes students missing a prerequisite",
+      "outsideOff": "Leaves out students missing a prerequisite",
+      "aboveCapOn": "Includes registrations above the credit cap",
+      "aboveCapOff": "Leaves out registrations above the credit cap"
+    },
+    "sizing": "Sections are sized on the 80th percentile of the forecast (the \"Sized on\" column), not on the expected number, so a course is less likely to run short of seats. The likely range is the 10th to 90th percentile.",
+    "accuracy": {
+      "title": "Forecast against registrations",
+      "subtitle": "This run compared with the registrations the data already holds for its term.",
+      "notAvailable": "The data has no registrations for this term yet, so there is nothing to compare. This card fills in once the term's registrations are imported.",
+      "course": "Course",
+      "forecast": "Forecast",
+      "registered": "Registered",
+      "difference": "Registered minus forecast",
+      "totalForecast": "Forecast seats",
+      "totalRegistered": "Registered seats",
+      "error": "Weighted error",
+      "bias": "Bias",
+      "inRange": "Courses inside the range",
+      "largest": "Largest differences",
+      "note": "Seats of computer science students only. Bias is forecast minus registered, as a share of registered: a negative number means the forecast is low. This is a check, not a promise: students who register outside their plan are part of the gap."
     }
   },
   "coordinatorForecastRuns": {
@@ -2853,7 +2893,33 @@
       "note": "The run uses the official study plans, prerequisites and credit limits. It takes a few seconds and doesn't approve anything.",
       "cancel": "Cancel",
       "submit": "Start run",
-      "failed": "We couldn't start the run. Please try again."
+      "failed": "We couldn't start the run. Please try again.",
+      "intake": {
+        "title": "Expected new students",
+        "body": "The registration data has no students who started after {{term}}. Enter how many new students you expect per start term so their first-year demand is counted. Leave a term blank for none.",
+        "count": "Expected new students starting {{term}}",
+        "assumption": "These numbers are your assumption, not data. They are saved with the run and shown on its page. The data has no student on the 2025 bylaw, so new students follow the old bylaw: they are placed on the general sheet (English 1, Calculus 1) and counted by how many of a starting class registered for each course in past terms."
+      },
+      "switches": {
+        "title": "What the run includes",
+        "outside": "Students who register without the prerequisite passed",
+        "outsideHint": "Some students register for a course before they pass its prerequisite, including after a WP in it. They are counted as their own source. Turn it off to forecast only students who meet the prerequisite.",
+        "aboveCap": "Registrations above the credit cap",
+        "aboveCapHint": "Some students register above their credit limit, through a council exception or by swapping a course after a withdrawal. The cap stays the rule; the extra seats are counted as their own source.",
+        "scope": "Both are on by default and apply to a prediction run (the term right after the newest registrations). Other runs ignore them."
+      },
+      "offered": {
+        "title": "Courses you will offer that history does not show",
+        "body": "A course with no registrations in this season in past terms gets a forecast of 0, because the run treats it as not offered. Mark it here if you will offer it this term.",
+        "search": "Search a course to mark as offered",
+        "results": "Matching courses",
+        "marked": "Courses marked as offered",
+        "none": "No course on a study plan or in an elective pool matches.",
+        "remove": "Remove {{code}}",
+        "rough": "A marked course has no history in this season, so the model's number for it is rough. Type your own expected headcount for it below; that number replaces the model's and is labelled \"coordinator estimate\". It applies to prediction runs only.",
+        "estimate": "Expected headcount (optional)",
+        "estimateHint": "Type your own number to replace the model's for this course. Leave it empty and the course is marked low confidence."
+      }
     },
     "toast": {
       "created": "Run done: {{count}} courses forecast.",
@@ -3186,7 +3252,36 @@
       "running": "Running",
       "failed": "Failed",
       "pending": "Pending"
-    }
+    },
+    "range": "Likely range",
+    "rangeHint": "10th to 90th percentile",
+    "p80": "Sections sized on",
+    "p80Hint": "80th percentile of the forecast",
+    "sizedOn": "Sized on {{count}} students (the 80th percentile), not on the expected number.",
+    "sources": {
+      "title": "Where the demand comes from",
+      "subtitle": "Seats of the forecast by kind of student. They add up to the expected headcount.",
+      "source": "Source",
+      "seats": "Seats",
+      "share": "Share",
+      "empty": "No source breakdown is stored for this run.",
+      "labels": {
+        "on_plan": "On plan: the sheet course for their year",
+        "behind": "Behind plan: owed from an earlier year",
+        "ahead": "Ahead of plan",
+        "retake": "Retake after a fail or withdrawal",
+        "grade_improvement": "Repeat of a passed course to improve the grade",
+        "outside_prerequisites": "Registered without the prerequisite passed",
+        "above_cap_exceptions": "Registered above the credit cap (exceptions or swaps)",
+        "after_wp": "Prerequisite withdrawn with WP",
+        "elective_box": "Elective or general-education box",
+        "other_courses": "Other registrations off the plan",
+        "new_intake": "Expected new students (entered by hand)",
+        "coordinator_estimate": "Coordinator estimate (typed by hand, replaces the model)"
+      }
+    },
+    "markEstimate": "This number was typed by the coordinator for a course marked as offered. It replaces the model's number.",
+    "markLow": "This course was marked as offered but has no history in this season and no estimate was typed. Treat the model's number as a rough guess."
   },
   "courseForecasts": {
     "bylaws": {
@@ -4293,7 +4388,10 @@
     "sectionMatrix": "Section calculation table",
     "courseSections": "Sections for {{code}}",
     "synthetic": "Sample forecast data for planning review.",
-    "componentDemand": "Demand by component"
+    "componentDemand": "Demand by component",
+    "sizedOn": "Sized on",
+    "sizedNote": "Sections are sized on the 80th percentile of the forecast (the \"Sized on\" column), not on the expected headcount, so a course is less likely to run short of seats.",
+    "sizedDetail": "Sized on {{p80}} students (the 80th percentile). The expected headcount is {{mean}}."
   },
   "shell": {
     "skipToContent": "Skip to main content",

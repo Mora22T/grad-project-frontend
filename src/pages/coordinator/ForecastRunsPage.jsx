@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { generatePath, Link, useSearchParams } from "react-router";
 import {
@@ -13,14 +13,20 @@ import {
   EmptyState,
   Field,
   Icon,
+  Input,
   PageHeader,
   Pagination,
   Select,
   StatCard,
+  Switch,
 } from "@/components/ui";
 import { useToast } from "@/hooks/useToast";
 import { PATHS } from "@/routes/paths";
-import { createForecastRun, exportForecastRuns } from "@/services/api/coordinator/forecastRuns";
+import {
+  createForecastRun,
+  exportForecastRuns,
+  listOfferableCourses,
+} from "@/services/api/coordinator/forecastRuns";
 import { setPlanningTerm } from "@/services/api/coordinator/terms";
 import { formatDate, formatNumber } from "@/utils/format";
 import { ForecastState, TermField } from "./ForecastControls";
@@ -267,6 +273,7 @@ export default function ForecastRunsPage() {
       {dialogOpen && terms.data && (
         <NewRunDialog
           terms={terms.data.items}
+          latestStarter={terms.data.latest_starter_term}
           initialTarget={termId}
           onClose={() => setDialogOpen(false)}
           onCreated={(run) => {
@@ -280,7 +287,7 @@ export default function ForecastRunsPage() {
   );
 }
 
-function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
+function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated }) {
   const { t } = useTranslation("coordinatorForecastRuns");
   const { t: label } = useTranslation("coordinatorForecasts");
   const toast = useToast();
@@ -296,11 +303,54 @@ function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
   const cutoffTerm = cutoffs.find((term) => term.id === Number(cutoffValue));
   // termOrder is year * 10 + term, so a gap above 10 is more than a year.
   const isFarCutoff = cutoffTerm && termOrder(targetTerm) - termOrder(cutoffTerm) > 10;
+  // Terms after the newest starter in the data, up to the target: the coordinator may state expected starters.
+  // Summer has no first-year starters. Blank = none. The server treats starters as old bylaw (the data has no 2025-bylaw student).
+  const [intake, setIntake] = useState({});
+  const intakeTerms =
+    latestStarter && targetTerm
+      ? terms
+          .filter(
+            (term) =>
+              term.term_type !== "summer" &&
+              termOrder(term) > termOrder(latestStarter) &&
+              termOrder(term) <= termOrder(targetTerm),
+          )
+          .sort((a, b) => termOrder(a) - termOrder(b))
+      : [];
+  const expectedIntake = intakeTerms
+    .filter((term) => Number(intake[term.id]?.count) > 0)
+    .map((term) => ({
+      termId: term.id,
+      count: Number(intake[term.id].count),
+    }));
+  // Both on by default: students do register without a prerequisite and above the credit cap (design v5 section 5).
+  const [outside, setOutside] = useState(true);
+  const [aboveCap, setAboveCap] = useState(true);
+  // Courses marked as offered in the target season (they may have no history there).
+  const [offered, setOffered] = useState([]);
+  const [courseQuery, setCourseQuery] = useState("");
+  // Typed headcount per marked course (by id, as typed). Empty = no estimate: the course shows a low-confidence badge.
+  const [estimates, setEstimates] = useState({});
+  const courses = useQuery({ queryKey: ["coordinator", "offerable-courses"], queryFn: listOfferableCourses, staleTime: 5 * 60 * 1000 });
+  const needle = courseQuery.trim().toLowerCase();
+  const matches = needle
+    ? (courses.data?.items ?? [])
+        .filter((course) => !offered.some((item) => item.id === course.id) && `${course.code} ${course.title}`.toLowerCase().includes(needle))
+        .slice(0, 6)
+    : [];
+  const setIntakeCount = (id, count) => setIntake((current) => ({ ...current, [id]: { count } }));
   const mutation = useMutation({
     mutationFn: () =>
       createForecastRun({
         targetTermId: Number(target),
         informationCutoffTermId: Number(cutoffValue),
+        expectedIntake,
+        includeOutsidePrerequisites: outside,
+        includeAboveCapExceptions: aboveCap,
+        offeredCourseIds: offered.map((course) => course.id),
+        offeredEstimates: offered
+          .filter((course) => estimates[course.id] !== undefined && estimates[course.id] !== "" && Number.isFinite(Number(estimates[course.id])))
+          .map((course) => ({ courseId: course.id, headcount: Number(estimates[course.id]) })),
       }),
     onSuccess: async (run) => {
       await client.invalidateQueries({ queryKey: ["coordinator", "runs"] });
@@ -364,6 +414,124 @@ function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
         </Field>
         {!cutoffs.length && <Alert tone="warning">{t("dialog.noCutoff")}</Alert>}
         {isFarCutoff && <Alert tone="warning">{t("dialog.farCutoff")}</Alert>}
+        {intakeTerms.length > 0 && (
+          <fieldset className="flex flex-col gap-3 rounded-lg border border-outline-variant p-3">
+            <legend className="px-1 text-label-lg">{t("dialog.intake.title")}</legend>
+            <p className="text-body-sm text-on-surface-variant">
+              {t("dialog.intake.body", { term: termName(label, latestStarter) })}
+            </p>
+            {intakeTerms.map((term) => (
+              <div key={term.id} className="grid grid-cols-[1fr_6rem] items-center gap-2">
+                <span className="text-body-sm">{termName(label, term)}</span>
+                <Input
+                  type="number"
+                  min="0"
+                  max="5000"
+                  inputMode="numeric"
+                  aria-label={t("dialog.intake.count", { term: termName(label, term) })}
+                  placeholder="0"
+                  value={intake[term.id]?.count ?? ""}
+                  onChange={(event) => setIntakeCount(term.id, event.target.value)}
+                />
+              </div>
+            ))}
+            <Alert tone="warning">{t("dialog.intake.assumption")}</Alert>
+          </fieldset>
+        )}
+        <fieldset className="flex flex-col gap-3 rounded-lg border border-outline-variant p-3">
+          <legend className="px-1 text-label-lg">{t("dialog.offered.title")}</legend>
+          <p className="text-body-sm text-on-surface-variant">{t("dialog.offered.body")}</p>
+          <Input
+            type="search"
+            aria-label={t("dialog.offered.search")}
+            placeholder={t("dialog.offered.search")}
+            value={courseQuery}
+            onChange={(event) => setCourseQuery(event.target.value)}
+          />
+          {matches.length > 0 && (
+            <ul className="flex flex-col gap-1" aria-label={t("dialog.offered.results")}>
+              {matches.map((course) => (
+                <li key={course.id}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    icon="add"
+                    className="h-auto w-full justify-start whitespace-normal text-start"
+                    onClick={() => {
+                      setOffered((current) => [...current, course]);
+                      setCourseQuery("");
+                    }}
+                  >
+                    <bdi>{course.code}</bdi> · {course.title}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {needle && !matches.length && !courses.isPending && (
+            <p className="text-body-sm text-on-surface-variant">{t("dialog.offered.none")}</p>
+          )}
+          {offered.length > 0 && (
+            <ul className="flex flex-col gap-2" aria-label={t("dialog.offered.marked")}>
+              {offered.map((course) => (
+                <li key={course.id} className="flex flex-wrap items-center gap-2">
+                  <Badge tone="info">
+                    <bdi>{course.code}</bdi>
+                    <button
+                      type="button"
+                      className="ms-2 inline-flex"
+                      aria-label={t("dialog.offered.remove", { code: course.code })}
+                      onClick={() => {
+                        setOffered((current) => current.filter((item) => item.id !== course.id));
+                        setEstimates((current) => Object.fromEntries(Object.entries(current).filter(([id]) => id !== String(course.id))));
+                      }}
+                    >
+                      <Icon name="close" size={14} />
+                    </button>
+                  </Badge>
+                  <Input
+                    type="number"
+                    min="0"
+                    max="5000"
+                    inputMode="numeric"
+                    className="w-32"
+                    aria-label={`${t("dialog.offered.estimate")}: ${course.code}`}
+                    placeholder={t("dialog.offered.estimate")}
+                    value={estimates[course.id] ?? ""}
+                    onChange={(event) => setEstimates((current) => ({ ...current, [course.id]: event.target.value }))}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+          {offered.length > 0 && <p className="text-body-sm text-on-surface-variant">{t("dialog.offered.estimateHint")}</p>}
+          {offered.length > 0 && <Alert tone="warning">{t("dialog.offered.rough")}</Alert>}
+        </fieldset>
+        <fieldset className="flex flex-col gap-3 rounded-lg border border-outline-variant p-3">
+          <legend className="px-1 text-label-lg">{t("dialog.switches.title")}</legend>
+          <div className="flex flex-col gap-1">
+            <Switch
+              label={t("dialog.switches.outside")}
+              checked={outside}
+              onChange={setOutside}
+            />
+            <p className="ps-[3.25rem] text-body-sm text-on-surface-variant">
+              {t("dialog.switches.outsideHint")}
+            </p>
+          </div>
+          <div className="flex flex-col gap-1">
+            <Switch
+              label={t("dialog.switches.aboveCap")}
+              checked={aboveCap}
+              onChange={setAboveCap}
+            />
+            <p className="ps-[3.25rem] text-body-sm text-on-surface-variant">
+              {t("dialog.switches.aboveCapHint")}
+            </p>
+          </div>
+          <p className="text-body-sm text-on-surface-variant">{t("dialog.switches.scope")}</p>
+        </fieldset>
         <Alert tone="info">{t("dialog.note")}</Alert>
         {mutation.error && (
           <Alert tone="danger">{mutation.error.message || t("dialog.failed")}</Alert>

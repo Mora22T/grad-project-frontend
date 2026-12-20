@@ -17,7 +17,12 @@ import {
   StatCard,
 } from "@/components/ui";
 import { PATHS } from "@/routes/paths";
-import { listForecastRuns, listRunCourses } from "@/services/api/coordinator/forecastRuns";
+import {
+  getRunAccuracy,
+  listForecastRuns,
+  listRunCourses,
+  listRunPools,
+} from "@/services/api/coordinator/forecastRuns";
 import { formatDate, formatNumber } from "@/utils/format";
 import { ForecastState } from "./ForecastControls";
 import {
@@ -28,13 +33,45 @@ import {
   downloadForecastCsv,
   forecastUrl,
 } from "./forecastData";
-import { termName } from "./forecastLabels";
+import { courseMark, parseMethodLabel, termName } from "./forecastLabels";
+
+// Where the registration data stops, and what was added by hand for later starters (a run for a later term).
+function IntakeNotice({ run, t, label }) {
+  const latest = run.latest_starter_term;
+  const target = { academic_year: run.academic_year, term_type: run.term_type };
+  const order = (term) => term.academic_year * 10 + ({ spring: 1, summer: 2, fall: 3 }[term.term_type] ?? 0);
+  if (!latest || order(target) <= order(latest)) return null;
+  const entries = run.expected_intake ?? [];
+  const list = entries
+    .map((entry) =>
+      t("intake.entry", {
+        count: formatNumber(entry.student_count),
+        term: termName(label, entry),
+        bylaw: t(`bylaws.${entry.bylaw_code}`, { defaultValue: entry.bylaw_code }),
+      }),
+    )
+    .join("; ");
+  return (
+    <Alert tone="warning" title={t("intake.title")}>
+      {entries.length
+        ? t("intake.someBody", { term: termName(label, latest), list })
+        : t("intake.noneBody", { term: termName(label, latest) })}
+    </Alert>
+  );
+}
 
 const PAGE_SIZE = 15;
 const paths = PATHS.coordinator;
 const headcount = (value) =>
   value == null ? "—" : formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const count = (value) => (value == null ? "—" : formatNumber(value));
+const whole = (value) => (value == null ? "—" : formatNumber(Math.round(Number(value))));
+const percent = (value) =>
+  value == null ? "—" : `${formatNumber(Number(value) * 100, { maximumFractionDigits: 1 })}%`;
+const range = (row) =>
+  row.headcount_low == null || row.headcount_high == null
+    ? "—"
+    : `${whole(row.headcount_low)} – ${whole(row.headcount_high)}`;
 
 export default function ForecastRunDetailsPage() {
   const { t } = useTranslation("coordinatorForecastRunDetails");
@@ -52,6 +89,10 @@ export default function ForecastRunDetailsPage() {
       allPages((page) => listForecastRuns({ termId: first.academic_term_id, ...page })),
   });
   const run = runs.data?.find((row) => (row.id ?? row.forecast_run_id) === runId);
+  const pools = useQuery({
+    queryKey: ["coordinator", "pools", runId],
+    queryFn: () => listRunPools(runId),
+  });
 
   if (courses.isPending || courses.isError) {
     return (
@@ -78,6 +119,8 @@ export default function ForecastRunDetailsPage() {
   }
 
   const rows = courses.data;
+  const label_ = parseMethodLabel(run?.method_label);
+  const sizedOnP80 = rows.some((row) => row.headcount_p80 != null);
   const route = { termId: first?.academic_term_id, runId };
   const totals = bylawTotals(rows);
   const sections = COMPONENTS.map((component) => ({
@@ -126,7 +169,7 @@ export default function ForecastRunDetailsPage() {
     >
       {run && (
         <Card className="p-4">
-          <dl className="grid gap-3 text-body-sm sm:grid-cols-4">
+          <dl className="grid gap-3 text-body-sm sm:grid-cols-2 lg:grid-cols-5">
             <Fact term={t("facts.target")} value={termName(label, run)} />
             <Fact
               term={t("facts.cutoff")}
@@ -136,10 +179,26 @@ export default function ForecastRunDetailsPage() {
               })}
             />
             <Fact term={t("facts.started")} value={formatDate(run.started_at, "datetime")} />
-            <Fact term={t("facts.method")} value={run.method_label ?? "—"} />
+            <Fact term={t("facts.method")} value={label_.method ?? run.method_label ?? "—"} />
+            <Fact
+              term={t("facts.code")}
+              value={label_.code ? <span className="font-mono">{label_.code}</span> : "—"}
+            />
           </dl>
+          {label_.isPrediction && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Badge tone={label_.outsideIncluded ? "success" : "warning"}>
+                {t(label_.outsideIncluded ? "switches.outsideOn" : "switches.outsideOff")}
+              </Badge>
+              <Badge tone={label_.aboveCapIncluded ? "success" : "warning"}>
+                {t(label_.aboveCapIncluded ? "switches.aboveCapOn" : "switches.aboveCapOff")}
+              </Badge>
+            </div>
+          )}
         </Card>
       )}
+
+      {run && <IntakeNotice run={run} t={t} label={label} />}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
@@ -191,8 +250,28 @@ export default function ForecastRunDetailsPage() {
         </div>
       </Card>
 
+      {sizedOnP80 && <Alert tone="info">{t("sizing")}</Alert>}
+
+      {run && <AccuracyCard runId={runId} t={t} />}
+
       {rows.every((row) => Number(row.predicted_headcount) === 0) && (
         <Alert tone="info">{t("noDemand")}</Alert>
+      )}
+
+      {pools.data?.items?.length > 0 && (
+        <Card className="p-5">
+          <CardHeader title={t("intake.pools.title")} subtitle={t("intake.pools.subtitle")} className="p-0 pb-3" />
+          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {pools.data.items.map((pool) => (
+              <div key={pool.elective_pool_id} className="min-w-0 rounded-md border border-outline-variant p-3">
+                <dt className="break-words text-label-md text-on-surface-variant">{pool.pool_name}</dt>
+                <dd className="font-serif text-headline-sm font-medium text-on-surface">
+                  {headcount(pool.predicted_headcount)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
       )}
 
       <CourseTable rows={rows} route={route} />
@@ -264,6 +343,8 @@ function CourseTable({ rows, route }) {
             {row.course_code}
           </Link>
           <span className="text-body-sm text-on-surface-variant">{row.course_title}</span>
+          {courseMark(row.source_reference) === "estimate" && <Badge tone="info" className="mt-1 w-fit">{t("table.estimate")}</Badge>}
+          {courseMark(row.source_reference) === "low" && <Badge tone="warning" className="mt-1 w-fit" title={t("table.lowConfidenceTip")}>{t("table.lowConfidence")}</Badge>}
         </div>
       ),
     },
@@ -277,6 +358,18 @@ function CourseTable({ rows, route }) {
       header: t("table.headcount"),
       align: "end",
       render: (row) => headcount(row.predicted_headcount),
+    },
+    {
+      key: "range",
+      header: t("table.range"),
+      align: "end",
+      render: range,
+    },
+    {
+      key: "p80",
+      header: t("table.sizedOn"),
+      align: "end",
+      render: (row) => whole(row.headcount_p80),
     },
     {
       key: "sections",
@@ -340,6 +433,9 @@ function CourseTable({ rows, route }) {
                     "Course title",
                     "Bylaw",
                     "Expected students",
+                    "Likely range low",
+                    "Likely range high",
+                    "Sections sized on (80th percentile)",
                     "Lecture sections needed",
                     "Tutorial sections needed",
                     "Lab sections needed",
@@ -351,6 +447,9 @@ function CourseTable({ rows, route }) {
                     row.course_title,
                     row.bylaw_code,
                     row.predicted_headcount,
+                    row.headcount_low,
+                    row.headcount_high,
+                    row.headcount_p80,
                     row.implied_lecture_sections,
                     row.implied_tutorial_sections,
                     row.implied_lab_sections,
@@ -369,7 +468,7 @@ function CourseTable({ rows, route }) {
         columns={columns}
         rows={visible}
         getRowId={(row) => row.offering_forecast_id}
-        minWidth={760}
+        minWidth={980}
         caption={t("table.title")}
         empty={<EmptyState icon="search_off" title={t("table.empty")} className="py-0" />}
       />
@@ -380,6 +479,80 @@ function CourseTable({ rows, route }) {
         onPageChange={setPage}
         className="border-t border-outline-variant/70"
       />
+    </Card>
+  );
+}
+
+// The run against the registrations the data already holds for its term (nothing to show for a term still ahead).
+function AccuracyCard({ runId, t }) {
+  const accuracy = useQuery({
+    queryKey: ["coordinator", "accuracy", runId],
+    queryFn: () => getRunAccuracy(runId),
+  });
+  if (accuracy.isPending) return null;
+  if (accuracy.isError) {
+    return (
+      <Card className="p-5">
+        <ForecastState error={accuracy.error} retry={accuracy.refetch} />
+      </Card>
+    );
+  }
+  const data = accuracy.data;
+  const largest = [...data.items]
+    .sort((a, b) => Math.abs(b.difference) - Math.abs(a.difference))
+    .slice(0, 5);
+  const columns = [
+    {
+      key: "course",
+      header: t("accuracy.course"),
+      render: (row) => (
+        <div className="flex min-w-0 flex-col">
+          <span className="font-medium">{row.course_code}</span>
+          <span className="text-body-sm text-on-surface-variant">{row.course_title}</span>
+        </div>
+      ),
+    },
+    { key: "forecast", header: t("accuracy.forecast"), align: "end", render: (row) => whole(row.forecast) },
+    { key: "registered", header: t("accuracy.registered"), align: "end", render: (row) => count(row.registered) },
+    {
+      key: "difference",
+      header: t("accuracy.difference"),
+      align: "end",
+      render: (row) => (
+        <span dir="ltr">
+          {row.difference > 0 ? "+" : ""}
+          {formatNumber(Math.round(row.difference))}
+        </span>
+      ),
+    },
+  ];
+  return (
+    <Card className="min-w-0 p-5">
+      <CardHeader title={t("accuracy.title")} subtitle={t("accuracy.subtitle")} className="p-0 pb-3" />
+      {!data.available ? (
+        <p className="text-body-sm text-on-surface-variant">{t("accuracy.notAvailable")}</p>
+      ) : (
+        <div className="flex flex-col gap-4">
+          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <Fact term={t("accuracy.totalForecast")} value={whole(data.total_forecast)} />
+            <Fact term={t("accuracy.totalRegistered")} value={count(data.total_registered)} />
+            <Fact term={t("accuracy.error")} value={percent(data.weighted_error)} />
+            <Fact
+              term={t("accuracy.bias")}
+              value={<span dir="ltr">{percent(data.bias)}</span>}
+            />
+            <Fact term={t("accuracy.inRange")} value={percent(data.within_range_share)} />
+          </dl>
+          <p className="text-body-sm text-on-surface-variant">{t("accuracy.note")}</p>
+          <DataTable
+            columns={columns}
+            rows={largest}
+            getRowId={(row) => row.course_id}
+            minWidth={420}
+            caption={t("accuracy.largest")}
+          />
+        </div>
+      )}
     </Card>
   );
 }
