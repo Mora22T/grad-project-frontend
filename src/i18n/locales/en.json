@@ -2865,7 +2865,6 @@
   "coordinatorForecastRuns": {
     "title": "Forecast runs",
     "description": "See the forecast runs for a term. Start a new run and open its results.",
-    "engine": "PHASE1-BASELINE v1",
     "newRun": "New run",
     "stats": {
       "runs": "Runs for this term",
