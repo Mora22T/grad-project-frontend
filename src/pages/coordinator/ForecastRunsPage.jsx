@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { generatePath, Link, useSearchParams } from "react-router";
 import {
@@ -22,7 +22,11 @@ import {
 } from "@/components/ui";
 import { useToast } from "@/hooks/useToast";
 import { PATHS } from "@/routes/paths";
-import { createForecastRun, exportForecastRuns } from "@/services/api/coordinator/forecastRuns";
+import {
+  createForecastRun,
+  exportForecastRuns,
+  listOfferableCourses,
+} from "@/services/api/coordinator/forecastRuns";
 import { setPlanningTerm } from "@/services/api/coordinator/terms";
 import { formatDate, formatNumber } from "@/utils/format";
 import { ForecastState, TermField } from "./ForecastControls";
@@ -322,6 +326,16 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
   // Both on by default: students do register without a prerequisite and above the credit cap (design v5 section 5).
   const [outside, setOutside] = useState(true);
   const [aboveCap, setAboveCap] = useState(true);
+  // Courses marked as offered in the target season (they may have no history there).
+  const [offered, setOffered] = useState([]);
+  const [courseQuery, setCourseQuery] = useState("");
+  const courses = useQuery({ queryKey: ["coordinator", "offerable-courses"], queryFn: listOfferableCourses, staleTime: 5 * 60 * 1000 });
+  const needle = courseQuery.trim().toLowerCase();
+  const matches = needle
+    ? (courses.data?.items ?? [])
+        .filter((course) => !offered.some((item) => item.id === course.id) && `${course.code} ${course.title}`.toLowerCase().includes(needle))
+        .slice(0, 6)
+    : [];
   const setIntakeCount = (id, count) => setIntake((current) => ({ ...current, [id]: { count } }));
   const mutation = useMutation({
     mutationFn: () =>
@@ -331,6 +345,7 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
         expectedIntake,
         includeOutsidePrerequisites: outside,
         includeAboveCapExceptions: aboveCap,
+        offeredCourseIds: offered.map((course) => course.id),
       }),
     onSuccess: async (run) => {
       await client.invalidateQueries({ queryKey: ["coordinator", "runs"] });
@@ -418,6 +433,61 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
             <Alert tone="warning">{t("dialog.intake.assumption")}</Alert>
           </fieldset>
         )}
+        <fieldset className="flex flex-col gap-3 rounded-lg border border-outline-variant p-3">
+          <legend className="px-1 text-label-lg">{t("dialog.offered.title")}</legend>
+          <p className="text-body-sm text-on-surface-variant">{t("dialog.offered.body")}</p>
+          <Input
+            type="search"
+            aria-label={t("dialog.offered.search")}
+            placeholder={t("dialog.offered.search")}
+            value={courseQuery}
+            onChange={(event) => setCourseQuery(event.target.value)}
+          />
+          {matches.length > 0 && (
+            <ul className="flex flex-col gap-1" aria-label={t("dialog.offered.results")}>
+              {matches.map((course) => (
+                <li key={course.id}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    icon="add"
+                    className="h-auto w-full justify-start whitespace-normal text-start"
+                    onClick={() => {
+                      setOffered((current) => [...current, course]);
+                      setCourseQuery("");
+                    }}
+                  >
+                    <bdi>{course.code}</bdi> · {course.title}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {needle && !matches.length && !courses.isPending && (
+            <p className="text-body-sm text-on-surface-variant">{t("dialog.offered.none")}</p>
+          )}
+          {offered.length > 0 && (
+            <ul className="flex flex-wrap gap-2" aria-label={t("dialog.offered.marked")}>
+              {offered.map((course) => (
+                <li key={course.id}>
+                  <Badge tone="info">
+                    <bdi>{course.code}</bdi>
+                    <button
+                      type="button"
+                      className="ms-2 inline-flex"
+                      aria-label={t("dialog.offered.remove", { code: course.code })}
+                      onClick={() => setOffered((current) => current.filter((item) => item.id !== course.id))}
+                    >
+                      <Icon name="close" size={14} />
+                    </button>
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          )}
+          {offered.length > 0 && <Alert tone="warning">{t("dialog.offered.rough")}</Alert>}
+        </fieldset>
         <fieldset className="flex flex-col gap-3 rounded-lg border border-outline-variant p-3">
           <legend className="px-1 text-label-lg">{t("dialog.switches.title")}</legend>
           <div className="flex flex-col gap-1">
