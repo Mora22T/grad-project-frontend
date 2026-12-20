@@ -5065,7 +5065,7 @@
     },
     "addDrop": {
       "title": "Add/drop follows the credit limit",
-      "body": "A student cannot add or drop in a way that takes the term load above the credit limit (see the registration tab), or below its minimum. Use Add/drop check on a student's page to test a change. Who approves an add/drop is not decided yet."
+      "body": "A student cannot add or drop in a way that takes the term load above the credit limit (see the registration tab), or below its minimum. Use Add/drop check on a student's page to test a change. The student's assigned advisor approves or rejects an add/drop request; an approval is a record only, nothing is registered."
     },
     "grades": {
       "highest": "When a course is repeated, the highest grade counts toward the CGPA.",
@@ -5186,7 +5186,7 @@
       "failed": "The check could not run",
       "noTermTitle": "No registration term",
       "noTermBody": "There is no term to check against yet.",
-      "readOnly": "Read only. Registration itself is done in the university system; who approves an add/drop is not decided yet.",
+      "readOnly": "This check changes nothing. Registration itself is done in the university system. The student's assigned advisor approves or rejects an add/drop request; an approval is a record only.",
       "dropTitle": "Drop",
       "dropLegend": "Registered now",
       "noRegistered": "No registered courses.",
