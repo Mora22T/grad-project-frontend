@@ -26,3 +26,15 @@ export function parseMethodLabel(text) {
     aboveCapIncluded: !parts.some((part) => part.includes("without registrations above the credit cap")),
   };
 }
+
+/**
+ * What the coordinator did to one course of a prediction run, read from the course's own source text:
+ * "estimate" (a typed headcount replaced the model's), "low" (marked offered, nothing typed) or null.
+ * @param {string|null|undefined} text
+ */
+export function courseMark(text) {
+  const value = String(text ?? "");
+  if (value.includes("coordinator estimate")) return "estimate";
+  if (value.includes("marked offered, no estimate")) return "low";
+  return null;
+}
