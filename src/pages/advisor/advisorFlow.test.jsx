@@ -106,6 +106,9 @@ describe("Advisor routes on the mock reads", { timeout: 16000 }, () => {
     const router = open(`/advisor/students/${row.id}?termId=5`);
     await screen.findByRole("heading", { name: /Student Overview:/ });
     await screen.findByText("Academic transcript");
+    expect(screen.getByRole("button", { name: /Export transcript/ })).toBeTruthy();
+    expect(screen.getAllByText("Credits passed").length).toBeGreaterThan(0);
+    expect(screen.getByText("Total credits taken")).toBeTruthy();
     expect(screen.getByText("Credit limits for registration")).toBeTruthy();
     fireEvent.click(screen.getByRole("link", { name: "Remaining courses" }));
     const table = await screen.findByRole("table", {
