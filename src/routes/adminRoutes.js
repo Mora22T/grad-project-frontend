@@ -11,6 +11,7 @@ export const adminRoutes = [
   { path: p.programs, ...lazyPage(() => import("@/pages/admin/ProgramsPage")) },
   { path: p.studyPlans, ...lazyPage(() => import("@/pages/admin/StudyPlansPage")) },
   { path: p.bylaws, ...lazyPage(() => import("@/pages/admin/BylawsPage")) },
+  { path: p.creditLimitsImport, ...lazyPage(() => import("@/pages/shared/RulesImportPage")) },
   { path: p.creditLimits, ...lazyPage(() => import("@/pages/admin/CreditLimitsPage")) },
   { path: p.gradeScales, ...lazyPage(() => import("@/pages/admin/GradeScalesPage")) },
   { path: p.terms, ...lazyPage(() => import("@/pages/admin/TermsPage")) },

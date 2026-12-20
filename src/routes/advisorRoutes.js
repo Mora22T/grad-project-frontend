@@ -9,6 +9,9 @@ export const advisorRoutes = [
   { path: p.studentOverview, ...lazyPage(() => import("@/pages/advisor/StudentOverviewPage")) },
   { path: p.studentCourses, ...lazyPage(() => import("@/pages/advisor/StudentCoursesPage")) },
   { path: p.studentPlan, ...lazyPage(() => import("@/pages/advisor/StudentPlanPage")) },
+  { path: p.studentCustomPlan, ...lazyPage(() => import("@/pages/advisor/StudentCustomPlanPage")) },
+  { path: p.studentAddDrop, ...lazyPage(() => import("@/pages/advisor/StudentAddDropPage")) },
+  { path: p.addDropRequests, ...lazyPage(() => import("@/pages/advisor/AddDropRequestsPage")) },
   { path: p.rules, ...lazyPage(() => import("@/pages/advisor/AdvisorRulesPage")) },
   { path: p.offerings, ...lazyPage(() => import("@/pages/advisor/OfferingForecastPage")) },
   {
