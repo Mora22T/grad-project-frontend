@@ -12,6 +12,7 @@ export function ProgressMark({ progress }) {
     <Badge tone={PROGRESS_TONE[progress.status]} icon={PROGRESS_ICON[progress.status]}>
       {t(`status.${progress.status}`)}
       {progress.letter ? ` · ${progress.letter}` : ""}
+      {progress.via ? ` · ${t("via", { code: progress.via.code })}` : ""}
     </Badge>
   );
 }
