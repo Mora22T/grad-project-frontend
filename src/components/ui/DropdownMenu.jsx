@@ -88,8 +88,10 @@ export function DropdownMenu({ trigger, items, align = "end", className }) {
                   }}
                   className={cn(
                     "flex w-full items-center gap-2.5 px-3 py-2 text-start text-body-md transition-colors",
-                    "hover:bg-surface-container-low focus:bg-surface-container-low focus:outline-none disabled:opacity-50",
-                    item.tone === "danger" ? "text-error" : "text-on-surface",
+                    "focus:outline-none disabled:opacity-50",
+                    item.tone === "danger"
+                      ? "text-error hover:bg-error-container/50 focus-visible:bg-error-container/50"
+                      : "text-on-surface hover:bg-surface-container-high focus-visible:bg-surface-container-high",
                   )}
                 >
                   {item.icon && <Icon name={item.icon} size={18} />}
