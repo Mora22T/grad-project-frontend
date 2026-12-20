@@ -45,7 +45,7 @@ export function Dialog({ open, onClose, title, description, footer, size = "md",
               </div>
               <IconButton icon="close" label={t("actions.close")} size="sm" onClick={onClose} />
             </header>
-            <div className="overflow-y-auto px-6 py-5">{children}</div>
+            <div className="relative overflow-y-auto px-6 py-5">{children}</div>
             {footer && (
               <footer className="flex flex-wrap justify-end gap-2 border-t border-outline-variant/70 px-6 py-4">
                 {footer}
