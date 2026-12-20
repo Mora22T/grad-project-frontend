@@ -48,7 +48,7 @@ function SectionTable({ row }) {
       key: "demand",
       header: t("componentDemand"),
       render: (item) =>
-        formatNumber(item.exists ? row.predicted_headcount : null, {
+        formatNumber(item.exists ? row.sized_on : null, {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         }),
@@ -57,9 +57,9 @@ function SectionTable({ row }) {
       key: "formula",
       header: t("formula"),
       render: (item) =>
-        item.exists && item.class_size > 0 && row.predicted_headcount != null ? (
+        item.exists && item.class_size > 0 && row.sized_on != null ? (
           <bdi>
-            ⌈{formatNumber(row.predicted_headcount)} / {formatNumber(item.class_size)}⌉
+            ⌈{formatNumber(row.sized_on)} / {formatNumber(item.class_size)}⌉
           </bdi>
         ) : (
           "—"
@@ -84,13 +84,23 @@ function SectionTable({ row }) {
     },
   ];
   return (
-    <DataTable
-      columns={columns}
-      rows={row.components}
-      getRowId={(item) => item.component_type}
-      minWidth={530}
-      caption={t("sections")}
-    />
+    <div className="flex flex-col gap-3">
+      <DataTable
+        columns={columns}
+        rows={row.components}
+        getRowId={(item) => item.component_type}
+        minWidth={530}
+        caption={t("sections")}
+      />
+      {row.headcount_p80 != null && (
+        <p className="text-body-sm text-on-surface-variant">
+          {t("sizedDetail", {
+            p80: formatNumber(Math.round(row.headcount_p80)),
+            mean: formatNumber(Math.round(Number(row.predicted_headcount))),
+          })}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -185,6 +195,11 @@ function MatrixResults({ rows, courseId, runId, selectCourse }) {
       header: t("headcount"),
       render: (row) => formatHeadcount(row.predicted_headcount),
     },
+    {
+      key: "sizedOn",
+      header: t("sizedOn"),
+      render: (row) => (row.headcount_p80 == null ? "—" : formatNumber(Math.round(row.headcount_p80))),
+    },
     ...COMPONENTS.map((type) => ({
       key: type,
       header: t(`components.${type}`),
@@ -206,12 +221,14 @@ function MatrixResults({ rows, courseId, runId, selectCourse }) {
         t("course"),
         t("bylaw"),
         t("headcount"),
+        t("sizedOn"),
         ...COMPONENTS.map((type) => t(`components.${type}`)),
       ],
       ...filtered.map((row) => [
         row.course_code,
         bylawName(row.bylaw_code),
         row.predicted_headcount,
+        row.headcount_p80,
         ...COMPONENTS.map((type) => count(row, type)),
       ]),
     ]);
@@ -221,6 +238,9 @@ function MatrixResults({ rows, courseId, runId, selectCourse }) {
       <Alert tone="policy" title={t("calculationPolicy")}>
         {t("calculationNote")}
       </Alert>
+      {rows.some((row) => row.headcount_p80 != null) && (
+        <Alert tone="info">{t("sizedNote")}</Alert>
+      )}
       {filtered.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {bylawTotals(filtered).map(({ bylaw: code, headcount }) => (
