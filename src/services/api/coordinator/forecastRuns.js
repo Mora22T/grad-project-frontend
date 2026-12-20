@@ -7,15 +7,32 @@ import { http } from "@/services/http";
 
 /**
  * POST /forecast-runs (contract). Starts one baseline run.
- * @param {{ targetTermId: number, informationCutoffTermId: number }} body The cutoff must
- *   precede the target term, otherwise 400 VALIDATION_ERROR.
+ * @param {{ targetTermId: number, informationCutoffTermId: number,
+ *   expectedIntake?: Array<{ termId: number, count: number, bylaw?: "old_cs"|"bylaw_2025" }>,
+ *   includeOutsidePrerequisites?: boolean, includeAboveCapExceptions?: boolean }} body
+ *   The two switches default to true on the server (prediction runs only): students who register without
+ *   a prerequisite passed, and registrations above the credit cap (council exceptions or swaps).
+ *   The cutoff must precede the target term, otherwise 400 VALIDATION_ERROR. expectedIntake: starters the
+ *   coordinator expects after the newest one in the data (an assumption, stored with the run).
  * @returns {Promise<{ forecast_run_id: string, students_without_template: number,
  *   academic_term_id: number, information_cutoff_term_id: number, status: string,
  *   course_count: number, incomplete_course_count: number, started_at: string,
  *   finished_at: string }>}
  */
-export function createForecastRun({ targetTermId, informationCutoffTermId }) {
-  return http.post("/forecast-runs", { targetTermId, informationCutoffTermId });
+export function createForecastRun({
+  targetTermId,
+  informationCutoffTermId,
+  expectedIntake = [],
+  includeOutsidePrerequisites = true,
+  includeAboveCapExceptions = true,
+}) {
+  return http.post("/forecast-runs", {
+    targetTermId,
+    informationCutoffTermId,
+    expectedIntake,
+    includeOutsidePrerequisites,
+    includeAboveCapExceptions,
+  });
 }
 
 /**
@@ -87,4 +104,27 @@ export function getRunCourse(runId, courseId) {
  */
 export function exportForecastRuns(query) {
   return http.get("/forecast-runs/export", { query });
+}
+
+/**
+ * GET /forecast-runs/:runId/pools. Head count on each elective / general-education pool box of a run.
+ * @param {string} runId
+ * @returns {Promise<{ forecast_run_id: string, items: Array<{ elective_pool_id: number,
+ *   pool_name: string, predicted_headcount: string }> }>}
+ */
+export function listRunPools(runId) {
+  return http.get(`/forecast-runs/${encodeURIComponent(runId)}/pools`);
+}
+
+/**
+ * GET /forecast-runs/:runId/accuracy. The run against the registrations the data already holds for its term.
+ * @param {string} runId
+ * @returns {Promise<{ forecast_run_id: string, academic_term_id: number, available: boolean,
+ *   total_forecast: number, total_registered: number, weighted_error: number|null, bias: number|null,
+ *   within_range_share: number|null, items: Array<{ course_id: number, course_code: string,
+ *   course_title: string, forecast: number, registered: number, difference: number,
+ *   within_range: boolean|null }> }>}
+ */
+export function getRunAccuracy(runId) {
+  return http.get(`/forecast-runs/${encodeURIComponent(runId)}/accuracy`);
 }
