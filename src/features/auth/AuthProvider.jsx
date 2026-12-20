@@ -150,6 +150,10 @@ export function AuthProvider({ children }) {
     queryClient.cancelQueries();
     await navigate(PATHS.landing, { replace: true });
     clearUserData(queryClient);
+    // clearUserData empties session storage, flag included. The signed-in page can still be
+    // mounted for a moment: without the flag its guard would send the user to /login with the
+    // old page in ?redirect=, and the next person to sign in (another role) would be sent there.
+    markSignedOut();
     signingOut.current = false;
   }, [navigate, queryClient]);
 
