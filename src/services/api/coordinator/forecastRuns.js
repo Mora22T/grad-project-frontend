@@ -9,7 +9,10 @@ import { http } from "@/services/http";
  * POST /forecast-runs (contract). Starts one baseline run.
  * @param {{ targetTermId: number, informationCutoffTermId: number,
  *   expectedIntake?: Array<{ termId: number, count: number, bylaw?: "old_cs"|"bylaw_2025" }>,
- *   includeOutsidePrerequisites?: boolean, includeAboveCapExceptions?: boolean }} body
+ *   includeOutsidePrerequisites?: boolean, includeAboveCapExceptions?: boolean,
+ *   offeredCourseIds?: number[] }} body
+ *   offeredCourseIds: courses the coordinator marks as offered in the target season, on top of what history
+ *   says (prediction runs only; a marked course has no history there, so its number is rough).
  *   The two switches default to true on the server (prediction runs only): students who register without
  *   a prerequisite passed, and registrations above the credit cap (council exceptions or swaps).
  *   The cutoff must precede the target term, otherwise 400 VALIDATION_ERROR. expectedIntake: starters the
@@ -25,6 +28,7 @@ export function createForecastRun({
   expectedIntake = [],
   includeOutsidePrerequisites = true,
   includeAboveCapExceptions = true,
+  offeredCourseIds = [],
 }) {
   return http.post("/forecast-runs", {
     targetTermId,
@@ -32,6 +36,7 @@ export function createForecastRun({
     expectedIntake,
     includeOutsidePrerequisites,
     includeAboveCapExceptions,
+    offeredCourseIds,
   });
 }
 
@@ -127,4 +132,13 @@ export function listRunPools(runId) {
  */
 export function getRunAccuracy(runId) {
   return http.get(`/forecast-runs/${encodeURIComponent(runId)}/accuracy`);
+}
+
+/**
+ * GET /forecast-runs/offerable-courses. The old-bylaw courses on a study-plan sheet or in an elective pool,
+ * for the picker that marks courses as offered in a run's season.
+ * @returns {Promise<{ items: Array<{ id: number, code: string, title: string, credits: number }> }>}
+ */
+export function listOfferableCourses() {
+  return http.get("/forecast-runs/offerable-courses");
 }
