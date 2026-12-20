@@ -210,7 +210,22 @@ export default function CourseForecastDetailsPage() {
           )}
         />
         <StatCard label={t("unresolved")} value={formatNumber(course.unresolved_pair_count)} />
+        {course.headcount_low != null && course.headcount_high != null && (
+          <StatCard
+            label={t("range")}
+            value={`${formatNumber(Math.round(course.headcount_low))} – ${formatNumber(Math.round(course.headcount_high))}`}
+            hint={t("rangeHint")}
+          />
+        )}
+        {course.headcount_p80 != null && (
+          <StatCard
+            label={t("p80")}
+            value={formatNumber(Math.round(course.headcount_p80))}
+            hint={t("p80Hint")}
+          />
+        )}
       </div>
+      <SourcesCard source={course.demand_by_source} total={Number(course.predicted_headcount)} t={t} />
       <Card className="min-w-0">
         <CardHeader title={t("ruleEvidence")} subtitle={course.source_reference} />
         <DataTable
@@ -245,7 +260,14 @@ export default function CourseForecastDetailsPage() {
         </div>
       </Card>
       <Card className="min-w-0">
-        <CardHeader title={t("implied")} />
+        <CardHeader
+          title={t("implied")}
+          subtitle={
+            course.headcount_p80 != null
+              ? t("sizedOn", { count: Math.round(course.headcount_p80) })
+              : undefined
+          }
+        />
         <div className="grid gap-3 p-4 sm:grid-cols-3">
           {COMPONENTS.map((type) => (
             <div key={type} className="rounded-lg bg-surface-container-low p-4">
@@ -258,5 +280,56 @@ export default function CourseForecastDetailsPage() {
         </div>
       </Card>
     </div>
+  );
+}
+
+const SOURCE_ORDER = [
+  "on_plan",
+  "behind",
+  "ahead",
+  "retake",
+  "grade_improvement",
+  "outside_prerequisites",
+  "above_cap_exceptions",
+  "after_wp",
+  "elective_box",
+  "other_courses",
+  "new_intake",
+];
+
+// Seats of the forecast by kind of student (stored with each prediction run; null for the older rules runs).
+function SourcesCard({ source, total, t }) {
+  if (!source) return null;
+  const rows = SOURCE_ORDER.map((key) => ({ key, seats: Number(source[key] ?? 0) }))
+    .concat(Object.keys(source).filter((key) => !SOURCE_ORDER.includes(key)).map((key) => ({ key, seats: Number(source[key]) })))
+    .filter((row) => row.seats >= 0.05)
+    .sort((a, b) => b.seats - a.seats);
+  const columns = [
+    { key: "source", header: t("sources.source"), render: (row) => t(`sources.labels.${row.key}`, { defaultValue: row.key }) },
+    {
+      key: "seats",
+      header: t("sources.seats"),
+      align: "end",
+      render: (row) => formatNumber(row.seats, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    },
+    {
+      key: "share",
+      header: t("sources.share"),
+      align: "end",
+      render: (row) => (total > 0 ? `${formatNumber((100 * row.seats) / total, { maximumFractionDigits: 0 })}%` : "—"),
+    },
+  ];
+  return (
+    <Card className="min-w-0">
+      <CardHeader title={t("sources.title")} subtitle={t("sources.subtitle")} />
+      <DataTable
+        columns={columns}
+        rows={rows}
+        getRowId={(row) => row.key}
+        minWidth={420}
+        caption={t("sources.title")}
+        empty={t("sources.empty")}
+      />
+    </Card>
   );
 }

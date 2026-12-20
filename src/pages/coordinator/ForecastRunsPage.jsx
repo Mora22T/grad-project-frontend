@@ -18,6 +18,7 @@ import {
   Pagination,
   Select,
   StatCard,
+  Switch,
 } from "@/components/ui";
 import { useToast } from "@/hooks/useToast";
 import { PATHS } from "@/routes/paths";
@@ -318,6 +319,9 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
       termId: term.id,
       count: Number(intake[term.id].count),
     }));
+  // Both on by default: students do register without a prerequisite and above the credit cap (design v5 section 5).
+  const [outside, setOutside] = useState(true);
+  const [aboveCap, setAboveCap] = useState(true);
   const setIntakeCount = (id, count) => setIntake((current) => ({ ...current, [id]: { count } }));
   const mutation = useMutation({
     mutationFn: () =>
@@ -325,6 +329,8 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
         targetTermId: Number(target),
         informationCutoffTermId: Number(cutoffValue),
         expectedIntake,
+        includeOutsidePrerequisites: outside,
+        includeAboveCapExceptions: aboveCap,
       }),
     onSuccess: async (run) => {
       await client.invalidateQueries({ queryKey: ["coordinator", "runs"] });
@@ -412,6 +418,30 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
             <Alert tone="warning">{t("dialog.intake.assumption")}</Alert>
           </fieldset>
         )}
+        <fieldset className="flex flex-col gap-3 rounded-lg border border-outline-variant p-3">
+          <legend className="px-1 text-label-lg">{t("dialog.switches.title")}</legend>
+          <div className="flex flex-col gap-1">
+            <Switch
+              label={t("dialog.switches.outside")}
+              checked={outside}
+              onChange={setOutside}
+            />
+            <p className="ps-[3.25rem] text-body-sm text-on-surface-variant">
+              {t("dialog.switches.outsideHint")}
+            </p>
+          </div>
+          <div className="flex flex-col gap-1">
+            <Switch
+              label={t("dialog.switches.aboveCap")}
+              checked={aboveCap}
+              onChange={setAboveCap}
+            />
+            <p className="ps-[3.25rem] text-body-sm text-on-surface-variant">
+              {t("dialog.switches.aboveCapHint")}
+            </p>
+          </div>
+          <p className="text-body-sm text-on-surface-variant">{t("dialog.switches.scope")}</p>
+        </fieldset>
         <Alert tone="info">{t("dialog.note")}</Alert>
         {mutation.error && (
           <Alert tone="danger">{mutation.error.message || t("dialog.failed")}</Alert>
