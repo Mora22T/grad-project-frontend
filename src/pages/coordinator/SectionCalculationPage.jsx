@@ -17,7 +17,7 @@ import {
   StatCard,
 } from "@/components/ui";
 import { getRunCourseSections, listRunSections } from "@/services/api/coordinator/sections";
-import { formatNumber } from "@/utils/format";
+import { formatNumber, formatWhole } from "@/utils/format";
 import { ForecastState, RunFields } from "./ForecastControls";
 import {
   allPages,
@@ -26,11 +26,12 @@ import {
   COMPONENTS,
   downloadForecastCsv,
   useForecastContext,
+  roundSeats,
 } from "./forecastData";
 
 const PAGE_SIZE = 10;
 const formatHeadcount = (value) =>
-  formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  formatWhole(value);
 function SectionTable({ row }) {
   const { t } = useTranslation("sectionCalculation");
   const columns = [
@@ -48,10 +49,7 @@ function SectionTable({ row }) {
       key: "demand",
       header: t("componentDemand"),
       render: (item) =>
-        formatNumber(item.exists ? row.sized_on : null, {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        }),
+        item.exists ? formatWhole(row.sized_on) : "—",
     },
     {
       key: "formula",
@@ -59,7 +57,7 @@ function SectionTable({ row }) {
       render: (item) =>
         item.exists && item.class_size > 0 && row.sized_on != null ? (
           <bdi>
-            ⌈{formatNumber(row.sized_on)} / {formatNumber(item.class_size)}⌉
+            ⌈{formatWhole(row.sized_on)} / {formatNumber(item.class_size)}⌉
           </bdi>
         ) : (
           "—"
@@ -228,7 +226,7 @@ function MatrixResults({ rows, courseId, runId, selectCourse }) {
       ...filtered.map((row) => [
         row.course_code,
         bylawName(row.bylaw_code),
-        row.predicted_headcount,
+        roundSeats(row.predicted_headcount),
         row.sizing_level == null ? null : row.sized_on,
         ...COMPONENTS.map((type) => count(row, type)),
       ]),

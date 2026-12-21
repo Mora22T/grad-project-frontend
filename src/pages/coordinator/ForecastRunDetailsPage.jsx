@@ -23,7 +23,7 @@ import {
   listRunCourses,
   listRunPools,
 } from "@/services/api/coordinator/forecastRuns";
-import { formatDate, formatNumber } from "@/utils/format";
+import { formatDate, formatNumber, formatWhole } from "@/utils/format";
 import { ForecastState } from "./ForecastControls";
 import {
   allPages,
@@ -32,6 +32,7 @@ import {
   COMPONENTS,
   downloadForecastCsv,
   forecastUrl,
+  roundSeats,
 } from "./forecastData";
 import { courseMark, parseMethodLabel, termName } from "./forecastLabels";
 
@@ -63,7 +64,7 @@ function IntakeNotice({ run, t, label }) {
 const PAGE_SIZE = 15;
 const paths = PATHS.coordinator;
 const headcount = (value) =>
-  value == null ? "—" : formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  formatWhole(value);
 const count = (value) => (value == null ? "—" : formatNumber(value));
 const whole = (value) => (value == null ? "—" : formatNumber(Math.round(Number(value))));
 const percent = (value) =>
@@ -484,10 +485,10 @@ function CourseTable({ rows, route }) {
                     row.course_code,
                     row.course_title,
                     row.bylaw_code,
-                    row.predicted_headcount,
-                    row.headcount_low,
-                    row.headcount_high,
-                    row.sized_on,
+                    roundSeats(row.predicted_headcount),
+                    roundSeats(row.headcount_low),
+                    roundSeats(row.headcount_high),
+                    roundSeats(row.sized_on),
                     row.sizing_level,
                     row.implied_lecture_sections,
                     row.implied_tutorial_sections,

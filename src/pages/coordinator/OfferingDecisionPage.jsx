@@ -28,7 +28,7 @@ import {
 import { getRunCourse } from "@/services/api/coordinator/forecastRuns";
 import { listCoordinatorTerms } from "@/services/api/coordinator/terms";
 import { readAssistantDraft } from "./assistantDraft";
-import { formatDate, formatNumber } from "@/utils/format";
+import { formatDate, formatNumber, formatWhole } from "@/utils/format";
 import { PageTabs } from "./PageTabs";
 import { DECISION_TABS } from "./pageTabItems";
 
@@ -176,7 +176,7 @@ export default function OfferingDecisionPage() {
       key: "predicted_headcount",
       header: t("headcount"),
       align: "end",
-      render: (row) => formatNumber(row.predicted_headcount),
+      render: (row) => formatWhole(row.predicted_headcount),
     },
     {
       key: "sections",
@@ -496,7 +496,7 @@ function DecisionEditor({ termId, courseId, record, assistant, onClose, onSaved 
           value={record?.course_code ?? formatNumber(courseId)}
           hint={record?.course_title}
         />
-        <StatCard label={t("headcount")} value={formatNumber(record?.predicted_headcount)} />
+        <StatCard label={t("headcount")} value={formatWhole(record?.predicted_headcount)} />
       </div>
       <section aria-label={t("provisioning")} className="space-y-3">
         <h3 className="font-serif text-headline-sm font-medium">{t("provisioning")}</h3>

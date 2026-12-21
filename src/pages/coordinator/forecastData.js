@@ -96,6 +96,10 @@ export function useForecastContext() {
   };
 }
 
+/** A seat number for a CSV cell: whole seats (2026-12-21); empty stays empty. */
+export const roundSeats = (value) =>
+  value == null || value === "" || Number.isNaN(Number(value)) ? value : Math.round(Number(value));
+
 export function downloadForecastCsv(name, rows) {
   const csv = rows
     .map((row) =>
