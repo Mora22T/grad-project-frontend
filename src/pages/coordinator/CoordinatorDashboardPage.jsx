@@ -83,8 +83,10 @@ export default function CoordinatorDashboardPage() {
 
 function Summary({ rows, openGaps, route }) {
   const { t } = useTranslation("coordinatorDashboard");
-  const pending = rows
-    .filter((row) => row.decision_status !== "decided")
+  const undecided = rows.filter((row) => row.decision_status !== "decided");
+  // Only courses whose forecast looks off against last year need the coordinator's attention first (2026-12-21).
+  const pending = undecided
+    .filter((row) => row.needs_review)
     .sort((a, b) => Number(b.predicted_headcount) - Number(a.predicted_headcount));
   const top = [...rows]
     .sort((a, b) => Number(b.predicted_headcount) - Number(a.predicted_headcount))
@@ -122,6 +124,25 @@ function Summary({ rows, openGaps, route }) {
       header: t("table.headcount"),
       align: "end",
       render: (row) => headcount(row.predicted_headcount),
+    },
+    {
+      key: "lastYear",
+      header: t("table.lastYear"),
+      align: "end",
+      render: (row) => (row.previous_year_registered == null ? "—" : formatNumber(row.previous_year_registered)),
+    },
+    {
+      key: "why",
+      header: t("table.why"),
+      render: (row) => (
+        <div className="flex flex-col gap-1">
+          {(row.review_reasons ?? []).map((reason) => (
+            <Badge key={reason} tone="warning">
+              {t(`table.reasons.${reason}`, { defaultValue: reason })}
+            </Badge>
+          ))}
+        </div>
+      ),
     },
     {
       key: "sections",
@@ -172,7 +193,7 @@ function Summary({ rows, openGaps, route }) {
         <StatCard
           label={t("stats.decisions")}
           icon="task_alt"
-          value={`${formatNumber(rows.length - pending.length)} / ${formatNumber(rows.length)}`}
+          value={`${formatNumber(rows.length - undecided.length)} / ${formatNumber(rows.length)}`}
           hint={t("stats.decisionsHint")}
         />
         <StatCard
@@ -224,7 +245,7 @@ function Summary({ rows, openGaps, route }) {
           columns={columns}
           rows={pending.slice(0, TOP)}
           getRowId={(row) => row.offering_forecast_id}
-          minWidth={760}
+          minWidth={900}
           caption={t("table.title")}
           empty={<EmptyState icon="task_alt" title={t("table.empty")} className="py-0" />}
         />

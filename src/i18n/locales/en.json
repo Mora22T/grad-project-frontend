@@ -2723,7 +2723,7 @@
   },
   "coordinatorDashboard": {
     "title": "Coordinator dashboard",
-    "description": "The latest forecast run for a term, and the courses that still need an opening decision.",
+    "description": "The latest forecast run for a term, and the courses whose forecast needs a check before you decide.",
     "noRun": "No forecast run for this term yet",
     "noRunBody": "Start a run to see headcounts and implied sections for each course.",
     "actions": {
@@ -2750,9 +2750,9 @@
       "bylaw_2025": "2025"
     },
     "table": {
-      "title": "Courses needing a decision",
-      "subtitle_one": "{{count}} course has no opening decision for this term",
-      "subtitle_other": "{{count}} courses have no opening decision for this term",
+      "title": "Courses to check",
+      "subtitle_one": "{{count}} course has a forecast that looks off and no decision yet",
+      "subtitle_other": "{{count}} courses have a forecast that looks off and no decision yet",
       "course": "Course",
       "bylaw": "Bylaw",
       "headcount": "Headcount",
@@ -2762,8 +2762,15 @@
       "complete": "Complete",
       "action": "Action",
       "decide": "Decide",
-      "empty": "Every course has a decision",
-      "all": "All {{count}} courses"
+      "empty": "No undecided course looks off against last year",
+      "all": "All {{count}} courses",
+      "lastYear": "Last year",
+      "why": "Why check",
+      "reasons": {
+        "zero_forecast": "Forecast is 0, but students took it last year",
+        "far_from_last_year": "Far from last year's registrations",
+        "new_demand": "Forecast demand, but nobody took it last year"
+      }
     }
   },
   "coordinatorForecastRunDetails": {
