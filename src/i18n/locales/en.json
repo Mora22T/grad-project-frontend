@@ -2844,7 +2844,7 @@
       "aboveCapOn": "Includes registrations above the credit cap",
       "aboveCapOff": "Leaves out registrations above the credit cap"
     },
-    "sizing": "Sections are sized on the 80th percentile of the forecast (the \"Sized on\" column), not on the expected number, so a course is less likely to run short of seats. The likely range is the 10th to 90th percentile.",
+    "sizing": "Sections are sized on {{level}} of the forecast (the \"Sized on\" column), chosen when the run was made. The likely range is the 10th to 90th percentile.",
     "accuracy": {
       "title": "Forecast against registrations",
       "subtitle": "This run compared with the registrations the data already holds for its term.",
@@ -2860,6 +2860,22 @@
       "inRange": "Courses inside the range",
       "largest": "Largest differences",
       "note": "Seats of computer science students only. Bias is forecast minus registered, as a share of registered: a negative number means the forecast is low. This is a check, not a promise: students who register outside their plan are part of the gap."
+    },
+    "byLevel": {
+      "title": "Sections at each sizing level",
+      "subtitle": "Lecture / tutorial / lab sections this run's courses would need at each level. The sections in the table use the marked level.",
+      "used": "Used in this run",
+      "notStored": "Not stored for this run (made before P70 existed)"
+    },
+    "levels": {
+      "mean": "the expected number (mean)",
+      "p70": "the 70th percentile (P70)",
+      "p80": "the 80th percentile (P80)"
+    },
+    "levelsShort": {
+      "mean": "Mean",
+      "p70": "P70",
+      "p80": "P80"
     }
   },
   "coordinatorForecastRuns": {
@@ -2934,6 +2950,16 @@
         "rough": "A marked course has no history in this season, so the model's number for it is rough. Type your own expected headcount for it below; that number replaces the model's and is labelled \"coordinator estimate\". It applies to prediction runs only.",
         "estimate": "Expected headcount (optional)",
         "estimateHint": "Type your own number to replace the model's for this course. Leave it empty and the course is marked low confidence."
+      },
+      "sizing": {
+        "title": "Section sizing",
+        "label": "Size sections on",
+        "options": {
+          "mean": "Expected number (mean)",
+          "p70": "70th percentile (P70, default)",
+          "p80": "80th percentile (P80)"
+        },
+        "hint": "P70 is the default. On past terms it opened fewer unneeded sections than P80 and ran short almost as rarely. The mean opens the fewest sections but runs short about twice as often. Applies to a prediction run; the run page shows the sections at every level."
       }
     },
     "toast": {
@@ -3271,8 +3297,8 @@
     "range": "Likely range",
     "rangeHint": "10th to 90th percentile",
     "p80": "Sections sized on",
-    "p80Hint": "80th percentile of the forecast",
-    "sizedOn": "Sized on {{count}} students (the 80th percentile), not on the expected number.",
+    "p80Hint": "{{level}} of the forecast",
+    "sizedOn": "Sized on {{count}} students ({{level}}), the level chosen for this run.",
     "sources": {
       "title": "Where the demand comes from",
       "subtitle": "Seats of the forecast by kind of student. They add up to the expected headcount.",
@@ -3296,7 +3322,12 @@
       }
     },
     "markEstimate": "This number was typed by the coordinator for a course marked as offered. It replaces the model's number.",
-    "markLow": "This course was marked as offered but has no history in this season and no estimate was typed. Treat the model's number as a rough guess."
+    "markLow": "This course was marked as offered but has no history in this season and no estimate was typed. Treat the model's number as a rough guess.",
+    "levels": {
+      "mean": "the expected number (mean)",
+      "p70": "the 70th percentile (P70)",
+      "p80": "the 80th percentile (P80)"
+    }
   },
   "courseForecasts": {
     "bylaws": {
@@ -4407,8 +4438,13 @@
     "synthetic": "Sample forecast data for planning review.",
     "componentDemand": "Demand by component",
     "sizedOn": "Sized on",
-    "sizedNote": "Sections are sized on the 80th percentile of the forecast (the \"Sized on\" column), not on the expected headcount, so a course is less likely to run short of seats.",
-    "sizedDetail": "Sized on {{p80}} students (the 80th percentile). The expected headcount is {{mean}}."
+    "sizedNote": "Sections are sized on the level chosen for the run (the \"Sized on\" column: mean, P70 or P80).",
+    "sizedDetailLevel": "Sized on {{sized}} students ({{level}}). The expected headcount is {{mean}}.",
+    "levels": {
+      "mean": "the expected number (mean)",
+      "p70": "the 70th percentile (P70)",
+      "p80": "the 80th percentile (P80)"
+    }
   },
   "shell": {
     "skipToContent": "Skip to main content",
