@@ -120,7 +120,8 @@ export default function ForecastRunDetailsPage() {
 
   const rows = courses.data;
   const label_ = parseMethodLabel(run?.method_label);
-  const sizedOnP80 = rows.some((row) => row.headcount_p80 != null);
+  // The level this run's sections were sized on (mean, p70 or p80; null for a run without a prediction).
+  const level = rows.find((row) => row.sizing_level)?.sizing_level ?? null;
   const route = { termId: first?.academic_term_id, runId };
   const totals = bylawTotals(rows);
   const sections = COMPONENTS.map((component) => ({
@@ -250,7 +251,9 @@ export default function ForecastRunDetailsPage() {
         </div>
       </Card>
 
-      {sizedOnP80 && <Alert tone="info">{t("sizing")}</Alert>}
+      {level && <Alert tone="info">{t("sizing", { level: t(`levels.${level}`) })}</Alert>}
+
+      {level && <SectionsByLevel rows={rows} level={level} t={t} />}
 
       {run && <AccuracyCard runId={runId} t={t} />}
 
@@ -276,6 +279,40 @@ export default function ForecastRunDetailsPage() {
 
       <CourseTable rows={rows} route={route} />
     </Page>
+  );
+}
+
+// Sections the run's courses would need at each sizing level (lecture / tutorial / lab), from the server's per-row
+// counts; the run's own level is marked. Runs made before P70 existed have no P70 numbers.
+function SectionsByLevel({ rows, level, t }) {
+  const predicted = rows.filter((row) => row.sections_by_level);
+  return (
+    <Card className="p-5">
+      <CardHeader title={t("byLevel.title")} subtitle={t("byLevel.subtitle")} className="p-0 pb-3" />
+      <div className="grid gap-3 sm:grid-cols-3">
+        {["mean", "p70", "p80"].map((key) => {
+          const stored = predicted.every((row) => row.sections_by_level[key] != null);
+          const totals = COMPONENTS.map((component) =>
+            predicted.reduce((sum, row) => sum + (row.sections_by_level[key]?.[component] ?? 0), 0),
+          );
+          return (
+            <div
+              key={key}
+              className={`min-w-0 rounded-md border p-4 ${key === level ? "border-primary bg-primary-container/30" : "border-outline-variant"}`}
+            >
+              <p className="flex flex-wrap items-center gap-2 text-label-md text-on-surface-variant">
+                <span>{t(`levelsShort.${key}`)}</span>
+                {key === level && <Badge tone="success">{t("byLevel.used")}</Badge>}
+              </p>
+              <p className="font-serif text-headline-sm font-medium text-on-surface">
+                {stored ? totals.map((value) => count(value)).join(" / ") : "—"}
+              </p>
+              {!stored && <p className="text-body-sm text-on-surface-variant">{t("byLevel.notStored")}</p>}
+            </div>
+          );
+        })}
+      </div>
+    </Card>
   );
 }
 
@@ -366,10 +403,10 @@ function CourseTable({ rows, route }) {
       render: range,
     },
     {
-      key: "p80",
+      key: "sizedOn",
       header: t("table.sizedOn"),
       align: "end",
-      render: (row) => whole(row.headcount_p80),
+      render: (row) => whole(row.sized_on),
     },
     {
       key: "sections",
@@ -435,7 +472,8 @@ function CourseTable({ rows, route }) {
                     "Expected students",
                     "Likely range low",
                     "Likely range high",
-                    "Sections sized on (80th percentile)",
+                    "Sections sized on",
+                    "Sizing level",
                     "Lecture sections needed",
                     "Tutorial sections needed",
                     "Lab sections needed",
@@ -449,7 +487,8 @@ function CourseTable({ rows, route }) {
                     row.predicted_headcount,
                     row.headcount_low,
                     row.headcount_high,
-                    row.headcount_p80,
+                    row.sized_on,
+                    row.sizing_level,
                     row.implied_lecture_sections,
                     row.implied_tutorial_sections,
                     row.implied_lab_sections,

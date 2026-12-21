@@ -92,10 +92,11 @@ function SectionTable({ row }) {
         minWidth={530}
         caption={t("sections")}
       />
-      {row.headcount_p80 != null && (
+      {row.sizing_level != null && (
         <p className="text-body-sm text-on-surface-variant">
-          {t("sizedDetail", {
-            p80: formatNumber(Math.round(row.headcount_p80)),
+          {t("sizedDetailLevel", {
+            sized: formatNumber(Math.round(Number(row.sized_on))),
+            level: t(`levels.${row.sizing_level}`),
             mean: formatNumber(Math.round(Number(row.predicted_headcount))),
           })}
         </p>
@@ -198,7 +199,7 @@ function MatrixResults({ rows, courseId, runId, selectCourse }) {
     {
       key: "sizedOn",
       header: t("sizedOn"),
-      render: (row) => (row.headcount_p80 == null ? "—" : formatNumber(Math.round(row.headcount_p80))),
+      render: (row) => (row.sizing_level == null ? "—" : formatNumber(Math.round(Number(row.sized_on)))),
     },
     ...COMPONENTS.map((type) => ({
       key: type,
@@ -228,7 +229,7 @@ function MatrixResults({ rows, courseId, runId, selectCourse }) {
         row.course_code,
         bylawName(row.bylaw_code),
         row.predicted_headcount,
-        row.headcount_p80,
+        row.sizing_level == null ? null : row.sized_on,
         ...COMPONENTS.map((type) => count(row, type)),
       ]),
     ]);
@@ -238,7 +239,7 @@ function MatrixResults({ rows, courseId, runId, selectCourse }) {
       <Alert tone="policy" title={t("calculationPolicy")}>
         {t("calculationNote")}
       </Alert>
-      {rows.some((row) => row.headcount_p80 != null) && (
+      {rows.some((row) => row.sizing_level != null) && (
         <Alert tone="info">{t("sizedNote")}</Alert>
       )}
       {filtered.length > 0 && (
