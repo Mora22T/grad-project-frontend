@@ -17,7 +17,7 @@ import {
   StatCard,
 } from "@/components/ui";
 import { listRunCourses } from "@/services/api/coordinator/forecastRuns";
-import { formatNumber } from "@/utils/format";
+import { formatNumber, formatWhole } from "@/utils/format";
 import { ForecastState, RunFields } from "./ForecastControls";
 import {
   allPages,
@@ -26,13 +26,14 @@ import {
   COMPONENTS,
   downloadForecastCsv,
   useForecastContext,
+  roundSeats,
 } from "./forecastData";
 import { PageTabs } from "./PageTabs";
 import { FORECAST_TABS } from "./pageTabItems";
 
 const PAGE_SIZE = 10;
 const formatHeadcount = (value) =>
-  formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  formatWhole(value);
 const GAPS = [
   "unresolved_pair_count",
   "null_cap_student_count",
@@ -174,7 +175,7 @@ function MatrixResults({ rows, courseId, selectCourse }) {
       ...filtered.map((row) => [
         row.course_code,
         bylawName(row.bylaw_code),
-        row.predicted_headcount,
+        roundSeats(row.predicted_headcount),
         ...COMPONENTS.map((type) => count(row, type)),
       ]),
     ]);
