@@ -217,11 +217,11 @@ export default function CourseForecastDetailsPage() {
             hint={t("rangeHint")}
           />
         )}
-        {course.headcount_p80 != null && (
+        {course.sized_on != null && (
           <StatCard
             label={t("p80")}
-            value={formatNumber(Math.round(course.headcount_p80))}
-            hint={t("p80Hint")}
+            value={formatNumber(Math.round(course.sized_on))}
+            hint={t("p80Hint", { level: t(`levels.${course.sizing_level}`) })}
           />
         )}
       </div>
@@ -265,8 +265,8 @@ export default function CourseForecastDetailsPage() {
         <CardHeader
           title={t("implied")}
           subtitle={
-            course.headcount_p80 != null
-              ? t("sizedOn", { count: Math.round(course.headcount_p80) })
+            course.sized_on != null
+              ? t("sizedOn", { count: Math.round(course.sized_on), level: t(`levels.${course.sizing_level}`) })
               : undefined
           }
         />

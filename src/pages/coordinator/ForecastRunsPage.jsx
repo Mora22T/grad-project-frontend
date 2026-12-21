@@ -331,6 +331,8 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
   // Both on by default: students do register without a prerequisite and above the credit cap (design v5 section 5).
   const [outside, setOutside] = useState(true);
   const [aboveCap, setAboveCap] = useState(true);
+  // What sections are sized on: P70 by default (backtest 2024-2026), the mean or P80 by choice.
+  const [sizing, setSizing] = useState("p70");
   // Courses marked as offered in the target season (they may have no history there).
   const [offered, setOffered] = useState([]);
   const [courseQuery, setCourseQuery] = useState("");
@@ -352,6 +354,7 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
         expectedIntake,
         includeOutsidePrerequisites: outside,
         includeAboveCapExceptions: aboveCap,
+        sizingLevel: sizing,
         offeredCourseIds: offered.map((course) => course.id),
         offeredEstimates: offered
           .filter((course) => estimates[course.id] !== undefined && estimates[course.id] !== "" && Number.isFinite(Number(estimates[course.id])))
@@ -536,6 +539,19 @@ function NewRunDialog({ terms, latestStarter, initialTarget, onClose, onCreated 
             </p>
           </div>
           <p className="text-body-sm text-on-surface-variant">{t("dialog.switches.scope")}</p>
+        </fieldset>
+        <fieldset className="flex flex-col gap-3 rounded-lg border border-outline-variant p-3">
+          <legend className="px-1 text-label-lg">{t("dialog.sizing.title")}</legend>
+          <Field label={t("dialog.sizing.label")} hint={t("dialog.sizing.hint")}>
+            {(props) => (
+              <Select
+                {...props}
+                value={sizing}
+                onChange={(event) => setSizing(event.target.value)}
+                options={["p70", "mean", "p80"].map((value) => ({ value, label: t(`dialog.sizing.options.${value}`) }))}
+              />
+            )}
+          </Field>
         </fieldset>
         <Alert tone="info">{t("dialog.note")}</Alert>
         {mutation.error && (

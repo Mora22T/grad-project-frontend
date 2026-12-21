@@ -10,7 +10,8 @@ import { http } from "@/services/http";
  * @param {{ targetTermId: number, informationCutoffTermId: number,
  *   expectedIntake?: Array<{ termId: number, count: number, bylaw?: "old_cs"|"bylaw_2025" }>,
  *   includeOutsidePrerequisites?: boolean, includeAboveCapExceptions?: boolean,
- *   offeredCourseIds?: number[] }} body
+ *   offeredCourseIds?: number[], sizingLevel?: "mean"|"p70"|"p80" }} body
+ *   sizingLevel: what a prediction run's sections are sized on (default p70; stored with each row and in the label).
  *   offeredCourseIds: courses the coordinator marks as offered in the target season, on top of what history
  *   says (prediction runs only; a marked course has no history there, so its number is rough).
  *   The two switches default to true on the server (prediction runs only): students who register without
@@ -30,6 +31,7 @@ export function createForecastRun({
   includeAboveCapExceptions = true,
   offeredCourseIds = [],
   offeredEstimates = [],
+  sizingLevel = "p70",
 }) {
   return http.post("/forecast-runs", {
     targetTermId,
@@ -39,6 +41,7 @@ export function createForecastRun({
     includeAboveCapExceptions,
     offeredCourseIds,
     offeredEstimates,
+    sizingLevel,
   });
 }
 

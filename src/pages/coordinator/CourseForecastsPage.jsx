@@ -134,9 +134,9 @@ function MatrixResults({ rows, courseId, selectCourse }) {
           : `${formatNumber(Math.round(Number(row.headcount_low)))} – ${formatNumber(Math.round(Number(row.headcount_high)))}`,
     },
     {
-      key: "p80",
+      key: "sizedOn",
       header: t("sizedOn"),
-      render: (row) => (row.headcount_p80 == null ? "—" : formatNumber(Math.round(Number(row.headcount_p80)))),
+      render: (row) => (row.sized_on == null ? "—" : formatNumber(Math.round(Number(row.sized_on)))),
     },
     {
       key: "method",
