@@ -96,6 +96,20 @@ export function useForecastContext() {
   };
 }
 
+/** The four comparison cells of a course row: last year's same term, its registrations, the change and the change in %.
+ *  Empty when the data has no registrations for that term. */
+export const previousYearCells = (row) => {
+  const term = row.previous_year_term
+    ? row.previous_year_term.replace(/^./, (c) => c.toUpperCase())
+    : "";
+  return [
+    term,
+    row.previous_year_registered ?? "",
+    row.change_vs_previous_year ?? "",
+    row.change_vs_previous_year_pct ?? "",
+  ];
+};
+
 /** A seat number for a CSV cell: whole seats (2026-12-21); empty stays empty. */
 export const roundSeats = (value) =>
   value == null || value === "" || Number.isNaN(Number(value)) ? value : Math.round(Number(value));

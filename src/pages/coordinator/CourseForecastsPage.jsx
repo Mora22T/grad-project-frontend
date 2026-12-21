@@ -26,6 +26,7 @@ import {
   COMPONENTS,
   downloadForecastCsv,
   useForecastContext,
+  previousYearCells,
   roundSeats,
 } from "./forecastData";
 import { PageTabs } from "./PageTabs";
@@ -170,12 +171,17 @@ function MatrixResults({ rows, courseId, selectCourse }) {
         t("course"),
         t("bylaw"),
         t("headcount"),
+        "Same term last year",
+        "Registered last year",
+        "Change on last year",
+        "Change on last year (%)",
         ...COMPONENTS.map((type) => t(`components.${type}`)),
       ],
       ...filtered.map((row) => [
         row.course_code,
         bylawName(row.bylaw_code),
         roundSeats(row.predicted_headcount),
+        ...previousYearCells(row),
         ...COMPONENTS.map((type) => count(row, type)),
       ]),
     ]);
