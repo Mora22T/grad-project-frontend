@@ -3,8 +3,8 @@ import { getRunCourse, listRunCourses } from "./forecastRuns";
 /**
  * Section calculation, built from the forecast run's course rows (backend #56): class sizes
  * and implied sections are stored on each offering_forecast row, so nothing is recomputed.
- * implied = ceil(sized_on / class_size); sized_on is the 80th percentile on a prediction run (headcount_p80)
- * and the headcount on older runs. Null for a component the course lacks.
+ * implied = ceil(sized_on / class_size); sized_on is the level the prediction run chose (mean, P70 by default,
+ * or P80; sizing_level, from the server) and the headcount on runs without a prediction. Null for a component the course lacks.
  * Component entry: { component_type, exists, lab_kind, weekly_contact_hours, class_size,
  *   implied_sections, formula, open }
  */
@@ -15,7 +15,7 @@ const COMPONENT_TYPES = ["lecture", "tutorial", "lab"];
 // on the detail read; without it a component exists when the run stored a class size for it.
 function toSectionRow(row, components = null) {
   const decision = row.decision ?? null;
-  const sizedOn = row.headcount_p80 ?? row.predicted_headcount ?? null;
+  const sizedOn = row.sized_on ?? row.headcount_p80 ?? row.predicted_headcount ?? null;
   const parts = COMPONENT_TYPES.map((type) => {
     const stored = components?.find((c) => c.component_type === type) ?? null;
     const classSize = row[`${type}_class_size`] ?? null;
@@ -43,6 +43,7 @@ function toSectionRow(row, components = null) {
     method: row.method,
     predicted_headcount: row.predicted_headcount,
     headcount_p80: row.headcount_p80 ?? null,
+    sizing_level: row.sizing_level ?? (row.headcount_p80 != null ? "p80" : null),
     sized_on: sizedOn,
     is_incomplete: row.is_incomplete,
     has_components: parts.some((part) => part.exists),
