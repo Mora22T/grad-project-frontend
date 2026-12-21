@@ -32,6 +32,7 @@ import {
   COMPONENTS,
   downloadForecastCsv,
   forecastUrl,
+  previousYearCells,
   roundSeats,
 } from "./forecastData";
 import { courseMark, parseMethodLabel, termName } from "./forecastLabels";
@@ -471,6 +472,10 @@ function CourseTable({ rows, route }) {
                     "Course title",
                     "Bylaw",
                     "Expected students",
+                    "Same term last year",
+                    "Registered last year",
+                    "Change on last year",
+                    "Change on last year (%)",
                     "Likely range low",
                     "Likely range high",
                     "Sections sized on",
@@ -486,6 +491,7 @@ function CourseTable({ rows, route }) {
                     row.course_title,
                     row.bylaw_code,
                     roundSeats(row.predicted_headcount),
+                    ...previousYearCells(row),
                     roundSeats(row.headcount_low),
                     roundSeats(row.headcount_high),
                     roundSeats(row.sized_on),
