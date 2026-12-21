@@ -8,6 +8,12 @@ export function formatNumber(value, options) {
   return new Intl.NumberFormat(currentLocale(), options).format(value);
 }
 
+/** Whole-number seats: forecast head counts are shown rounded (2026-12-21); the stored values keep their decimals. */
+export function formatWhole(value) {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
+  return formatNumber(Math.round(Number(value)), { maximumFractionDigits: 0 });
+}
+
 export function formatPercent(value, fractionDigits = 0) {
   return formatNumber(value, {
     style: "percent",
