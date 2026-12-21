@@ -15,14 +15,14 @@ import {
 import { PATHS } from "@/routes/paths";
 import { listDataGaps } from "@/services/api/coordinator/dataGaps";
 import { listRunCourses } from "@/services/api/coordinator/forecastRuns";
-import { formatNumber } from "@/utils/format";
+import { formatNumber, formatWhole } from "@/utils/format";
 import { ForecastState, RunFields } from "./ForecastControls";
 import { allPages, COMPONENTS, forecastUrl, useForecastContext } from "./forecastData";
 
 const paths = PATHS.coordinator;
 const TOP = 10;
 const headcount = (value) =>
-  value == null ? "—" : formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  formatWhole(value);
 
 export default function CoordinatorDashboardPage() {
   const { t } = useTranslation("coordinatorDashboard");

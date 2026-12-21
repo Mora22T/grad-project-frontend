@@ -15,7 +15,7 @@ import {
 } from "@/components/ui";
 import { PATHS } from "@/routes/paths";
 import { getRunCourse, listRunCourses } from "@/services/api/coordinator/forecastRuns";
-import { formatNumber } from "@/utils/format";
+import { formatNumber, formatWhole } from "@/utils/format";
 import { ForecastState, RunFields } from "./ForecastControls";
 import { courseMark, termName } from "./forecastLabels";
 import {
@@ -190,10 +190,7 @@ export default function CourseForecastDetailsPage() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label={t("headcount")}
-          value={formatNumber(course.predicted_headcount, {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-          })}
+          value={formatWhole(course.predicted_headcount)}
           hint={t(`methods.${course.method}`, { defaultValue: t("unknown") })}
         />
         <StatCard
@@ -305,7 +302,7 @@ function SourcesCard({ source, total, t }) {
   if (!source) return null;
   const rows = SOURCE_ORDER.map((key) => ({ key, seats: Number(source[key] ?? 0) }))
     .concat(Object.keys(source).filter((key) => !SOURCE_ORDER.includes(key)).map((key) => ({ key, seats: Number(source[key]) })))
-    .filter((row) => row.seats >= 0.05)
+    .filter((row) => row.seats >= 0.5)
     .sort((a, b) => b.seats - a.seats);
   const columns = [
     { key: "source", header: t("sources.source"), render: (row) => t(`sources.labels.${row.key}`, { defaultValue: row.key }) },
@@ -313,7 +310,7 @@ function SourcesCard({ source, total, t }) {
       key: "seats",
       header: t("sources.seats"),
       align: "end",
-      render: (row) => formatNumber(row.seats, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+      render: (row) => formatWhole(row.seats),
     },
     {
       key: "share",

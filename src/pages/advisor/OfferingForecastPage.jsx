@@ -15,7 +15,7 @@ import {
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useListParams } from "@/hooks/useListParams";
 import { advisorOfferingsApi } from "@/services/api/advisor/offerings";
-import { formatDate, formatNumber } from "@/utils/format";
+import { formatDate, formatNumber, formatWhole } from "@/utils/format";
 import {
   AdvisorFilter,
   AdvisorNotice,
@@ -94,7 +94,7 @@ export default function OfferingForecastPage() {
       key: "headcount",
       header: t("headcount"),
       align: "end",
-      render: (row) => formatNumber(row.predicted_headcount),
+      render: (row) => formatWhole(row.predicted_headcount),
     },
     {
       key: "unresolved",
@@ -246,7 +246,7 @@ export default function OfferingForecastPage() {
                   <div
                     className={`grow-y w-full rounded-t-md ${row.bylaw_code === "bylaw_2025" ? "bg-primary-container" : "bg-secondary"}`}
                     style={{ height: `${(Number(row.predicted_headcount) / topMax) * 100}%` }}
-                    title={`${row.code}: ${formatNumber(row.predicted_headcount)}`}
+                    title={`${row.code}: ${formatWhole(row.predicted_headcount)}`}
                   />
                 </div>
                 <p className="mt-2 text-center text-body-sm">
